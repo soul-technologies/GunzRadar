@@ -85,4 +85,16 @@ object AppModule {
   @Singleton
   fun provideNsdManager(@ApplicationContext context: Context): NsdManager? =
     context.applicationContext.getSystemService(Context.NSD_SERVICE) as? NsdManager
+
+  @Provides
+  @Singleton
+  fun provideTelephonyManager(@ApplicationContext context: Context): android.telephony.TelephonyManager? =
+    context.applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as? android.telephony.TelephonyManager
+
+  @Provides
+  @Singleton
+  fun provideAccessibilityManager(
+    @ApplicationContext context: Context,
+  ): android.view.accessibility.AccessibilityManager? =
+    context.applicationContext.getSystemService(Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager
 }

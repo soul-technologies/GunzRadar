@@ -4,6 +4,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -23,20 +24,38 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,13 +65,21 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.domain.model.RiskLevel
 import com.example.domain.model.SignalTier
 import com.example.ui.theme.LocalGunzRadarColors
+import com.example.util.BidiUtils
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -80,13 +107,32 @@ fun RadarSweepVisual(
         ),
       label = "sweep_angle",
     )
+  val pulseFraction by
+    transition.animateFloat(
+      initialValue = 0.2f,
+      targetValue = 1f,
+      animationSpec =
+        infiniteRepeatable(
+          animation = tween(durationMillis = 1900, easing = LinearEasing),
+          repeatMode = RepeatMode.Restart,
+        ),
+      label = "pulse_ring",
+    )
 
   Canvas(modifier = modifier) {
     val cx = size.width / 2f
     val cy = size.height / 2f
     val maxR = size.minDimension / 2f * 0.92f
 
-    // Concentric radar rings
+    if (active) {
+      drawCircle(
+        color = primary.copy(alpha = (1f - pulseFraction) * 0.45f),
+        radius = maxR * (0.2f + 0.8f * pulseFraction),
+        center = Offset(cx, cy),
+        style = Stroke(width = 2.dp.toPx()),
+      )
+    }
+
     listOf(1f, 0.72f, 0.45f).forEachIndexed { idx, factor ->
       drawCircle(
         color = (if (idx % 2 == 0) primary else secondary).copy(alpha = 0.35f),
@@ -96,7 +142,6 @@ fun RadarSweepVisual(
       )
     }
 
-    // Crosshairs
     drawLine(
       color = primary.copy(alpha = 0.22f),
       start = Offset(cx - maxR, cy),
@@ -148,7 +193,7 @@ fun RadarSweepVisual(
 
 /**
  * Live signal strength meter rendering animated stepped bars + smooth fill bar
- * colored according to [SignalTier].
+ * with explicit LTR numeric dBm display so Arabic RTL never reverses "-62 dBm".
  */
 @Composable
 fun LiveSignalMeter(
@@ -199,11 +244,13 @@ fun LiveSignalMeter(
           )
         }
       }
-      Text(
-        text = stringResource(R.string.wifi_dbm_value, signalDbm),
-        style = MaterialTheme.typography.labelMedium,
-        color = barColor,
-      )
+      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Text(
+          text = BidiUtils.formatDbm(signalDbm),
+          style = MaterialTheme.typography.labelMedium,
+          color = barColor,
+        )
+      }
     }
 
     Box(
@@ -228,6 +275,8 @@ fun LiveSignalMeter(
 
 /**
  * Circular 0-100 Safety Score gauge for Public Wi-Fi Shield.
+ * Enforces explicit LTR layout direction on the numeric score ratio ("88 / 100")
+ * so numbers and slash never reverse inside Arabic RTL layouts.
  */
 @Composable
 fun SafetyScoreGauge(
@@ -248,8 +297,14 @@ fun SafetyScoreGauge(
       animationSpec = tween(durationMillis = 700),
       label = "shield_gauge",
     )
+  val animatedScore by
+    animateIntAsState(
+      targetValue = score.coerceIn(0, 100),
+      animationSpec = tween(durationMillis = 700),
+      label = "shield_score_counter",
+    )
 
-  Box(modifier = modifier.size(180.dp), contentAlignment = Alignment.Center) {
+  Box(modifier = modifier.size(188.dp), contentAlignment = Alignment.Center) {
     val trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)
     Canvas(modifier = Modifier.fillMaxSize().padding(12.dp)) {
       val strokeWidth = 14.dp.toPx()
@@ -272,16 +327,18 @@ fun SafetyScoreGauge(
       )
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-      Text(
-        text = score.toString(),
-        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
-        color = scoreColor,
-      )
-      Text(
-        text = stringResource(R.string.shield_score_out_of),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-      )
+      CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Text(
+          text = animatedScore.toString(),
+          style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold),
+          color = scoreColor,
+        )
+        Text(
+          text = BidiUtils.formatScoreRatio(animatedScore, 100),
+          style = MaterialTheme.typography.labelSmall,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+      }
       Spacer(modifier = Modifier.height(4.dp))
       Text(
         text = verdict,
@@ -293,7 +350,7 @@ fun SafetyScoreGauge(
 }
 
 /**
- * Pre-permission rationale card explaining WHY GunzRadar requests Location or Nearby Devices
+ * Pre-permission rationale card explaining WHY GunzRadar requests Location, Cell, or Nearby Devices
  * before triggering the Android system permission prompt.
  */
 @Composable
@@ -393,6 +450,270 @@ fun DefensiveScopeBanner(modifier: Modifier = Modifier) {
       )
       Text(
         text = stringResource(R.string.defensive_scope_banner),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurface,
+      )
+    }
+  }
+}
+
+/**
+ * Honest limitation banner explaining Android 10+ non-root platform constraints transparently.
+ */
+@Composable
+fun HonestLimitationBanner(
+  text: String,
+  modifier: Modifier = Modifier,
+) {
+  val extended = LocalGunzRadarColors.current
+  Surface(
+    color = extended.caution.copy(alpha = 0.12f),
+    shape = MaterialTheme.shapes.small,
+    border = BorderStroke(1.dp, extended.caution.copy(alpha = 0.45f)),
+    modifier = modifier.fillMaxWidth(),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+      verticalAlignment = Alignment.Top,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Icon(
+        imageVector = Icons.Filled.Info,
+        contentDescription = null,
+        tint = extended.caution,
+        modifier = Modifier.size(18.dp),
+      )
+      Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurface,
+      )
+    }
+  }
+}
+
+/**
+ * Color-coded risk level badge chip.
+ */
+@Composable
+fun RiskBadgeChip(riskLevel: RiskLevel) {
+  val extended = LocalGunzRadarColors.current
+  val color =
+    when (riskLevel) {
+      RiskLevel.HIGH -> extended.risk
+      RiskLevel.MEDIUM -> extended.caution
+      RiskLevel.LOW -> extended.safe
+    }
+  val label =
+    when (riskLevel) {
+      RiskLevel.HIGH -> stringResource(R.string.risk_high)
+      RiskLevel.MEDIUM -> stringResource(R.string.risk_medium)
+      RiskLevel.LOW -> stringResource(R.string.risk_low)
+    }
+  Surface(
+    color = color.copy(alpha = 0.14f),
+    shape = RoundedCornerShape(8.dp),
+    border = BorderStroke(1.dp, color.copy(alpha = 0.5f)),
+  ) {
+    Text(
+      text = label,
+      style = MaterialTheme.typography.labelSmall,
+      color = color,
+      modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+    )
+  }
+}
+
+/**
+ * Reusable confirmation dialog required before EVERY state-changing defensive action.
+ */
+@Composable
+fun ConfirmActionDialog(
+  title: String,
+  body: String,
+  confirmLabel: String = stringResource(R.string.action_confirm),
+  destructive: Boolean = false,
+  onConfirm: () -> Unit,
+  onDismiss: () -> Unit,
+) {
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    icon = {
+      Icon(
+        imageVector = Icons.Filled.Warning,
+        contentDescription = null,
+        tint = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+      )
+    },
+    title = { Text(text = title) },
+    text = { Text(text = body, style = MaterialTheme.typography.bodyMedium) },
+    confirmButton = {
+      Button(
+        onClick = onConfirm,
+        colors =
+          if (destructive) ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+          else ButtonDefaults.buttonColors(),
+        modifier = Modifier.testTag("confirm_dialog_ok"),
+      ) {
+        Text(text = confirmLabel)
+      }
+    },
+    dismissButton = {
+      TextButton(onClick = onDismiss) {
+        Text(text = stringResource(R.string.action_cancel))
+      }
+    },
+  )
+}
+
+/**
+ * PIN entry dialog for setting up or verifying the Anti-Theft Siren disarm PIN.
+ */
+@Composable
+fun PinInputDialog(
+  title: String,
+  errorText: String? = null,
+  dismissible: Boolean = true,
+  onSubmitPin: (String) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  var pin by remember { mutableStateOf("") }
+  AlertDialog(
+    onDismissRequest = { if (dismissible) onDismiss() },
+    title = { Text(text = title) },
+    text = {
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+          value = pin,
+          onValueChange = { if (it.length <= 8 && it.all(Char::isDigit)) pin = it },
+          singleLine = true,
+          visualTransformation = PasswordVisualTransformation(),
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+          label = { Text(stringResource(R.string.siren_pin_field_label)) },
+          modifier = Modifier.fillMaxWidth().testTag("siren_pin_input"),
+        )
+        if (!errorText.isNullOrBlank()) {
+          Text(
+            text = errorText,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+          )
+        }
+      }
+    },
+    confirmButton = {
+      Button(
+        onClick = { onSubmitPin(pin) },
+        enabled = pin.length in 4..8,
+        modifier = Modifier.testTag("siren_pin_submit"),
+      ) {
+        Text(text = stringResource(R.string.action_confirm))
+      }
+    },
+    dismissButton = {
+      if (dismissible) {
+        TextButton(onClick = onDismiss) {
+          Text(text = stringResource(R.string.action_cancel))
+        }
+      }
+    },
+  )
+}
+
+/**
+ * Swipe-to-dismiss wrapper used for ignoring scan items or prompting removal of saved entries.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SwipeActionContainer(
+  isDelete: Boolean = false,
+  onSwiped: () -> Unit,
+  content: @Composable () -> Unit,
+) {
+  val extended = LocalGunzRadarColors.current
+  val haptic = LocalHapticFeedback.current
+  val dismissState =
+    rememberSwipeToDismissBoxState(
+      confirmValueChange = { value ->
+        if (value == SwipeToDismissBoxValue.StartToEnd || value == SwipeToDismissBoxValue.EndToStart) {
+          haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+          onSwiped()
+        }
+        false
+      }
+    )
+
+  SwipeToDismissBox(
+    state = dismissState,
+    backgroundContent = {
+      val bgColor =
+        if (isDelete) MaterialTheme.colorScheme.error.copy(alpha = 0.2f)
+        else extended.caution.copy(alpha = 0.2f)
+      val tint = if (isDelete) MaterialTheme.colorScheme.error else extended.caution
+      Surface(
+        color = bgColor,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxSize(),
+      ) {
+        Row(
+          modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            Icon(
+              imageVector = if (isDelete) Icons.Filled.DeleteOutline else Icons.Filled.VisibilityOff,
+              contentDescription = null,
+              tint = tint,
+            )
+            Text(
+              text =
+                if (isDelete) stringResource(R.string.action_delete)
+                else stringResource(R.string.action_ignore),
+              style = MaterialTheme.typography.labelLarge,
+              color = tint,
+            )
+          }
+          Icon(
+            imageVector = if (isDelete) Icons.Filled.DeleteOutline else Icons.Filled.VisibilityOff,
+            contentDescription = null,
+            tint = tint,
+          )
+        }
+      }
+    },
+    content = { content() },
+  )
+}
+
+/**
+ * Informative local-only guest mode banner displayed when cloud sync is disabled.
+ */
+@Composable
+fun GuestModeBannerCard(modifier: Modifier = Modifier) {
+  val extended = LocalGunzRadarColors.current
+  Surface(
+    color = extended.neonPurple.copy(alpha = 0.12f),
+    shape = MaterialTheme.shapes.small,
+    border = BorderStroke(1.dp, extended.neonPurple.copy(alpha = 0.45f)),
+    modifier = modifier.fillMaxWidth(),
+  ) {
+    Row(
+      modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+      verticalAlignment = Alignment.Top,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Icon(
+        imageVector = Icons.Filled.CloudOff,
+        contentDescription = null,
+        tint = extended.neonPurple,
+        modifier = Modifier.size(18.dp),
+      )
+      Text(
+        text = stringResource(R.string.guest_cloud_disabled_note),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurface,
       )

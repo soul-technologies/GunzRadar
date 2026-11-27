@@ -7,13 +7,14 @@ import dagger.hilt.android.HiltAndroidApp
 /**
  * Application entry point for GunzRadar.
  *
- * Initializes Hilt dependency injection and creates the local notification channel
- * used for daily defensive Wi-Fi security reminders.
+ * Initializes Hilt dependency injection, creates local notification channels,
+ * and schedules the daily offline-resilient phishing/malware blocklist sync.
  */
 @HiltAndroidApp
 class GunzRadarApplication : Application() {
   override fun onCreate() {
     super.onCreate()
     ReminderNotificationHelper.ensureNotificationChannel(this)
+    ReminderNotificationHelper.scheduleDailyBlocklistSync(this)
   }
 }

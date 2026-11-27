@@ -5,10 +5,15 @@ import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,17 +29,23 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.BluetoothSearching
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothDisabled
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -43,7 +54,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,23 +72,29 @@ import com.example.ui.components.DefensiveScopeBanner
 import com.example.ui.components.LiveSignalMeter
 import com.example.ui.components.PermissionRationaleCard
 import com.example.ui.components.RadarSweepVisual
+import com.example.ui.components.SwipeActionContainer
 import com.example.ui.theme.LocalGunzRadarColors
 import com.example.ui.viewmodel.BleRadarViewModel
+import com.example.util.BidiUtils
 import com.example.util.PermissionHelper
 
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun BluetoothRadarScreen(
+  onShowSnackbar: (String) -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val viewModel: BleRadarViewModel = hiltViewModel()
   val state by viewModel.uiState.collectAsStateWithLifecycle()
 
   val context = LocalContext.current
+  val haptic = LocalHapticFeedback.current
   val requiredPermissions = remember { PermissionHelper.blePermissions() }
   var hasPermission by remember {
     mutableStateOf(PermissionHelper.hasAllPermissions(context, requiredPermissions))
   }
   var permanentlyDenied by remember { mutableStateOf(false) }
+  var expandedAddress by remember { mutableStateOf<String?>(null) }
 
   val enableBtLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -111,7 +130,24 @@ fun BluetoothRadarScreen(
     onDispose { viewModel.stopScan() }
   }
 
-  Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+  val visibleDevices = viewModel.visibleDevices(state)
+  val refreshedMsg = stringResource(R.string.snack_scan_refreshed)
+  val restoredMsg = stringResource(R.string.snack_restored_items)
+
+  PullToRefreshBox(
+    isRefreshing = state.isRefreshing,
+    onRefresh = {
+      haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+      if (hasPermission) {
+        viewModel.pullToRefresh()
+        onShowSnackbar(refreshedMsg)
+      } else {
+        permissionLauncher.launch(requiredPermissions)
+      }
+    },
+    modifier = modifier.fillMaxSize(),
+    contentAlignment = Alignment.TopCenter,
+  ) {
     LazyColumn(
       modifier = Modifier.widthIn(max = 820.dp).fillMaxSize(),
       contentPadding = PaddingValues(16.dp),
@@ -148,16 +184,26 @@ fun BluetoothRadarScreen(
                     color = MaterialTheme.colorScheme.onSurface,
                   )
                   Text(
-                    text = stringResource(R.string.ble_header_subtitle, state.devices.size),
+                    text = stringResource(R.string.ble_header_subtitle, visibleDevices.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.secondary,
                   )
+                  AnimatedVisibility(visible = state.scanning && hasPermission && state.bluetoothEnabled) {
+                    Text(
+                      text = stringResource(R.string.wifi_live_updating),
+                      style = MaterialTheme.typography.labelSmall,
+                      color = LocalGunzRadarColors.current.safe,
+                    )
+                  }
                 }
               }
 
               if (state.scanning) {
                 OutlinedButton(
-                  onClick = { viewModel.stopScan() },
+                  onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    viewModel.stopScan()
+                  },
                   modifier = Modifier.testTag("ble_stop_button"),
                 ) {
                   Icon(Icons.Filled.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -167,6 +213,7 @@ fun BluetoothRadarScreen(
               } else {
                 Button(
                   onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     if (hasPermission) viewModel.startScan()
                     else permissionLauncher.launch(requiredPermissions)
                   },
@@ -184,6 +231,32 @@ fun BluetoothRadarScreen(
             }
 
             DefensiveScopeBanner()
+
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              if (state.ignoredAddresses.isNotEmpty()) {
+                AssistChip(
+                  onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    viewModel.restoreIgnoredDevices()
+                    onShowSnackbar(restoredMsg)
+                  },
+                  leadingIcon = {
+                    Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(16.dp))
+                  },
+                  label = {
+                    Text(stringResource(R.string.action_restore_ignored, state.ignoredAddresses.size))
+                  },
+                )
+              }
+              Text(
+                text = stringResource(R.string.swipe_to_ignore_hint),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
           }
         }
       }
@@ -234,7 +307,7 @@ fun BluetoothRadarScreen(
             }
           }
         }
-      } else if (state.devices.isEmpty()) {
+      } else if (visibleDevices.isEmpty()) {
         item {
           Card(
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -264,8 +337,32 @@ fun BluetoothRadarScreen(
           }
         }
       } else {
-        items(state.devices, key = { it.address }) { device ->
-          BleDeviceCard(device = device)
+        items(visibleDevices, key = { it.address }) { device ->
+          val expanded = expandedAddress == device.address
+          val deviceLabel =
+            if (device.unknownName) stringResource(R.string.ble_unknown_device) else device.name
+          val ignoredToast = stringResource(R.string.snack_ignored_item, BidiUtils.ltrIsolate(deviceLabel))
+          SwipeActionContainer(
+            isDelete = false,
+            onSwiped = {
+              viewModel.ignoreDevice(device.address)
+              onShowSnackbar(ignoredToast)
+            },
+          ) {
+            BleDeviceCard(
+              device = device,
+              expanded = expanded,
+              onToggleExpand = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                expandedAddress = if (expanded) null else device.address
+              },
+              onIgnore = {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                viewModel.ignoreDevice(device.address)
+                onShowSnackbar(ignoredToast)
+              },
+            )
+          }
         }
       }
     }
@@ -273,7 +370,12 @@ fun BluetoothRadarScreen(
 }
 
 @Composable
-private fun BleDeviceCard(device: BleDeviceItem) {
+private fun BleDeviceCard(
+  device: BleDeviceItem,
+  expanded: Boolean,
+  onToggleExpand: () -> Unit,
+  onIgnore: () -> Unit,
+) {
   val extended = LocalGunzRadarColors.current
   val proximityColor =
     when (device.proximityTier) {
@@ -293,9 +395,13 @@ private fun BleDeviceCard(device: BleDeviceItem) {
 
   Card(
     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+    border = BorderStroke(1.dp, if (expanded) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
     shape = MaterialTheme.shapes.medium,
-    modifier = Modifier.fillMaxWidth().testTag("ble_device_card"),
+    modifier =
+      Modifier.fillMaxWidth()
+        .animateContentSize(animationSpec = spring())
+        .clickable(onClick = onToggleExpand)
+        .testTag("ble_device_card"),
   ) {
     Column(
       modifier = Modifier.padding(16.dp),
@@ -308,39 +414,47 @@ private fun BleDeviceCard(device: BleDeviceItem) {
       ) {
         Column(modifier = Modifier.weight(1f)) {
           Text(
-            text = displayName,
+            text = BidiUtils.ltrIsolate(displayName),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )
           Text(
-            text = device.address,
+            text = BidiUtils.formatNetworkId(device.address),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
         }
 
-        Column(horizontalAlignment = Alignment.End) {
-          Text(
-            text = stringResource(R.string.ble_distance_meters, device.estimatedDistanceMeters),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
-          )
-          AssistChip(
-            onClick = {},
-            label = {
-              Text(
-                text = proximityLabel,
-                style = MaterialTheme.typography.labelSmall,
-                color = proximityColor,
-              )
-            },
-            colors =
-              AssistChipDefaults.assistChipColors(
-                containerColor = proximityColor.copy(alpha = 0.14f)
-              ),
-            border = BorderStroke(1.dp, proximityColor.copy(alpha = 0.5f)),
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          Column(horizontalAlignment = Alignment.End) {
+            Text(
+              text = BidiUtils.ltrIsolate(stringResource(R.string.ble_distance_meters, device.estimatedDistanceMeters)),
+              style = MaterialTheme.typography.titleMedium,
+              color = MaterialTheme.colorScheme.primary,
+            )
+            AssistChip(
+              onClick = onToggleExpand,
+              label = {
+                Text(
+                  text = proximityLabel,
+                  style = MaterialTheme.typography.labelSmall,
+                  color = proximityColor,
+                )
+              },
+              colors =
+                AssistChipDefaults.assistChipColors(
+                  containerColor = proximityColor.copy(alpha = 0.14f)
+                ),
+              border = BorderStroke(1.dp, proximityColor.copy(alpha = 0.5f)),
+            )
+          }
+          Icon(
+            imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+            contentDescription = stringResource(R.string.tap_for_details),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 6.dp),
           )
         }
       }
@@ -350,6 +464,33 @@ private fun BleDeviceCard(device: BleDeviceItem) {
         signalDbm = device.rssiDbm,
         signalTier = WifiSignalAnalyzer.classifySignal(device.rssiDbm),
       )
+
+      if (expanded) {
+        Surface(
+          color = MaterialTheme.colorScheme.surface,
+          shape = MaterialTheme.shapes.small,
+          modifier = Modifier.fillMaxWidth(),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+          ) {
+            Text(
+              text = stringResource(R.string.ble_tx_power_detail, BidiUtils.formatDbm(device.txPowerDbm)),
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+              modifier = Modifier.weight(1f),
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            OutlinedButton(onClick = onIgnore) {
+              Icon(Icons.Filled.VisibilityOff, contentDescription = null, modifier = Modifier.size(16.dp))
+              Spacer(modifier = Modifier.width(6.dp))
+              Text(text = stringResource(R.string.action_ignore))
+            }
+          }
+        }
+      }
     }
   }
 }

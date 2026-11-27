@@ -15,8 +15,11 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 /**
  * Hardware-backed Wi-Fi scanner using [WifiManager] and system scan result broadcasts.
@@ -34,8 +37,8 @@ constructor(
   fun isWifiEnabled(): Boolean = runCatching { wifiManager.isWifiEnabled }.getOrDefault(false)
 
   /**
-   * Triggers a foreground Wi-Fi scan and emits updated [WifiNetworkItem] lists
-   * whenever the system posts scan results.
+   * Triggers a foreground Wi-Fi scan and emits live updated [WifiNetworkItem] lists
+   * whenever the system posts scan results or live RSSI values change.
    */
   @SuppressLint("MissingPermission")
   fun observeWifiScans(): Flow<List<WifiNetworkItem>> = callbackFlow {
@@ -59,10 +62,18 @@ constructor(
       ContextCompat.RECEIVER_EXPORTED,
     )
 
-    @Suppress("DEPRECATION")
-    runCatching { wifiManager.startScan() }
+    val liveRefreshJob =
+      launch {
+        while (isActive) {
+          @Suppress("DEPRECATION")
+          runCatching { wifiManager.startScan() }
+          trySend(readCurrentScanResults())
+          delay(2500L)
+        }
+      }
 
     awaitClose {
+      liveRefreshJob.cancel()
       runCatching { context.unregisterReceiver(receiver) }
     }
   }

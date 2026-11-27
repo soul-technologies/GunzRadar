@@ -16,7 +16,9 @@ import kotlinx.coroutines.launch
 
 data class BleRadarUiState(
   val devices: List<BleDeviceItem> = emptyList(),
+  val ignoredAddresses: Set<String> = emptySet(),
   val scanning: Boolean = false,
+  val isRefreshing: Boolean = false,
   val bluetoothSupported: Boolean = true,
   val bluetoothEnabled: Boolean = true,
   val errorMessage: String? = null,
@@ -80,6 +82,23 @@ constructor(
           }
       }
   }
+
+  fun pullToRefresh() {
+    _uiState.update { it.copy(isRefreshing = true) }
+    startScan()
+    _uiState.update { it.copy(isRefreshing = false) }
+  }
+
+  fun ignoreDevice(address: String) {
+    _uiState.update { it.copy(ignoredAddresses = it.ignoredAddresses + address) }
+  }
+
+  fun restoreIgnoredDevices() {
+    _uiState.update { it.copy(ignoredAddresses = emptySet()) }
+  }
+
+  fun visibleDevices(state: BleRadarUiState): List<BleDeviceItem> =
+    state.devices.filterNot { it.address in state.ignoredAddresses }
 
   fun stopScan() {
     scanJob?.cancel()

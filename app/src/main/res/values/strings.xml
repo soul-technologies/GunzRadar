@@ -6,6 +6,7 @@
     <string name="nav_ble_radar">BLE Radar</string>
     <string name="nav_wifi_shield">Wi-Fi Shield</string>
     <string name="nav_my_network">My Network</string>
+    <string name="nav_defense_hub">Defense Hub</string>
     <string name="action_settings">Settings</string>
     <string name="action_scan">Scan Now</string>
     <string name="action_scanning">Scanning…</string>
@@ -13,23 +14,61 @@
     <string name="action_save">Save</string>
     <string name="action_delete">Delete</string>
     <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
     <string name="action_retry">Retry</string>
+    <string name="action_back">Back</string>
+    <string name="action_share">Re-Share</string>
+    <string name="action_open">Open</string>
+    <string name="action_copy">Copy</string>
     <string name="action_open_settings">Open App Settings</string>
     <string name="action_grant_permission">Continue &amp; Grant Permission</string>
     <string name="action_enable_bluetooth">Enable Bluetooth</string>
+    <string name="action_ignore">Ignore</string>
+    <string name="action_restore_ignored">Restore Hidden (%1$d)</string>
+    <string name="tap_for_details">Tap card for live details</string>
+    <string name="swipe_to_ignore_hint">Swipe card to ignore • Pull down to refresh</string>
     <string name="defensive_scope_banner">Defensive awareness tool for your own phone and home network only.</string>
+    <string name="android10_nonroot_badge">Android 10+ Non-Root Mode</string>
+    <string name="risk_high">HIGH RISK</string>
+    <string name="risk_medium">MEDIUM</string>
+    <string name="risk_low">LOW</string>
+    <string name="unavailable_label">Unavailable</string>
 
-    <!-- Auth Screen -->
+    <!-- Snackbars & Interactive Feedback -->
+    <string name="snack_ignored_item">Hidden %1$s from this scan list</string>
+    <string name="snack_restored_items">Restored all hidden devices</string>
+    <string name="snack_scan_refreshed">Live scan refreshed</string>
+    <string name="snack_language_changed">Language updated</string>
+    <string name="snack_theme_changed">Appearance updated</string>
+    <string name="snack_keys_saved">API keys saved locally</string>
+    <string name="snack_siren_disarmed">Anti-theft siren disarmed</string>
+    <string name="snack_baseline_saved">Router baseline saved to local trust profile</string>
+    <string name="snack_guard_updated">Guard service preference updated</string>
+    <string name="snack_custom_rule_saved">Custom DNS rule saved</string>
+    <string name="snack_snapshot_deleted">Saved snapshot deleted</string>
+    <string name="snack_report_deleted">Audit report deleted</string>
+    <string name="snack_device_deleted">Saved home device removed</string>
+    <string name="snack_pin_updated">Disarm PIN updated and siren armed</string>
+
+    <!-- Auth & Guest Mode -->
     <string name="auth_title">GunzRadar</string>
     <string name="auth_subtitle">Defensive Network &amp; Signal Awareness</string>
-    <string name="auth_description">Inspect nearby Wi-Fi &amp; BLE signals, audit public Wi-Fi safety, and monitor devices on your home network with encrypted offline-first cloud sync.</string>
+    <string name="auth_description">Inspect nearby Wi-Fi &amp; BLE signals, shield public Wi-Fi with rootless DNS filtering, audit apps and links, and protect your own device &amp; home router.</string>
     <string name="auth_sign_in_google">Sign in with Google</string>
     <string name="auth_continue_guest">Continue without signing in</string>
     <string name="auth_guest_user">Guest</string>
     <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_continue_guest">Continue as guest</string>
+    <string name="auth_guest_note">Guest mode works immediately offline on this device. Cloud backup and cross-device sync are disabled until you sign in with Google.</string>
     <string name="auth_cancelled">Sign-in was cancelled. Tap below to try again.</string>
     <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_exit_guest">Exit Guest Mode</string>
     <string name="auth_signed_in_as">Signed in as %1$s</string>
+    <string name="guest_user_label">Guest (Local Device)</string>
+    <string name="guest_mode_title">Guest Mode — Local Storage Only</string>
+    <string name="guest_cloud_disabled_note">Cloud sync is disabled in guest mode. Snapshots, reports, and device labels remain stored only on this phone.</string>
+    <string name="guest_sign_in_upgrade">Sign in with Google to Sync</string>
 
     <!-- Permissions Rationales -->
     <string name="perm_wifi_title">Location &amp; Nearby Wi-Fi Access Needed</string>
@@ -38,25 +77,33 @@
     <string name="perm_ble_rationale">Android requires Location on Android 10 (and Nearby Devices on Android 12+) to discover nearby Bluetooth Low Energy beacons and estimate their signal distance. Scans stay private to your account.</string>
     <string name="perm_lan_title">Wi-Fi &amp; Location Access Needed</string>
     <string name="perm_lan_rationale">To identify your current Wi-Fi subnet and discover devices on your own home router, Android requires Location access alongside Wi-Fi state.</string>
+    <string name="perm_cell_title">Location Access Needed for Cell Tower Info</string>
+    <string name="perm_cell_rationale">Android requires Fine Location permission to read serving cellular tower IDs exposed by the modem. Data stays local on your phone.</string>
     <string name="perm_notif_title">Notification Permission</string>
-    <string name="perm_notif_rationale">Allow notifications to receive your optional daily reminder to check Wi-Fi safety.</string>
+    <string name="perm_notif_rationale">Allow notifications for Public Wi-Fi shield prompts, USB data alerts, theft siren status, and daily reminders.</string>
     <string name="perm_denied_hint">Permission was denied. You can enable it anytime in App Settings.</string>
 
     <!-- Wi-Fi Radar -->
     <string name="wifi_header_title">Nearby Wi-Fi Radar</string>
     <string name="wifi_header_subtitle">%1$d access points detected</string>
+    <string name="wifi_live_updating">Live signal stream active</string>
     <string name="wifi_hidden_ssid">Hidden Network</string>
     <string name="wifi_channel_label">Ch %1$d (%2$d MHz)</string>
     <string name="wifi_dbm_value">%1$d dBm</string>
+    <string name="wifi_band_24">2.4 GHz Band</string>
+    <string name="wifi_band_5">5 GHz Band</string>
+    <string name="wifi_band_6">6 GHz Band</string>
     <string name="wifi_filter_all">All</string>
     <string name="wifi_filter_secure">Secure</string>
     <string name="wifi_filter_open">Open / Weak</string>
     <string name="wifi_saved_snapshots">Saved Snapshots (%1$d)</string>
     <string name="wifi_save_snapshot">Save Snapshot</string>
-    <string name="wifi_snapshot_saved">Snapshot saved to cloud &amp; offline cache</string>
+    <string name="wifi_snapshot_saved">Snapshot saved</string>
     <string name="wifi_empty_title">No Wi-Fi networks scanned yet</string>
     <string name="wifi_empty_body">Ensure Wi-Fi is turned on and tap Scan Now to measure nearby access points.</string>
     <string name="wifi_disabled_warning">Wi-Fi is currently disabled on your device.</string>
+    <string name="wifi_detail_advice_secure">Strong wireless encryption protects local air traffic.</string>
+    <string name="wifi_detail_advice_open">Open or legacy encryption exposes local Wi-Fi frames. Use Public Wi-Fi Shield if connecting.</string>
 
     <!-- Bluetooth Radar -->
     <string name="ble_header_title">Bluetooth LE Radar</string>
@@ -66,11 +113,12 @@
     <string name="ble_proximity_immediate">Immediate</string>
     <string name="ble_proximity_near">Near</string>
     <string name="ble_proximity_far">Far</string>
+    <string name="ble_tx_power_detail">Estimated Tx Power: %1$s • Last Packet: Live</string>
     <string name="ble_empty_title">No BLE signals detected yet</string>
     <string name="ble_empty_body">Tap Scan Now to listen for nearby Bluetooth Low Energy beacons and wearables.</string>
     <string name="ble_disabled_warning">Bluetooth is turned off. Turn it on to scan nearby BLE devices.</string>
 
-    <!-- Public Wi-Fi Shield -->
+    <!-- Public Wi-Fi Shield + One-Tap Lockdown + PDF Export -->
     <string name="shield_header_title">Public Wi-Fi Shield</string>
     <string name="shield_run_audit">Run Safety Audit</string>
     <string name="shield_auditing">Inspecting network…</string>
@@ -83,7 +131,15 @@
     <string name="shield_check_captive">Captive Portal</string>
     <string name="shield_check_dns">DNS &amp; Private DNS</string>
     <string name="shield_check_https">HTTPS Certificate Sanity</string>
-    <string name="shield_save_report">Save Audit Report</string>
+    <string name="shield_badge_portal">Portal</string>
+    <string name="shield_badge_clean">Clean</string>
+    <string name="shield_badge_pending">Pending</string>
+    <string name="shield_badge_alert">Alert</string>
+    <string name="shield_badge_dot">DoT</string>
+    <string name="shield_badge_none">None</string>
+    <string name="shield_save_report">Save Report</string>
+    <string name="shield_export_pdf">Save PDF</string>
+    <string name="shield_pdf_saved">PDF report saved to Reports Archive</string>
     <string name="shield_report_saved">Shield report saved to history</string>
     <string name="shield_recent_reports">Audit History (%1$d)</string>
     <string name="shield_not_on_wifi">Not connected to a Wi-Fi network. Connect to Wi-Fi to inspect it.</string>
@@ -101,6 +157,20 @@
     <string name="shield_dns_none_desc">No active DNS servers reported for this network.</string>
     <string name="shield_https_ok_desc">TLS handshake succeeded (%1$s). Valid certificate issued by %2$s.</string>
     <string name="shield_https_fail_desc">HTTPS certificate check failed or intercepted (%1$s). Avoid entering sensitive credentials.</string>
+    <string name="shield_one_tap_lockdown">One-Tap Lockdown</string>
+    <string name="shield_stop_vpn_blocker">Stop DNS Blocker</string>
+    <string name="shield_cut_wifi">Cut Wi-Fi</string>
+    <string name="shield_lockdown_confirm_title">Activate One-Tap Lockdown?</string>
+    <string name="shield_lockdown_confirm_body">This will start the local-VPN DNS blocker to filter trackers and phishing domains, then run a full audit of Wi-Fi encryption, Router ARP/DNS, and HTTPS certificates. You can also cut Wi-Fi immediately afterward.</string>
+    <string name="shield_cut_wifi_confirm_title">Disconnect From Wi-Fi?</string>
+    <string name="shield_cut_wifi_confirm_body">Android 10+ does not allow third-party apps to disable Wi-Fi silently. Confirming opens the system Wi-Fi quick panel so you can toggle Wi-Fi off in one tap.</string>
+    <string name="shield_trust_network">Trust This Network</string>
+    <string name="shield_untrust_network">Trusted Network ✓</string>
+    <string name="shield_trust_confirm_title">Save Network to Trust List?</string>
+    <string name="shield_trust_confirm_body">Saving "%1$s" as trusted suppresses public Wi-Fi auto-prompts and records its current gateway &amp; DNS baseline for Router Guard.</string>
+    <string name="shield_open_reports_archive">Reports Archive</string>
+    <string name="shield_open_network_tools">Router, MITM &amp; MAC</string>
+    <string name="shield_gw_dns_summary">Gateway: %1$s • DNS: %2$s</string>
 
     <!-- My Network -->
     <string name="lan_header_title">My Home Network</string>
@@ -113,9 +183,232 @@
     <string name="lan_label_dialog_title">Label Network Device</string>
     <string name="lan_label_field">Friendly Name (e.g., Living Room TV)</string>
     <string name="lan_trusted_toggle">Mark as trusted home device</string>
+    <string name="lan_save_trust_confirm_title">Update Home Trust List?</string>
+    <string name="lan_save_trust_confirm_body">Save "%1$s" (%2$s) to your home device trust list?</string>
     <string name="lan_saved_devices">Saved Home Devices (%1$d)</string>
     <string name="lan_empty_title">Ready to inspect your home Wi-Fi</string>
     <string name="lan_empty_body">Connect to your home Wi-Fi and tap Scan Now to list active devices with IP and hostname.</string>
+    <string name="lan_open_iot_guide">Guest-Network IoT Guide</string>
+    <string name="lan_router_mac_arp">Gateway MAC: %1$s • ARP Entries: %2$s</string>
+    <string name="lan_latency_ms">Response time: %1$s</string>
+
+    <!-- Defense Hub -->
+    <string name="hub_title">Defense Hub</string>
+    <string name="hub_subtitle">Device, DNS, App, Link &amp; Network Defense Suite</string>
+    <string name="hub_dns_rules_badge">%1$s blocked • %2$s rules</string>
+    <string name="hub_reports_badge">%1$s PDF</string>
+    <string name="hub_card_dns_title">DNS Blocker &amp; Traffic Map</string>
+    <string name="hub_card_dns_desc">Rootless local VPN DNS filter, daily OpenPhish feed, tracker counters, and per-app DNS queries.</string>
+    <string name="hub_card_inspector_title">Link, APK &amp; File Inspector</string>
+    <string name="hub_card_inspector_desc">Check URLs &amp; redirects, pre-scan APKs before install, and verify SHA-256 via VirusTotal.</string>
+    <string name="hub_card_device_title">Device &amp; Sensor Guard</string>
+    <string name="hub_card_device_desc">Theft siren with PIN, USB data alerts, cell tower monitor, accessibility &amp; privacy audit.</string>
+    <string name="hub_card_network_title">Router, MITM &amp; MAC Tools</string>
+    <string name="hub_card_network_desc">ARP/DNS hijack guard, TLS root CA / MITM check, and Android 10 MAC randomization helper.</string>
+    <string name="hub_card_reports_title">PDF Reports Archive</string>
+    <string name="hub_card_reports_desc">Browse, open, and re-share all generated PDF network security reports.</string>
+    <string name="hub_card_academy_title">IoT Guide &amp; Hack Trainer</string>
+    <string name="hub_card_academy_desc">Step-by-step guest Wi-Fi setup and interactive phishing / hacked-account / lost-phone drills.</string>
+
+    <!-- DNS Shield, Blocklist, Tracker Counter, App Traffic Map -->
+    <string name="dns_title">DNS &amp; Traffic Shield</string>
+    <string name="dns_vpn_active">Local DNS VPN Active</string>
+    <string name="dns_vpn_inactive">Local DNS VPN Stopped</string>
+    <string name="dns_today_fallback">Today</string>
+    <string name="dns_start_vpn">Start DNS Blocker</string>
+    <string name="dns_stop_vpn">Stop DNS Blocker</string>
+    <string name="dns_confirm_start_title">Start Local-VPN DNS Blocker?</string>
+    <string name="dns_confirm_start_body">GunzRadar will create an on-device VPN interface solely to filter DNS requests against tracker and phishing blocklists without root.</string>
+    <string name="dns_confirm_stop_title">Stop DNS Blocker?</string>
+    <string name="dns_confirm_stop_body">DNS tracker and phishing filtering will stop until you turn the shield back on.</string>
+    <string name="dns_honest_note">Honest Android 10 Note: Without root, GunzRadar uses a local DNS-only VPN. Only queried domain names and per-app DNS counts are visible—encrypted HTTPS payloads stay private, and apps using custom DoH may bypass system DNS.</string>
+    <string name="dns_blocked_today">Blocked Today</string>
+    <string name="dns_queries_today">DNS Queries Today</string>
+    <string name="dns_category_breakdown">Blocked by Category &amp; App Type</string>
+    <string name="dns_app_traffic_map">App DNS Traffic Map</string>
+    <string name="dns_no_traffic_yet">No DNS queries recorded today yet. Start the DNS blocker to observe app DNS lookups.</string>
+    <string name="dns_blocklist_title">Auto-Updating Threat Feed</string>
+    <string name="dns_feed_counts">Feed: %1$s • Built-in: %2$s • Block: %3$s • Allow: %4$s</string>
+    <string name="dns_rule_block_tag">BLOCK: %1$s</string>
+    <string name="dns_rule_allow_tag">ALLOW: %1$s</string>
+    <string name="dns_app_queries_count">%1$s DNS</string>
+    <string name="dns_app_blocked_count">%1$s blocked</string>
+    <string name="dns_update_feed_now">Update Feed Now</string>
+    <string name="dns_confirm_update_feed_title">Download Daily Threat Feed?</string>
+    <string name="dns_confirm_update_feed_body">Fetch the latest public OpenPhish/URLhaus domain feed and merge with your custom rules? Built-in rules remain active offline.</string>
+    <string name="dns_add_custom_block">Block Domain (e.g. tracker.example)</string>
+    <string name="dns_add_custom_allow">Allow Domain (exception)</string>
+    <string name="dns_confirm_custom_title">Update Custom DNS Rule?</string>
+    <string name="dns_confirm_custom_body">Apply rule for "%1$s" to your local DNS filter?</string>
+    <string name="dns_cat_ads">Ads</string>
+    <string name="dns_cat_analytics">Analytics</string>
+    <string name="dns_cat_social">Social</string>
+    <string name="dns_cat_phishing">Phishing &amp; Malware</string>
+    <string name="dns_cat_telemetry">Telemetry</string>
+    <string name="dns_cat_other">Other</string>
+    <string name="dns_app_cat_browsers">Browsers</string>
+    <string name="dns_app_cat_social">Social</string>
+    <string name="dns_app_cat_media">Media</string>
+    <string name="dns_app_cat_shopping">Shopping</string>
+    <string name="dns_app_cat_system">System</string>
+    <string name="dns_app_cat_other">Other Apps</string>
+
+    <!-- Link, APK, File Hash & VirusTotal Inspector -->
+    <string name="insp_title">Link, APK &amp; File Inspector</string>
+    <string name="insp_link_section">Stronger Link Checker</string>
+    <string name="insp_link_hint">Paste URL (e.g. https://example.com)</string>
+    <string name="insp_link_check_btn">Inspect Link</string>
+    <string name="insp_link_sb_checked">Safe Browsing: Checked</string>
+    <string name="insp_link_local_mode">Local Feed + Heuristics</string>
+    <string name="insp_link_final_url">Final URL: %1$s</string>
+    <string name="insp_link_matched_list">Matched threat/tracker list: %1$s</string>
+    <string name="insp_link_sb_threats">Safe Browsing threats: %1$s</string>
+    <string name="insp_redirect_chain">Redirect Chain (%1$d hops)</string>
+    <string name="insp_apk_section">APK Pre-Install Analyzer</string>
+    <string name="insp_apk_pick_btn">Pick APK File (.apk)</string>
+    <string name="insp_apk_note">Analyzes package name, signing certificate SHA-256, file hash, and permissions BEFORE you install—without requiring install permissions.</string>
+    <string name="insp_apk_meta">Version %1$s (%2$s) • minSdk %3$s / targetSdk %4$s</string>
+    <string name="insp_apk_sha256">APK SHA-256: %1$s</string>
+    <string name="insp_apk_signer">Signer: %1$s</string>
+    <string name="insp_apk_cert_sha256">Cert SHA-256: %1$s</string>
+    <string name="insp_apk_perm_summary">Permissions: %1$s total (%2$s HIGH, %3$s MEDIUM)</string>
+    <string name="insp_file_section">File SHA-256 &amp; VirusTotal</string>
+    <string name="insp_file_pick_btn">Pick Any File</string>
+    <string name="insp_file_bytes">%1$s bytes</string>
+    <string name="insp_file_sha256">SHA-256: %1$s</string>
+    <string name="insp_vt_lookup_btn">Check Hash on VirusTotal</string>
+    <string name="insp_vt_missing_key">Enter your optional VirusTotal API key in Settings to look up hashes online.</string>
+    <string name="insp_vt_not_found">VirusTotal: Hash not found in database (unknown file).</string>
+    <string name="insp_vt_stats">VirusTotal: malicious %1$s • suspicious %2$s • harmless %3$s • undetected %4$s</string>
+
+    <!-- Device & Sensor Guard -->
+    <string name="guard_title">Device &amp; Sensor Guard</string>
+    <string name="guard_bg_service_title">Public Wi-Fi &amp; USB Guard Service</string>
+    <string name="guard_bg_service_desc">Monitors Wi-Fi changes to prompt before joining open/unknown hotspots (never silent) and warns when USB data/accessories attach.</string>
+    <string name="guard_confirm_service_title">Change Guard Service State?</string>
+    <string name="guard_confirm_service_body">Enable or disable the persistent background guard notification for Public Wi-Fi auto-prompts and USB warnings?</string>
+    <string name="siren_title">Anti-Theft Siren</string>
+    <string name="siren_desc">Sounds a loud alarm if your phone is picked up or unplugged while armed.</string>
+    <string name="siren_arm_btn">Arm Theft Siren</string>
+    <string name="siren_disarm_btn">Disarm With PIN</string>
+    <string name="siren_pin_btn">Set PIN</string>
+    <string name="siren_pin_field_label">PIN (4–8 digits)</string>
+    <string name="siren_status_disarmed">Disarmed</string>
+    <string name="siren_status_grace">Arming (3s settle)…</string>
+    <string name="siren_status_armed">Armed &amp; Monitoring</string>
+    <string name="siren_status_alarming">ALARM TRIGGERED</string>
+    <string name="siren_status_line">Status: %1$s</string>
+    <string name="siren_confirm_arm_title">Arm Theft Siren?</string>
+    <string name="siren_confirm_arm_body">After 3 seconds to set your phone down, moving the phone or unplugging the charger will sound a loud alarm until your PIN is entered.</string>
+    <string name="siren_pin_setup_title">Set Disarm PIN (4–8 digits)</string>
+    <string name="siren_pin_enter_title">Enter PIN to Disarm Siren</string>
+    <string name="siren_pin_wrong">Incorrect PIN. Try again.</string>
+    <string name="siren_notif_armed_title">GunzRadar Theft Guard Armed</string>
+    <string name="siren_notif_armed_body">Motion and power-unplug monitoring active. PIN required to disarm.</string>
+    <string name="siren_notif_alarm_title">THEFT ALARM TRIGGERED!</string>
+    <string name="siren_reason_moved">Phone movement detected while armed.</string>
+    <string name="siren_reason_unplugged">Charger power disconnected while armed.</string>
+    <string name="usb_title">USB Data &amp; Accessory Alerts</string>
+    <string name="usb_empty">No USB data or accessory warnings recorded yet.</string>
+    <string name="usb_warning_data_detected">USB data mode active (%1$s). Untrusted chargers/ports can access data.</string>
+    <string name="usb_warning_device_attached">External USB host device connected.</string>
+    <string name="usb_warning_accessory_attached">USB accessory attached.</string>
+    <string name="cell_title">Cell Tower Change Detector</string>
+    <string name="cell_indicative_note">Indicative Only: Android without root cannot inspect baseband signaling to confirm IMSI catchers. Sudden 4G-to-2G downgrades or rapid TAC changes are heuristic warnings only.</string>
+    <string name="cell_sample_btn">Sample Serving Cell</string>
+    <string name="cell_snapshot_line">%1$s • PLMN %2$s • TAC %3$s • CID %4$s (%5$s)</string>
+    <string name="acc_title">Accessibility Services Audit</string>
+    <string name="acc_open_settings">System Accessibility Settings</string>
+    <string name="acc_none_enabled">No Accessibility Services are currently enabled.</string>
+    <string name="priv_title">App Privacy Permissions Summary</string>
+    <string name="priv_honest_note">Honest Android Note: On Android 10 all installed apps are audited; on Android 11+ launcher-visible apps are audited without broad QUERY_ALL_PACKAGES permission.</string>
+    <string name="priv_open_app_info">App Info</string>
+    <string name="priv_filter_camera">Camera</string>
+    <string name="priv_filter_mic">Microphone</string>
+    <string name="priv_filter_gps">Location</string>
+    <string name="priv_filter_contacts">Contacts</string>
+
+    <!-- Network Defense Tools (Router Guard, MITM, MAC, Reports, Academy) -->
+    <string name="nettools_title">Router, MITM &amp; MAC Tools</string>
+    <string name="router_guard_title">Router Guard (ARP &amp; DNS Hijack)</string>
+    <string name="router_save_baseline_btn">Save Baseline</string>
+    <string name="router_confirm_baseline_title">Save Router Trust Baseline?</string>
+    <string name="router_confirm_baseline_body">Store the current gateway IP, gateway MAC, and DNS servers for "%1$s" so GunzRadar warns if they ever change?</string>
+    <string name="router_ssid_gw_line">SSID: %1$s • Gateway: %2$s (%3$s)</string>
+    <string name="router_dns_arp_line">DNS: %1$s • ARP Entries: %2$s</string>
+    <string name="router_arp_dup_warn">ARP Duplicate MAC Warning: %1$s</string>
+    <string name="router_arp_android11_note">ARP table entries read directly on Android 10 (API 29). Android 11+ restricts /proc/net/arp without root, while gateway IP, DNS servers, NXDOMAIN hijack checks, and saved baseline drift remain active.</string>
+    <string name="mitm_title">HTTPS Certificate / MITM Checker</string>
+    <string name="mitm_user_cas">User-Installed Root CAs: %1$d</string>
+    <string name="mitm_spki_prefix">SPKI SHA-256: %1$s</string>
+    <string name="mac_title">MAC Randomization Helper</string>
+    <string name="mac_open_wifi_settings">Open Wi-Fi Settings</string>
+    <string name="mac_state_randomized">Randomized / locally administered MAC active (%1$s)</string>
+    <string name="mac_state_masked">OS-protected masked MAC privacy (%1$s)</string>
+    <string name="mac_state_hardware">Hardware OUI MAC visible to network (%1$s)</string>
+    <string name="mac_android10_note">Android 10+ does not allow third-party apps to change MAC randomization programmatically. Open Wi-Fi Settings → Gear icon on your network → Privacy → Use randomized MAC.</string>
+
+    <!-- Reports Archive -->
+    <string name="reports_title">PDF Reports Archive</string>
+    <string name="reports_empty">No PDF reports saved yet. Run a Public Wi-Fi Shield audit and tap Save PDF.</string>
+    <string name="reports_missing_file">PDF file missing from local storage</string>
+    <string name="reports_no_viewer">No PDF viewer app installed</string>
+    <string name="reports_confirm_delete_title">Delete PDF Report?</string>
+    <string name="reports_confirm_delete_body">Permanently delete "%1$s" from the local archive?</string>
+
+    <!-- IoT Guest Guide & Hack-Response Trainer -->
+    <string name="academy_title">IoT Guide &amp; Hack Trainer</string>
+    <string name="iot_guide_title">Guest-Network IoT Isolation Guide</string>
+    <string name="iot_step1_title">1. Enable Dedicated Guest Wi-Fi</string>
+    <string name="iot_step1_desc">Log into your router admin page (e.g. 192.168.1.1) and create a separate 2.4 GHz Guest SSID for smart plugs, cameras, and TVs.</string>
+    <string name="iot_step2_title">2. Turn On Client / AP Isolation</string>
+    <string name="iot_step2_desc">Enable Client Isolation so IoT gadgets cannot probe or reach your phone or laptop.</string>
+    <string name="iot_step3_title">3. Enforce WPA2-AES or WPA3</string>
+    <string name="iot_step3_desc">Never leave the guest IoT SSID open or on WEP/TKIP. Use a unique passphrase different from your main Wi-Fi.</string>
+    <string name="iot_step4_title">4. Disable UPnP &amp; Router Admin Access</string>
+    <string name="iot_step4_desc">Block UPnP port forwarding and router admin UI login from guest clients.</string>
+    <string name="iot_step5_title">5. Verify Isolation in GunzRadar</string>
+    <string name="iot_step5_desc">Join the guest Wi-Fi briefly and scan My Network—your main PC or NAS should not appear.</string>
+
+    <string name="trainer_title">Hack-Response Interactive Trainer</string>
+    <string name="trainer_tab_phishing">Phishing</string>
+    <string name="trainer_tab_account">Hacked Account</string>
+    <string name="trainer_tab_lost_phone">Lost Phone</string>
+    <string name="trainer_ph_1_t">Close tab &amp; rotate password from official bookmark</string>
+    <string name="trainer_ph_1_d">If you typed a password, change it immediately on the real site without clicking links in messages.</string>
+    <string name="trainer_ph_2_t">Revoke active sessions &amp; enable App 2FA / Passkeys</string>
+    <string name="trainer_ph_2_d">Sign out all other sessions and avoid SMS 2FA where possible.</string>
+    <string name="trainer_ph_3_t">Inspect URL &amp; installed apps in GunzRadar</string>
+    <string name="trainer_ph_3_d">Run suspicious URLs through Link Checker and review enabled Accessibility services.</string>
+    <string name="trainer_ha_1_t">Secure primary recovery email first</string>
+    <string name="trainer_ha_1_d">Change your primary email password, check forwarding rules, and remove unknown OAuth apps.</string>
+    <string name="trainer_ha_2_t">Rotate reused passwords everywhere</string>
+    <string name="trainer_ha_2_d">Never reuse compromised passwords across banking, cloud, or social accounts.</string>
+    <string name="trainer_ha_3_t">Warn contacts &amp; review account activity</string>
+    <string name="trainer_ha_3_d">Alert friends if attackers messaged them and check bank/card transactions.</string>
+    <string name="trainer_lp_1_t">Lock or erase via Google Find My Device</string>
+    <string name="trainer_lp_1_d">From a trusted computer, lock the screen and locate or wipe the handset immediately.</string>
+    <string name="trainer_lp_2_t">Suspend your SIM / eSIM with carrier</string>
+    <string name="trainer_lp_2_d">Prevent attackers from reading SMS OTP codes on another device.</string>
+    <string name="trainer_lp_3_t">Revoke Google &amp; banking device tokens</string>
+    <string name="trainer_lp_3_d">Remove the missing phone from your Google Account Devices list.</string>
+
+    <string name="trainer_quiz_header">Interactive Drill Quiz (%1$s)</string>
+    <string name="quiz_q1_prompt">You clicked a lookalike bank link and entered your password. What is the first defensive step?</string>
+    <string name="quiz_q1_o1">Change the bank &amp; email password from the official app/bookmark and end all active sessions</string>
+    <string name="quiz_q1_o2">Wait 24 hours to see if money moves</string>
+    <string name="quiz_q1_o3">Install an APK sent by support over chat</string>
+    <string name="quiz_q1_exp">Rotating passwords immediately from a verified bookmark and revoking active sessions cuts off attacker access.</string>
+    <string name="quiz_q2_prompt">Why should smart cameras and bulbs live on an isolated Guest Wi-Fi SSID?</string>
+    <string name="quiz_q2_o1">To make Wi-Fi faster on 5 GHz only</string>
+    <string name="quiz_q2_o2">So a compromised IoT device cannot laterally scan or reach your phone and PC on the LAN</string>
+    <string name="quiz_q2_o3">Because Guest Wi-Fi disables encryption automatically</string>
+    <string name="quiz_q2_exp">Client isolation prevents smart home gadgets from reaching personal devices on the main subnet.</string>
+    <string name="quiz_q3_prompt">When your phone is lost or stolen, why suspend your SIM card immediately?</string>
+    <string name="quiz_q3_o1">To keep battery charged longer</string>
+    <string name="quiz_q3_o2">To stop thieves from moving the SIM into another phone to intercept SMS OTP codes</string>
+    <string name="quiz_q3_o3">To reset your Wi-Fi MAC address</string>
+    <string name="quiz_q3_exp">Attackers can insert an unlocked SIM into another handset to hijack SMS two-factor codes.</string>
 
     <!-- Settings & Notifications -->
     <string name="settings_title">Settings &amp; Sync</string>
@@ -131,12 +424,37 @@
     <string name="settings_reminders_desc">Get a daily notification reminding you to audit your Wi-Fi connection.</string>
     <string name="settings_reminder_hour">Reminder Time: %1$02d:00</string>
     <string name="settings_test_notification">Send Test Notification</string>
+    <string name="settings_api_keys_title">Optional Security API Keys</string>
+    <string name="settings_safebrowsing_label">Google Safe Browsing API Key (Optional)</string>
+    <string name="settings_virustotal_label">VirusTotal API Key (Optional)</string>
+    <string name="settings_save_keys_confirm_title">Save API Keys Locally?</string>
+    <string name="settings_save_keys_confirm_body">Keys are stored strictly in private device DataStore for Link Checker and VirusTotal hash lookups.</string>
     <string name="settings_offline_cache">Cloud Sync &amp; Offline Cache Active</string>
     <string name="settings_offline_cache_desc">Your snapshots, shield reports, and home device labels are cached locally and sync automatically when online.</string>
 
-    <!-- Notification Channel & Content -->
+    <!-- Notification Channels & Foreground Prompts -->
     <string name="notif_channel_name">Daily Network Check</string>
     <string name="notif_channel_desc">Daily defensive reminders to audit your Wi-Fi safety in GunzRadar.</string>
+    <string name="notif_guard_channel_name">Security &amp; USB Alerts</string>
+    <string name="notif_guard_channel_desc">Alerts for unknown/open Wi-Fi prompts, USB data connections, and cell tower shifts.</string>
+    <string name="notif_fgs_channel_name">Background Shield Services</string>
+    <string name="notif_fgs_channel_desc">Ongoing status notifications for local DNS VPN and Guard Service.</string>
+    <string name="notif_alarm_channel_name">Anti-Theft Siren Alarm</string>
+    <string name="notif_alarm_channel_desc">High-priority alert when the armed anti-theft siren is triggered.</string>
     <string name="notif_daily_title">GunzRadar Daily Shield Check</string>
     <string name="notif_daily_body">Connected to Wi-Fi today? Run a quick Public Wi-Fi Shield check to verify encryption, DNS, and HTTPS safety.</string>
+    <string name="notif_public_wifi_title">New Wi-Fi: %1$s</string>
+    <string name="notif_public_wifi_body">%1$s Tap Approve &amp; Open Shield to review and activate DNS protection.</string>
+    <string name="notif_public_wifi_approve">Approve &amp; Open Shield</string>
+    <string name="notif_usb_title">USB Connection Warning</string>
+    <string name="notif_cell_title">Suspicious Cell Tower Change</string>
+    <string name="vpn_notif_title">GunzRadar DNS Shield Running</string>
+    <string name="vpn_notif_body">Filtering tracker &amp; phishing DNS queries locally on device (no root).</string>
+    <string name="vpn_unknown_app">System / Unattributed</string>
+    <string name="guard_notif_title">GunzRadar Network &amp; USB Guard</string>
+    <string name="guard_notif_body">Watching Wi-Fi joins (prompt-only) and USB data connections.</string>
+    <string name="guard_reason_open_wifi">Open unencrypted network detected.</string>
+    <string name="guard_reason_captive">Captive portal interception detected.</string>
+    <string name="guard_reason_weak_enc">Weak wireless encryption (%1$s).</string>
+    <string name="guard_reason_unknown_net">Network is not in your confirmed Trust List.</string>
 </resources>

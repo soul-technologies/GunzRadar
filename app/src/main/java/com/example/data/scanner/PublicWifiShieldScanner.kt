@@ -16,6 +16,7 @@ import com.example.domain.model.ShieldAuditResult
 import com.example.domain.model.ShieldCheckItem
 import com.example.domain.model.ShieldCheckKind
 import com.example.domain.model.ShieldCheckStatus
+import com.example.util.BidiUtils
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.net.URL
 import java.security.cert.X509Certificate
@@ -138,8 +139,9 @@ constructor(
         when {
           privateDnsActive -> privateDnsHost ?: "Private DNS (DoT)"
           dnsServers.isNotEmpty() -> dnsServers.take(2).joinToString(", ")
-          else -> "None"
+          else -> localizedContext.getString(R.string.shield_badge_none)
         }
+      val isolatedDns = BidiUtils.ltrIsolate(dnsSummaryText)
       val dnsStatus =
         when (dnsClassification) {
           DnsClassification.PRIVATE_ENCRYPTED,
@@ -150,11 +152,11 @@ constructor(
       val dnsDesc =
         when (dnsClassification) {
           DnsClassification.PRIVATE_ENCRYPTED ->
-            localizedContext.getString(R.string.shield_dns_private_desc, dnsSummaryText)
+            localizedContext.getString(R.string.shield_dns_private_desc, isolatedDns)
           DnsClassification.KNOWN_PUBLIC_TRUSTED ->
-            localizedContext.getString(R.string.shield_dns_trusted_desc, dnsSummaryText)
+            localizedContext.getString(R.string.shield_dns_trusted_desc, isolatedDns)
           DnsClassification.LOCAL_ROUTER_OR_ISP ->
-            localizedContext.getString(R.string.shield_dns_router_desc, dnsSummaryText)
+            localizedContext.getString(R.string.shield_dns_router_desc, isolatedDns)
           DnsClassification.MISSING -> localizedContext.getString(R.string.shield_dns_none_desc)
         }
 
@@ -163,11 +165,14 @@ constructor(
         if (tlsCheck.healthy) {
           localizedContext.getString(
             R.string.shield_https_ok_desc,
-            tlsCheck.protocol,
-            tlsCheck.issuer,
+            BidiUtils.ltrIsolate(tlsCheck.protocol),
+            BidiUtils.ltrIsolate(tlsCheck.issuer),
           )
         } else {
-          localizedContext.getString(R.string.shield_https_fail_desc, tlsCheck.errorDetail)
+          localizedContext.getString(
+            R.string.shield_https_fail_desc,
+            BidiUtils.ltrIsolate(tlsCheck.errorDetail),
+          )
         }
 
       val verdictText =
@@ -190,21 +195,30 @@ constructor(
             id = "captive",
             titleKey = ShieldCheckKind.CAPTIVE_PORTAL,
             status = captiveStatus,
-            valueBadge = if (captivePortal) "Portal" else if (validated) "Clean" else "Pending",
+            valueBadge =
+              when {
+                captivePortal -> localizedContext.getString(R.string.shield_badge_portal)
+                validated -> localizedContext.getString(R.string.shield_badge_clean)
+                else -> localizedContext.getString(R.string.shield_badge_pending)
+              },
             detailText = captiveDesc,
           ),
           ShieldCheckItem(
             id = "dns",
             titleKey = ShieldCheckKind.DNS,
             status = dnsStatus,
-            valueBadge = if (privateDnsActive) "DoT" else dnsSummaryText.take(18),
+            valueBadge =
+              if (privateDnsActive) localizedContext.getString(R.string.shield_badge_dot)
+              else dnsSummaryText.take(18),
             detailText = dnsDesc,
           ),
           ShieldCheckItem(
             id = "https",
             titleKey = ShieldCheckKind.HTTPS_CERT,
             status = httpsStatus,
-            valueBadge = if (tlsCheck.healthy) tlsCheck.protocol else "Alert",
+            valueBadge =
+              if (tlsCheck.healthy) tlsCheck.protocol
+              else localizedContext.getString(R.string.shield_badge_alert),
             detailText = httpsDesc,
           ),
         )
@@ -221,7 +235,8 @@ constructor(
         tlsProtocol = tlsCheck.protocol,
         certificateIssuer = tlsCheck.issuer,
         checks = checks,
-        summaryText = "$verdictText ($score/100) — ${encryption.label}, DNS: $dnsSummaryText",
+        summaryText =
+          "$verdictText ${BidiUtils.formatScoreRatio(score, 100)} — ${BidiUtils.ltrIsolate(encryption.label)} • ${BidiUtils.ltrIsolate("DNS: $dnsSummaryText")}",
       )
     }
 
@@ -279,7 +294,13 @@ constructor(
             ?.substringAfter("=")
             ?.trim()
             ?: "Trusted CA"
-        val protocol = connection.cipherSuite?.let { "TLS" } ?: "TLS"
+        val cipher = connection.cipherSuite.orEmpty()
+        val protocol =
+          when {
+            cipher.startsWith("TLS_AES_") || cipher.startsWith("TLS_CHACHA20_") -> "TLS 1.3"
+            cipher.isNotBlank() -> "TLS 1.2+"
+            else -> "TLS"
+          }
         TlsProbeResult(
           healthy = leaf != null && connection.responseCode in 200..399,
           protocol = protocol,

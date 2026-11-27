@@ -6,9 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.example.data.firebase.GunzRadarRepository
 import com.example.data.preferences.LocalPreferencesState
 import com.example.data.preferences.LocalSettingsRepository
+import com.example.data.security.GuardEventsStore
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.AppThemeMode
 import com.example.notifications.ReminderNotificationHelper
+import com.example.service.NetworkGuardService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,6 +24,7 @@ class SettingsViewModel
 constructor(
   private val localSettings: LocalSettingsRepository,
   private val repository: GunzRadarRepository,
+  private val guardEventsStore: GuardEventsStore,
 ) : ViewModel() {
 
   val preferences: StateFlow<LocalPreferencesState> =
@@ -30,6 +33,8 @@ constructor(
       started = SharingStarted.Eagerly,
       initialValue = LocalPreferencesState(),
     )
+
+  val guardServiceRunning: StateFlow<Boolean> = guardEventsStore.guardServiceRunning
 
   fun syncUserOnLogin(userId: String) {
     viewModelScope.launch {
@@ -87,6 +92,35 @@ constructor(
           reminderHour = hour,
         )
       }
+    }
+  }
+
+  fun setAutoPromptPublicWifi(context: Context, enabled: Boolean) {
+    viewModelScope.launch {
+      localSettings.setAutoPromptPublicWifi(enabled)
+      if (enabled) {
+        NetworkGuardService.start(context)
+      } else {
+        NetworkGuardService.stop(context)
+      }
+    }
+  }
+
+  fun saveApiKeys(safeBrowsingKey: String, virusTotalKey: String) {
+    viewModelScope.launch {
+      localSettings.setApiKeys(safeBrowsingKey, virusTotalKey)
+    }
+  }
+
+  fun saveTheftPin(pin: String) {
+    viewModelScope.launch {
+      localSettings.setTheftPin(pin)
+    }
+  }
+
+  fun setGuestMode(enabled: Boolean) {
+    viewModelScope.launch {
+      localSettings.setGuestMode(enabled)
     }
   }
 }

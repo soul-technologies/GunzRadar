@@ -6,6 +6,7 @@
     <string name="nav_ble_radar">رادار البلوتوث</string>
     <string name="nav_wifi_shield">درع الواي فاي</string>
     <string name="nav_my_network">شبكتي</string>
+    <string name="nav_defense_hub">مركز الحماية</string>
     <string name="action_settings">الإعدادات</string>
     <string name="action_scan">فحص الآن</string>
     <string name="action_scanning">جاري الفحص…</string>
@@ -13,23 +14,61 @@
     <string name="action_save">حفظ</string>
     <string name="action_delete">حذف</string>
     <string name="action_close">إغلاق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
     <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_share">إعادة مشاركة</string>
+    <string name="action_open">فتح</string>
+    <string name="action_copy">نسخ</string>
     <string name="action_open_settings">فتح إعدادات التطبيق</string>
     <string name="action_grant_permission">متابعة ومنح الإذن</string>
     <string name="action_enable_bluetooth">تفعيل البلوتوث</string>
+    <string name="action_ignore">تجاهل</string>
+    <string name="action_restore_ignored">استعادة المخفية (%1$d)</string>
+    <string name="tap_for_details">اضغط البطاقة لعرض التفاصيل الحية</string>
+    <string name="swipe_to_ignore_hint">اسحب البطاقة للتجاهل • اسحب للأسفل للتحديث</string>
     <string name="defensive_scope_banner">أداة وعي دفاعية مخصصة لهاتفك وشبكتك المنزلية فقط.</string>
+    <string name="android10_nonroot_badge">وضع أندرويد 10+ بدون روت</string>
+    <string name="risk_high">خطورة عالية</string>
+    <string name="risk_medium">متوسطة</string>
+    <string name="risk_low">منخفضة</string>
+    <string name="unavailable_label">غير متاح</string>
 
-    <!-- Auth Screen -->
+    <!-- Snackbars & Interactive Feedback -->
+    <string name="snack_ignored_item">تم إخفاء %1$s من قائمة الفحص</string>
+    <string name="snack_restored_items">تمت استعادة جميع العناصر المخفية</string>
+    <string name="snack_scan_refreshed">تم تحديث الفحص المباشر</string>
+    <string name="snack_language_changed">تم تحديث اللغة فوراً</string>
+    <string name="snack_theme_changed">تم تحديث المظهر</string>
+    <string name="snack_keys_saved">تم حفظ مفاتيح API محلياً</string>
+    <string name="snack_siren_disarmed">تم إيقاف صفارة السرقة</string>
+    <string name="snack_baseline_saved">تم حفظ مرجع الراوتر في ملف الثقة المحلي</string>
+    <string name="snack_guard_updated">تم تحديث إعداد خدمة الحراسة</string>
+    <string name="snack_custom_rule_saved">تم حفظ قاعدة DNS المخصصة</string>
+    <string name="snack_snapshot_deleted">تم حذف اللقطة المحفوظة</string>
+    <string name="snack_report_deleted">تم حذف تقرير الفحص</string>
+    <string name="snack_device_deleted">تمت إزالة الجهاز المحفوظ</string>
+    <string name="snack_pin_updated">تم تعيين رمز PIN وتفعيل الصفارة</string>
+
+    <!-- Auth & Guest Mode -->
     <string name="auth_title">GunzRadar</string>
     <string name="auth_subtitle">الوعي الشبكي والدفاعي للإشارات</string>
-    <string name="auth_description">افحص شبكات الواي فاي وأجهزة البلوتوث القريبة، وتحقق من أمان الواي فاي العام، وراقب الأجهزة على شبكتك المنزلية مع مزامنة سحابية تعمل دون اتصال.</string>
+    <string name="auth_description">افحص شبكات الواي فاي والبلوتوث القريبة، واحمِ الواي فاي العام بتصفية DNS بدون روت، وافحص الروابط والملفات والتطبيقات على جهازك وشبكتك المنزلية.</string>
     <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
     <string name="auth_continue_guest">الدخول بدون تسجيل</string>
     <string name="auth_guest_user">ضيف</string>
     <string name="auth_signing_in">جاري تسجيل الدخول…</string>
+    <string name="auth_continue_guest">المتابعة كضيف</string>
+    <string name="auth_guest_note">وضع الضيف يعمل محلياً على هاتفك فوراً بدون حساب. يتم تعطيل المزامنة السحابية حتى تسجل الدخول عبر Google.</string>
     <string name="auth_cancelled">تم إلغاء تسجيل الدخول. اضغط أدناه للمحاولة مرة أخرى.</string>
     <string name="auth_sign_out">تسجيل الخروج</string>
+    <string name="auth_exit_guest">الخروج من وضع الضيف</string>
     <string name="auth_signed_in_as">مسجل الدخول باسم %1$s</string>
+    <string name="guest_user_label">ضيف (تخزين محلي فقط)</string>
+    <string name="guest_mode_title">وضع الضيف — تخزين محلي فقط</string>
+    <string name="guest_cloud_disabled_note">المزامنة السحابية معطلة في وضع الضيف. تبقى اللقطات والتقارير وتسميات الأجهزة محفوظة محلياً على هذا الهاتف فقط.</string>
+    <string name="guest_sign_in_upgrade">تسجيل الدخول عبر Google للمزامنة</string>
 
     <!-- Permissions Rationales -->
     <string name="perm_wifi_title">مطلوب إذن الموقع وأجهزة الواي فاي القريبة</string>
@@ -38,25 +77,33 @@
     <string name="perm_ble_rationale">يتطلب أندرويد إذن الموقع على أندرويد 10 (والأجهزة القريبة على أندرويد 12+) لاكتشاف أجهزة البلوتوث منخفض الطاقة وتقدير المسافة التقريبية. تبقى الفحوصات خاصة بحسابك.</string>
     <string name="perm_lan_title">مطلوب إذن الواي فاي والموقع</string>
     <string name="perm_lan_rationale">لتحديد نطاق شبكتك المحلية واكتشاف الأجهزة المتصلة براوتر منزلك، يتطلب أندرويد إذن الموقع مع حالة الواي فاي.</string>
+    <string name="perm_cell_title">مطلوب إذن الموقع لقراءة برج الاتصال</string>
+    <string name="perm_cell_rationale">يتطلب أندرويد إذن الموقع الدقيق لقراءة معرفات أبراج الشبكة المكشوفة من المودم. تبقى البيانات محلياً على هاتفك.</string>
     <string name="perm_notif_title">إذن الإشعارات</string>
-    <string name="perm_notif_rationale">اسمح بالإشعارات لتلقي تذكير يومي اختياري لفحص أمان شبكة الواي فاي.</string>
+    <string name="perm_notif_rationale">اسمح بالإشعارات لتلقي تنبيهات الشبكات العامة وتحذيرات USB وصفارة السرقة والتذكير اليومي.</string>
     <string name="perm_denied_hint">تم رفض الإذن. يمكنك تفعيله في أي وقت من إعدادات التطبيق.</string>
 
     <!-- Wi-Fi Radar -->
     <string name="wifi_header_title">رادار شبكات الواي فاي</string>
     <string name="wifi_header_subtitle">تم اكتشاف %1$d نقطة وصول</string>
+    <string name="wifi_live_updating">البث المباشر للإشارة نشط</string>
     <string name="wifi_hidden_ssid">شبكة مخفية</string>
-    <string name="wifi_channel_label">القناة %1$d (%2$d ميجاهرتز)</string>
-    <string name="wifi_dbm_value">%1$d ديسيبل</string>
+    <string name="wifi_channel_label">القناة %1$d (%2$d MHz)</string>
+    <string name="wifi_dbm_value">%1$d dBm</string>
+    <string name="wifi_band_24">نطاق 2.4 GHz</string>
+    <string name="wifi_band_5">نطاق 5 GHz</string>
+    <string name="wifi_band_6">نطاق 6 GHz</string>
     <string name="wifi_filter_all">الكل</string>
     <string name="wifi_filter_secure">آمنة</string>
     <string name="wifi_filter_open">مفتوحة / ضعيفة</string>
     <string name="wifi_saved_snapshots">اللقطات المحفوظة (%1$d)</string>
     <string name="wifi_save_snapshot">حفظ اللقطة</string>
-    <string name="wifi_snapshot_saved">تم حفظ اللقطة في السحابة والذاكرة المحلية</string>
+    <string name="wifi_snapshot_saved">تم حفظ اللقطة بنجاح</string>
     <string name="wifi_empty_title">لم يتم فحص شبكات واي فاي بعد</string>
     <string name="wifi_empty_body">تأكد من تشغيل الواي فاي واضغط فحص الآن لقياس نقاط الوصول القريبة.</string>
     <string name="wifi_disabled_warning">الواي فاي معطل حالياً على جهازك.</string>
+    <string name="wifi_detail_advice_secure">التشفير اللاسلكي القوي يحمي البيانات المحلية على الهواء.</string>
+    <string name="wifi_detail_advice_open">الشبكة المفتوحة أو الضعيفة تكشف الحزم القريبة. استخدم درع الواي فاي العام عند الاتصال.</string>
 
     <!-- Bluetooth Radar -->
     <string name="ble_header_title">رادار البلوتوث (BLE)</string>
@@ -66,11 +113,12 @@
     <string name="ble_proximity_immediate">قريب جداً</string>
     <string name="ble_proximity_near">قريب</string>
     <string name="ble_proximity_far">بعيد</string>
+    <string name="ble_tx_power_detail">قدرة الإرسال المقدرة: %1$s • التحديث: مباشر</string>
     <string name="ble_empty_title">لم يتم رصد إشارات بلوتوث بعد</string>
     <string name="ble_empty_body">اضغط فحص الآن للبحث عن أجهزة البلوتوث منخفض الطاقة القريبة.</string>
     <string name="ble_disabled_warning">البلوتوث مغلق. قم بتشغيله لفحص الأجهزة القريبة.</string>
 
-    <!-- Public Wi-Fi Shield -->
+    <!-- Public Wi-Fi Shield + One-Tap Lockdown + PDF Export -->
     <string name="shield_header_title">درع الواي فاي العام</string>
     <string name="shield_run_audit">بدء فحص الأمان</string>
     <string name="shield_auditing">جاري فحص الشبكة…</string>
@@ -83,7 +131,15 @@
     <string name="shield_check_captive">بوابة تسجيل الدخول</string>
     <string name="shield_check_dns">خادم DNS والخصوصية</string>
     <string name="shield_check_https">سلامة شهادة HTTPS</string>
-    <string name="shield_save_report">حفظ تقرير الفحص</string>
+    <string name="shield_badge_portal">بوابة</string>
+    <string name="shield_badge_clean">سليم</string>
+    <string name="shield_badge_pending">معلّق</string>
+    <string name="shield_badge_alert">تنبيه</string>
+    <string name="shield_badge_dot">DoT</string>
+    <string name="shield_badge_none">لا يوجد</string>
+    <string name="shield_save_report">حفظ التقرير</string>
+    <string name="shield_export_pdf">حفظ PDF</string>
+    <string name="shield_pdf_saved">تم حفظ تقرير PDF في أرشيف التقارير</string>
     <string name="shield_report_saved">تم حفظ تقرير الدرع في السجل</string>
     <string name="shield_recent_reports">سجل الفحوصات (%1$d)</string>
     <string name="shield_not_on_wifi">غير متصل بشبكة واي فاي. اتصل بشبكة واي فاي لفحصها.</string>
@@ -101,6 +157,20 @@
     <string name="shield_dns_none_desc">لم يتم الإبلاغ عن خوادم DNS نشطة لهذه الشبكة.</string>
     <string name="shield_https_ok_desc">نجحت مصافحة TLS (%1$s). الشهادة صالحة وصادرة عن %2$s.</string>
     <string name="shield_https_fail_desc">فشل التحقق من شهادة HTTPS أو تم اعتراضها (%1$s). تجنب إدخال بيانات حساسة.</string>
+    <string name="shield_one_tap_lockdown">إغلاق دفاعي بضغطة</string>
+    <string name="shield_stop_vpn_blocker">إيقاف مانع DNS</string>
+    <string name="shield_cut_wifi">قطع الواي فاي</string>
+    <string name="shield_lockdown_confirm_title">تفعيل الإغلاق الدفاعي؟</string>
+    <string name="shield_lockdown_confirm_body">سيتم تشغيل مانع DNS المحلي عبر VPN لتصفية المتتبعات ونطاقات التصيد، ثم تشغيل فحص شامل للتشفير والراوتر وشهادات HTTPS، مع خيار قطع الواي فاي فوراً بعدها.</string>
+    <string name="shield_cut_wifi_confirm_title">فصل اتصال الواي فاي؟</string>
+    <string name="shield_cut_wifi_confirm_body">لا يسمح أندرويد 10+ للتطبيقات بإغلاق الواي فاي بصمت. عند التأكيد ستفتح لوحة الواي فاي السريعة لإيقافه بلمسة واحدة.</string>
+    <string name="shield_trust_network">الوثوق بهذه الشبكة</string>
+    <string name="shield_untrust_network">شبكة موثوقة ✓</string>
+    <string name="shield_trust_confirm_title">حفظ الشبكة في قائمة الثقة؟</string>
+    <string name="shield_trust_confirm_body">حفظ «%1$s» كشبكة موثوقة يوقف تنبيهات الشبكات العامة ويسجل بيانات الراوتر الحالية كمرجع لحارس الراوتر.</string>
+    <string name="shield_open_reports_archive">أرشيف التقارير</string>
+    <string name="shield_open_network_tools">الراوتر وMITM وMAC</string>
+    <string name="shield_gw_dns_summary">البوابة: %1$s • DNS: %2$s</string>
 
     <!-- My Network -->
     <string name="lan_header_title">شبكتي المنزلية</string>
@@ -113,9 +183,232 @@
     <string name="lan_label_dialog_title">تسمية جهاز الشبكة</string>
     <string name="lan_label_field">اسم مميز (مثل: تلفاز الصالة)</string>
     <string name="lan_trusted_toggle">تحديد كجهاز منزلي موثوق</string>
+    <string name="lan_save_trust_confirm_title">تحديث قائمة الأجهزة الموثوقة؟</string>
+    <string name="lan_save_trust_confirm_body">هل تريد حفظ «%1$s» (%2$s) في قائمة الأجهزة الموثوقة لشبكتك المنزلية؟</string>
     <string name="lan_saved_devices">الأجهزة المحفوظة (%1$d)</string>
     <string name="lan_empty_title">جاهز لفحص شبكتك المنزلية</string>
     <string name="lan_empty_body">اتصل بشبكة الواي فاي المنزلية واضغط فحص الآن لعرض الأجهزة المتصلة وعناوين IP.</string>
+    <string name="lan_open_iot_guide">دليل شبكة الضيوف لأجهزة IoT</string>
+    <string name="lan_router_mac_arp">عنوان MAC للبوابة: %1$s • سجلات ARP: %2$s</string>
+    <string name="lan_latency_ms">زمن الاستجابة: %1$s</string>
+
+    <!-- Defense Hub -->
+    <string name="hub_title">مركز الحماية</string>
+    <string name="hub_subtitle">منظومة الدفاع للجهاز وDNS والروابط والشبكة</string>
+    <string name="hub_dns_rules_badge">محجوب %1$s • %2$s قاعدة</string>
+    <string name="hub_reports_badge">%1$s ملف PDF</string>
+    <string name="hub_card_dns_title">مانع DNS وخريطة التطبيقات</string>
+    <string name="hub_card_dns_desc">حجب المتتبعات والتصيد عبر VPN محلي بدون روت، تحديث يومي للقائمة، وعداد يومي.</string>
+    <string name="hub_card_inspector_title">فاحص الروابط وAPK والملفات</string>
+    <string name="hub_card_inspector_desc">فحص الروابط وإعادة التوجيه، تحليل حزم APK قبل التثبيت، وفحص SHA-256 عبر VirusTotal.</string>
+    <string name="hub_card_device_title">حارس الجهاز والمستشعرات</string>
+    <string name="hub_card_device_desc">صفارة السرقة برمز PIN، تنبيهات USB، مراقب الأبراج، وتدقيق الخصوصية وإمكانية الوصول.</string>
+    <string name="hub_card_network_title">أدوات الراوتر وMITM وMAC</string>
+    <string name="hub_card_network_desc">حارس ARP واختطاف DNS، فاحص شهادات TLS وMITM، ومساعد عشوائية MAC.</string>
+    <string name="hub_card_reports_title">أرشيف تقارير PDF</string>
+    <string name="hub_card_reports_desc">تصفح وافتح وأعد مشاركة جميع تقارير الأمان المحفوظة بصيغة PDF.</string>
+    <string name="hub_card_academy_title">دليل الضيوف ومدرب الاختراق</string>
+    <string name="hub_card_academy_desc">عزل الأجهزة الذكية على شبكة الضيوف وتمارين تفاعلية للاستجابة للحوادث.</string>
+
+    <!-- DNS Shield, Blocklist, Tracker Counter, App Traffic Map -->
+    <string name="dns_title">درع DNS وحركة التطبيقات</string>
+    <string name="dns_vpn_active">مانع DNS المحلي يعمل</string>
+    <string name="dns_vpn_inactive">مانع DNS المحلي متوقف</string>
+    <string name="dns_today_fallback">اليوم</string>
+    <string name="dns_start_vpn">تشغيل مانع DNS</string>
+    <string name="dns_stop_vpn">إيقاف مانع DNS</string>
+    <string name="dns_confirm_start_title">تشغيل مانع DNS عبر VPN محلي؟</string>
+    <string name="dns_confirm_start_body">سينشئ التطبيق واجهة VPN محلية على الهاتف فقط لحجب نطاقات التتبع والتصيد دون الحاجة لصلاحية الروت.</string>
+    <string name="dns_confirm_stop_title">إيقاف مانع DNS؟</string>
+    <string name="dns_confirm_stop_body">سيتوقف حجب المتتبعات ونطاقات التصيد حتى تعيد تشغيله.</string>
+    <string name="dns_honest_note">ملاحظة صريحة لأندرويد 10 بدون روت: التطبيق يوجّه طلبات DNS فقط عبر VPN محلي، لذا تظهر أسماء النطاقات وعدد طلبات كل تطبيق فقط دون محتوى HTTPS المشفر.</string>
+    <string name="dns_blocked_today">محجوب اليوم</string>
+    <string name="dns_queries_today">طلبات DNS اليوم</string>
+    <string name="dns_category_breakdown">المحجوب حسب التصنيف وفئة التطبيق</string>
+    <string name="dns_app_traffic_map">خريطة طلبات DNS للتطبيقات</string>
+    <string name="dns_no_traffic_yet">لم تُسجّل طلبات DNS اليوم بعد. شغّل مانع DNS لمراقبة طلبات التطبيقات.</string>
+    <string name="dns_blocklist_title">قائمة الحجب المحدثة يومياً</string>
+    <string name="dns_feed_counts">القائمة: %1$s • مدمجة: %2$s • حجب: %3$s • سماح: %4$s</string>
+    <string name="dns_rule_block_tag">حجب: %1$s</string>
+    <string name="dns_rule_allow_tag">سماح: %1$s</string>
+    <string name="dns_app_queries_count">%1$s طلب</string>
+    <string name="dns_app_blocked_count">%1$s محجوب</string>
+    <string name="dns_update_feed_now">تحديث القائمة الآن</string>
+    <string name="dns_confirm_update_feed_title">تحديث قائمة التصيد اليومية؟</string>
+    <string name="dns_confirm_update_feed_body">تنزيل قائمة OpenPhish/URLhaus العامة ودمجها مع قائمتك المخصصة؟ القائمة المدمجة تعمل دائماً دون إنترنت.</string>
+    <string name="dns_add_custom_block">حجب نطاق (مثل tracker.example)</string>
+    <string name="dns_add_custom_allow">استثناء نطاق (سماح)</string>
+    <string name="dns_confirm_custom_title">تحديث قاعدة DNS مخصصة؟</string>
+    <string name="dns_confirm_custom_body">هل تريد تطبيق القاعدة للنطاق «%1$s» في الفلتر المحلي؟</string>
+    <string name="dns_cat_ads">إعلانات</string>
+    <string name="dns_cat_analytics">تحليلات وتتبّع</string>
+    <string name="dns_cat_social">تتبع اجتماعي</string>
+    <string name="dns_cat_phishing">تصيّد وبرمجيات خبيثة</string>
+    <string name="dns_cat_telemetry">قياس عن بُعد</string>
+    <string name="dns_cat_other">أخرى</string>
+    <string name="dns_app_cat_browsers">متصفحات</string>
+    <string name="dns_app_cat_social">تواصل اجتماعي</string>
+    <string name="dns_app_cat_media">وسائط</string>
+    <string name="dns_app_cat_shopping">تسوّق</string>
+    <string name="dns_app_cat_system">النظام</string>
+    <string name="dns_app_cat_other">تطبيقات أخرى</string>
+
+    <!-- Link, APK, File Hash & VirusTotal Inspector -->
+    <string name="insp_title">فاحص الروابط وAPK والملفات</string>
+    <string name="insp_link_section">فاحص الروابط المتقدم</string>
+    <string name="insp_link_hint">ألصق الرابط (مثل https://example.com)</string>
+    <string name="insp_link_check_btn">فحص الرابط</string>
+    <string name="insp_link_sb_checked">Safe Browsing: تم الفحص</string>
+    <string name="insp_link_local_mode">القائمة المحلية + الاستدلال</string>
+    <string name="insp_link_final_url">الوجهة النهائية: %1$s</string>
+    <string name="insp_link_matched_list">تطابق مع قائمة التهديدات: %1$s</string>
+    <string name="insp_link_sb_threats">تهديدات Safe Browsing: %1$s</string>
+    <string name="insp_redirect_chain">سلسلة التحويلات (%1$d قفزات)</string>
+    <string name="insp_apk_section">محلل APK قبل التثبيت</string>
+    <string name="insp_apk_pick_btn">اختيار ملف APK</string>
+    <string name="insp_apk_note">يفحص اسم الحزمة وبصمة التوقيع SHA-256 والملف والأذونات المطلوبة ومستوى خطورتها قبل التثبيت دون طلب صلاحية التثبيت.</string>
+    <string name="insp_apk_meta">الإصدار %1$s (%2$s) • minSdk %3$s / targetSdk %4$s</string>
+    <string name="insp_apk_sha256">بصمة APK (SHA-256): %1$s</string>
+    <string name="insp_apk_signer">المُوقّع: %1$s</string>
+    <string name="insp_apk_cert_sha256">بصمة الشهادة (SHA-256): %1$s</string>
+    <string name="insp_apk_perm_summary">الأذونات: %1$s إجمالاً (%2$s خطورة عالية، %3$s متوسطة)</string>
+    <string name="insp_file_section">بصمة الملف SHA-256 وVirusTotal</string>
+    <string name="insp_file_pick_btn">اختيار أي ملف</string>
+    <string name="insp_file_bytes">%1$s بايت</string>
+    <string name="insp_file_sha256">SHA-256: %1$s</string>
+    <string name="insp_vt_lookup_btn">فحص البصمة عبر VirusTotal</string>
+    <string name="insp_vt_missing_key">أدخل مفتاح VirusTotal الاختياري في الإعدادات لفحص البصمة سحابياً.</string>
+    <string name="insp_vt_not_found">VirusTotal: البصمة غير موجودة في قاعدة البيانات (ملف غير معروف).</string>
+    <string name="insp_vt_stats">VirusTotal: خبيث %1$s • مريب %2$s • آمن %3$s • غير مكتشف %4$s</string>
+
+    <!-- Device & Sensor Guard -->
+    <string name="guard_title">حارس الجهاز والمستشعرات</string>
+    <string name="guard_bg_service_title">خدمة الحراسة للواي فاي وUSB</string>
+    <string name="guard_bg_service_desc">تراقب تغيّر شبكة الواي فاي لتسألك قبل تفعيل الدرع (لا تبدأ بصمت أبداً) وتنبهك عند توصيل بيانات USB.</string>
+    <string name="guard_confirm_service_title">تغيير حالة خدمة الحراسة؟</string>
+    <string name="guard_confirm_service_body">هل تريد تشغيل أو إيقاف خدمة المراقبة في الخلفية لتنبيهات الواي فاي العام وUSB؟</string>
+    <string name="siren_title">صفارة منع السرقة</string>
+    <string name="siren_desc">تطلق إنذاراً عالياً عند تحريك الهاتف أو فصله عن الشاحن أثناء التفعيل.</string>
+    <string name="siren_arm_btn">تفعيل الصفارة</string>
+    <string name="siren_disarm_btn">إيقاف برمز PIN</string>
+    <string name="siren_pin_btn">تعيين PIN</string>
+    <string name="siren_pin_field_label">رمز PIN (4–8 أرقام)</string>
+    <string name="siren_status_disarmed">متوقفة</string>
+    <string name="siren_status_grace">جاري التفعيل (مهلة 3 ثوانٍ)…</string>
+    <string name="siren_status_armed">مفعّلة وتراقب</string>
+    <string name="siren_status_alarming">الإنذار نشط!</string>
+    <string name="siren_status_line">الحالة: %1$s</string>
+    <string name="siren_confirm_arm_title">تفعيل صفارة السرقة؟</string>
+    <string name="siren_confirm_arm_body">بعد مهلة 3 ثوانٍ لوضع الهاتف، سيؤدي تحريكه أو فصل الشاحن لإطلاق إنذار عالٍ لا يتوقف إلا بإدخال رمز PIN.</string>
+    <string name="siren_pin_setup_title">تعيين رمز PIN للإلغاء (4–8 أرقام)</string>
+    <string name="siren_pin_enter_title">أدخل رمز PIN لإيقاف الصفارة</string>
+    <string name="siren_pin_wrong">رمز PIN غير صحيح. حاول مجدداً.</string>
+    <string name="siren_notif_armed_title">حارس السرقة مفعّل</string>
+    <string name="siren_notif_armed_body">مراقبة الحركة وفصل الشاحن نشطة. يلزم رمز PIN للإلغاء.</string>
+    <string name="siren_notif_alarm_title">تم إطلاق إنذار السرقة!</string>
+    <string name="siren_reason_moved">تم رصد تحريك الهاتف أثناء التفعيل.</string>
+    <string name="siren_reason_unplugged">تم فصل كابل الشحن أثناء التفعيل.</string>
+    <string name="usb_title">تحذيرات اتصال بيانات USB</string>
+    <string name="usb_empty">لم تُسجّل تحذيرات USB حتى الآن.</string>
+    <string name="usb_warning_data_detected">تم تفعيل وضع بيانات USB (%1$s). قد تسمح المنافذ غير الموثوقة بالوصول للبيانات.</string>
+    <string name="usb_warning_device_attached">تم توصيل جهاز USB خارجي بالهاتف.</string>
+    <string name="usb_warning_accessory_attached">تم توصيل ملحق USB.</string>
+    <string name="cell_title">كاشف تغيّر برج الاتصال</string>
+    <string name="cell_indicative_note">للاستدلال فقط: لا يستطيع أندرويد بدون روت قراءة إشارات المودم لتأكيد أبراج التجسس. الهبوط المفاجئ إلى 2G أو تغيّر TAC مؤشرات استرشادية فقط.</string>
+    <string name="cell_sample_btn">قياس البرج الحالي</string>
+    <string name="cell_snapshot_line">%1$s • PLMN %2$s • TAC %3$s • CID %4$s (%5$s)</string>
+    <string name="acc_title">تدقيق خدمات إمكانية الوصول</string>
+    <string name="acc_open_settings">فتح إعدادات إمكانية الوصول</string>
+    <string name="acc_none_enabled">لا توجد خدمات إمكانية وصول مفعّلة حالياً.</string>
+    <string name="priv_title">ملخص أذونات الخصوصية للتطبيقات</string>
+    <string name="priv_honest_note">ملاحظة صريحة: على أندرويد 10 تُفحص جميع التطبيقات؛ وعلى أندرويد 11+ تُفحص التطبيقات الظاهرة بالمشغّل دون طلب إذن QUERY_ALL_PACKAGES الواسع.</string>
+    <string name="priv_open_app_info">معلومات التطبيق</string>
+    <string name="priv_filter_camera">الكاميرا</string>
+    <string name="priv_filter_mic">الميكروفون</string>
+    <string name="priv_filter_gps">الموقع</string>
+    <string name="priv_filter_contacts">جهات الاتصال</string>
+
+    <!-- Network Defense Tools -->
+    <string name="nettools_title">أدوات الراوتر وMITM وMAC</string>
+    <string name="router_guard_title">حارس الراوتر (ARP واختطاف DNS)</string>
+    <string name="router_save_baseline_btn">حفظ المرجع</string>
+    <string name="router_confirm_baseline_title">حفظ مرجع الراوتر الموثوق؟</string>
+    <string name="router_confirm_baseline_body">هل تريد حفظ عنوان البوابة وMAC وخوادم DNS الحالية لشبكة «%1$s» للتحذير عند تغيرها؟</string>
+    <string name="router_ssid_gw_line">الشبكة: %1$s • البوابة: %2$s (%3$s)</string>
+    <string name="router_dns_arp_line">خوادم DNS: %1$s • سجلات ARP: %2$s</string>
+    <string name="router_arp_dup_warn">تحذير تكرار MAC في ARP: %1$s</string>
+    <string name="router_arp_android11_note">يُقرأ جدول ARP مباشرة على أندرويد 10 (API 29). يقيّد أندرويد 11+ الوصول إلى /proc/net/arp بدون روت، بينما تبقى فحوصات البوابة وDNS واختطاف NXDOMAIN والمرجع الموثوق نشطة.</string>
+    <string name="mitm_title">فاحص شهادات HTTPS وMITM</string>
+    <string name="mitm_user_cas">شهادات الجذر المثبتة من المستخدم: %1$d</string>
+    <string name="mitm_spki_prefix">بصمة SPKI SHA-256: %1$s</string>
+    <string name="mac_title">مساعد عشوائية عنوان MAC</string>
+    <string name="mac_open_wifi_settings">فتح إعدادات الواي فاي</string>
+    <string name="mac_state_randomized">عنوان MAC عشوائي / محلي مفعل (%1$s)</string>
+    <string name="mac_state_masked">عنوان MAC محمي بواسطة النظام (%1$s)</string>
+    <string name="mac_state_hardware">عنوان MAC الحقيقي للجهاز مكشوف (%1$s)</string>
+    <string name="mac_android10_note">لا يسمح أندرويد 10+ للتطبيقات بتغيير عشوائية MAC برمجياً. افتح إعدادات الواي فاي ← ترس الشبكة ← الخصوصية ← استخدام عنوان MAC عشوائي.</string>
+
+    <!-- Reports Archive -->
+    <string name="reports_title">أرشيف تقارير PDF</string>
+    <string name="reports_empty">لا توجد تقارير PDF محفوظة بعد. شغّل فحص درع الواي فاي ثم اضغط حفظ PDF.</string>
+    <string name="reports_missing_file">ملف PDF غير موجود في التخزين المحلي</string>
+    <string name="reports_no_viewer">لا يوجد تطبيق عارض PDF مثبت</string>
+    <string name="reports_confirm_delete_title">حذف تقرير PDF؟</string>
+    <string name="reports_confirm_delete_body">هل تريد حذف «%1$s» نهائياً من الأرشيف المحلي؟</string>
+
+    <!-- IoT Guest Guide & Hack-Response Trainer -->
+    <string name="academy_title">دليل الضيوف ومدرب الاختراق</string>
+    <string name="iot_guide_title">دليل عزل الأجهزة الذكية على شبكة الضيوف</string>
+    <string name="iot_step1_title">1. تفعيل شبكة واي فاي مستقلة للضيوف</string>
+    <string name="iot_step1_desc">ادخل إلى صفحة إعدادات الراوتر (مثل 192.168.1.1) وأنشئ شبكة Guest SSID بتردد 2.4 GHz للمقابس والكاميرات الذكية.</string>
+    <string name="iot_step2_title">2. تفعيل عزل العملاء (Client Isolation)</string>
+    <string name="iot_step2_desc">فعّل خيار Client/AP Isolation لمنع الأجهزة الذكية من رؤية هاتفك أو حاسوبك أو فحصهما.</string>
+    <string name="iot_step3_title">3. فرض تشفير WPA2-AES أو WPA3</string>
+    <string name="iot_step3_desc">لا تترك شبكة الضيوف مفتوحة أبداً، واستخدم كلمة مرور قوية ومختلفة عن شبكتك الرئيسية.</string>
+    <string name="iot_step4_title">4. تعطيل UPnP ولوحة تحكم الراوتر</string>
+    <string name="iot_step4_desc">امنع فتح المنافذ التلقائي UPnP والوصول لإعدادات الراوتر من شبكة الضيوف.</string>
+    <string name="iot_step5_title">5. التحقق من العزل عبر GunzRadar</string>
+    <string name="iot_step5_desc">اتصل بشبكة الضيوف مؤقتاً وافحص «شبكتي» للتأكد من عدم ظهور أجهزتك الشخصية.</string>
+
+    <string name="trainer_title">المدرب التفاعلي للاستجابة للاختراق</string>
+    <string name="trainer_tab_phishing">التصيد الاحتيالي</string>
+    <string name="trainer_tab_account">اختراق الحساب</string>
+    <string name="trainer_tab_lost_phone">فقدان الهاتف</string>
+    <string name="trainer_ph_1_t">أغلق الصفحة وغيّر كلمة المرور من الرابط الرسمي</string>
+    <string name="trainer_ph_1_d">إذا أدخلت كلمة مرور، غيّرها فوراً من التطبيق أو الموقع الرسمي دون الضغط على روابط الرسائل.</string>
+    <string name="trainer_ph_2_t">أنهِ الجلسات النشطة وفعّل التحقق الثنائي أو مفاتيح المرور</string>
+    <string name="trainer_ph_2_d">سجّل الخروج من جميع الجلسات وتجنب رسائل SMS للتحقق متى أمكن.</string>
+    <string name="trainer_ph_3_t">افحص الرابط والتطبيقات في GunzRadar</string>
+    <string name="trainer_ph_3_d">تحقق من الرابط المشبوه في فاحص الروابط وراجع خدمات إمكانية الوصول المفعلة.</string>
+    <string name="trainer_ha_1_t">أمّن البريد الإلكتروني الرئيسي للاسترداد أولاً</string>
+    <string name="trainer_ha_1_d">غيّر كلمة مرور البريد الأساسي وافحص قواعد التحويل وتطبيقات OAuth الغريبة.</string>
+    <string name="trainer_ha_2_t">غيّر أي كلمة مرور مكررة في حسابات أخرى</string>
+    <string name="trainer_ha_2_d">لا تكرر كلمات المرور المخترقة في البنوك أو التخزين السحابي أو التواصل الاجتماعي.</string>
+    <string name="trainer_ha_3_t">نبّه جهات اتصالك وراجع الحركات المالية</string>
+    <string name="trainer_ha_3_d">أبلغ أصدقاءك إذا أرسل المخترق روابط من حسابك وراجع كشف حسابك البنكي.</string>
+    <string name="trainer_lp_1_t">اقفل الهاتف أو امسحه عبر Find My Device</string>
+    <string name="trainer_lp_1_d">من حاسوب موثوق، اقفل الشاشة وحدد الموقع أو امسح البيانات فوراً.</string>
+    <string name="trainer_lp_2_t">أوقف شريحة الاتصال SIM لدى شركة الاتصالات</string>
+    <string name="trainer_lp_2_d">امنع استغلال الشريحة في هاتف آخر لسرقة رموز التحقق OTP.</string>
+    <string name="trainer_lp_3_t">ألغِ توثيق الهاتف في Google والبنوك</string>
+    <string name="trainer_lp_3_d">أزل الهاتف المفقود من قائمة الأجهزة الموثوقة في حساب Google.</string>
+
+    <string name="trainer_quiz_header">اختبار الاستجابة التفاعلي (%1$s)</string>
+    <string name="quiz_q1_prompt">ضغطت رابطاً مقلداً للبنك وأدخلت كلمة المرور. ما هي الخطوة الدفاعية الأولى؟</string>
+    <string name="quiz_q1_o1">تغيير كلمة مرور البنك والبريد من التطبيق/الموقع الرسمي وإنهاء جميع الجلسات النشطة فوراً</string>
+    <string name="quiz_q1_o2">الانتظار 24 ساعة لمراقبة الرصيد</string>
+    <string name="quiz_q1_o3">تثبيت ملف APK أرسله شخص يدعي أنه الدعم الفني</string>
+    <string name="quiz_q1_exp">تغيير كلمات المرور فوراً من مصدر موثوق وإلغاء الجلسات يقطع وصول المخترق.</string>
+    <string name="quiz_q2_prompt">لماذا يُنصح بوضع الكاميرات والمصابيح الذكية على شبكة ضيوف معزولة؟</string>
+    <string name="quiz_q2_o1">لزيادة سرعة الإنترنت على تردد 5 GHz فقط</string>
+    <string name="quiz_q2_o2">لمنع أي جهاز ذكي مخترق من فحص هاتفك أو حاسوبك والوصول إليهما عبر الشبكة المحلية</string>
+    <string name="quiz_q2_o3">لأن شبكة الضيوف تلغي التشفير تلقائياً</string>
+    <string name="quiz_q2_exp">عزل العملاء يمنع الأجهزة الذكية من التواصل مع أجهزتك الشخصية على الشبكة الرئيسية.</string>
+    <string name="quiz_q3_prompt">عند سرقة أو فقدان هاتفك، لماذا يجب إيقاف شريحة SIM فوراً؟</string>
+    <string name="quiz_q3_o1">لتوفير عمر البطارية</string>
+    <string name="quiz_q3_o2">لمنع السارق من نقل الشريحة لهاتف آخر واعتراض رموز التحقق OTP عبر SMS</string>
+    <string name="quiz_q3_o3">لإعادة ضبط عنوان MAC الخاص بالواي فاي</string>
+    <string name="quiz_q3_exp">يمكن للمهاجم وضع الشريحة في هاتف آخر لاستلام رسائل رموز الدخول المصرفية.</string>
 
     <!-- Settings & Notifications -->
     <string name="settings_title">الإعدادات والمزامنة</string>
@@ -131,12 +424,37 @@
     <string name="settings_reminders_desc">احصل على إشعار يومي لتذكيرك بفحص أمان اتصال الواي فاي.</string>
     <string name="settings_reminder_hour">وقت التذكير: %1$02d:00</string>
     <string name="settings_test_notification">إرسال إشعار تجريبي</string>
+    <string name="settings_api_keys_title">مفاتيح API الاختيارية</string>
+    <string name="settings_safebrowsing_label">مفتاح Google Safe Browsing (اختياري)</string>
+    <string name="settings_virustotal_label">مفتاح VirusTotal API (اختياري)</string>
+    <string name="settings_save_keys_confirm_title">حفظ مفاتيح API محلياً؟</string>
+    <string name="settings_save_keys_confirm_body">تُحفظ المفاتيح محلياً فقط داخل تخزين التطبيق الخاص لاستخدامها في فاحص الروابط وVirusTotal.</string>
     <string name="settings_offline_cache">المزامنة السحابية والتخزين المحلي نشطان</string>
     <string name="settings_offline_cache_desc">يتم حفظ اللقطات وتقارير الدرع وتسميات الأجهزة محلياً ومزامنتها تلقائياً عند توفر الاتصال.</string>
 
-    <!-- Notification Channel & Content -->
+    <!-- Notification Channels & Content -->
     <string name="notif_channel_name">الفحص اليومي للشبكة</string>
     <string name="notif_channel_desc">تذكيرات دفاعية يومية لفحص أمان الواي فاي في GunzRadar.</string>
+    <string name="notif_guard_channel_name">تنبيهات الشبكة وUSB</string>
+    <string name="notif_guard_channel_desc">تنبيهات الشبكات المفتوحة أو المجهولة واتصالات بيانات USB وتغيّر الأبراج.</string>
+    <string name="notif_fgs_channel_name">خدمات الحماية المستمرة</string>
+    <string name="notif_fgs_channel_desc">إشعارات تشغيل VPN المحلي وخدمة الحراسة.</string>
+    <string name="notif_alarm_channel_name">إنذار صفارة السرقة</string>
+    <string name="notif_alarm_channel_desc">تنبيه عالي الأولوية عند انطلاق صفارة منع السرقة.</string>
     <string name="notif_daily_title">تذكير درع GunzRadar اليومي</string>
     <string name="notif_daily_body">هل اتصلت بشبكة واي فاي اليوم؟ شغّل فحص درع الواي فاي السريع للتحقق من التشفير وDNS وسلامة HTTPS.</string>
+    <string name="notif_public_wifi_title">شبكة جديدة: %1$s</string>
+    <string name="notif_public_wifi_body">%1$s اضغط موافقة وفتح الدرع للمراجعة وتشغيل الحماية.</string>
+    <string name="notif_public_wifi_approve">موافقة وفتح الدرع</string>
+    <string name="notif_usb_title">تحذير توصيل USB</string>
+    <string name="notif_cell_title">تغيّر مريب في برج الاتصال</string>
+    <string name="vpn_notif_title">درع DNS من GunzRadar يعمل</string>
+    <string name="vpn_notif_body">يصفّي طلبات التتبع والتصيد محلياً على جهازك بدون روت.</string>
+    <string name="vpn_unknown_app">النظام / غير منسوب</string>
+    <string name="guard_notif_title">حارس الشبكة وUSB من GunzRadar</string>
+    <string name="guard_notif_body">يراقب اتصال الواي فاي (بإشعار موافقة فقط) ووصلات بيانات USB.</string>
+    <string name="guard_reason_open_wifi">تم رصد شبكة مفتوحة بدون تشفير.</string>
+    <string name="guard_reason_captive">تم رصد بوابة تسجيل دخول تعترض الاتصال.</string>
+    <string name="guard_reason_weak_enc">تشفير لاسلكي ضعيف (%1$s).</string>
+    <string name="guard_reason_unknown_net">الشبكة ليست ضمن قائمة الشبكات الموثوقة.</string>
 </resources>
