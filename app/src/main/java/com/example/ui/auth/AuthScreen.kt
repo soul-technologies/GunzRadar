@@ -1,5 +1,8 @@
 package com.example.ui.auth
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
@@ -70,9 +73,17 @@ fun AuthScreen(
   onContinueAsGuest: () -> Unit,
 ) {
   val context = LocalContext.current
+  val activityContext: Context =
+    remember(context) {
+      var ctx = context
+      while (ctx is ContextWrapper && ctx !is Activity) {
+        ctx = ctx.baseContext
+      }
+      ctx
+    }
   val scope = rememberCoroutineScope()
   val haptic = LocalHapticFeedback.current
-  val credentialManager = remember(context) { CredentialManager.create(context) }
+  val credentialManager = remember(activityContext) { CredentialManager.create(activityContext) }
   var isLoading by remember { mutableStateOf(false) }
   var errorMessage by remember { mutableStateOf<String?>(null) }
   var visible by remember { mutableStateOf(false) }
@@ -82,6 +93,7 @@ fun AuthScreen(
     visible = true
     attemptAutoSignIn(
       context = context,
+      activityContext = activityContext,
       credentialManager = credentialManager,
       onAuthSuccess = onAuthSuccess,
       onUnauthenticated = {},
@@ -217,6 +229,7 @@ fun AuthScreen(
             isLoading = true
             onGoogleSignInClicked(
               context = context,
+              activityContext = activityContext,
               credentialManager = credentialManager,
               onAuthSuccess = {
                 isLoading = false

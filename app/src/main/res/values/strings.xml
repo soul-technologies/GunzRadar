@@ -56,7 +56,6 @@
     <string name="auth_subtitle">Defensive Network &amp; Signal Awareness</string>
     <string name="auth_description">Inspect nearby Wi-Fi &amp; BLE signals, shield public Wi-Fi with rootless DNS filtering, audit apps and links, and protect your own device &amp; home router.</string>
     <string name="auth_sign_in_google">Sign in with Google</string>
-    <string name="auth_continue_guest">Continue without signing in</string>
     <string name="auth_guest_user">Guest</string>
     <string name="auth_signing_in">Signing in…</string>
     <string name="auth_continue_guest">Continue as guest</string>

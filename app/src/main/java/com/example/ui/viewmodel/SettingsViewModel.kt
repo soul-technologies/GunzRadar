@@ -117,10 +117,4 @@ constructor(
       localSettings.setTheftPin(pin)
     }
   }
-
-  fun setGuestMode(enabled: Boolean) {
-    viewModelScope.launch {
-      localSettings.setGuestMode(enabled)
-    }
-  }
 }

@@ -56,7 +56,6 @@
     <string name="auth_subtitle">الوعي الشبكي والدفاعي للإشارات</string>
     <string name="auth_description">افحص شبكات الواي فاي والبلوتوث القريبة، واحمِ الواي فاي العام بتصفية DNS بدون روت، وافحص الروابط والملفات والتطبيقات على جهازك وشبكتك المنزلية.</string>
     <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
-    <string name="auth_continue_guest">الدخول بدون تسجيل</string>
     <string name="auth_guest_user">ضيف</string>
     <string name="auth_signing_in">جاري تسجيل الدخول…</string>
     <string name="auth_continue_guest">المتابعة كضيف</string>
