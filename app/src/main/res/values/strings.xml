@@ -1,0 +1,140 @@
+<resources>
+    <string name="app_name">GunzRadar</string>
+
+    <!-- Navigation & General -->
+    <string name="nav_wifi_radar">Wi-Fi Radar</string>
+    <string name="nav_ble_radar">BLE Radar</string>
+    <string name="nav_wifi_shield">Wi-Fi Shield</string>
+    <string name="nav_my_network">My Network</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_scan">Scan Now</string>
+    <string name="action_scanning">Scanning…</string>
+    <string name="action_stop_scan">Stop</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_open_settings">Open App Settings</string>
+    <string name="action_grant_permission">Continue &amp; Grant Permission</string>
+    <string name="action_enable_bluetooth">Enable Bluetooth</string>
+    <string name="defensive_scope_banner">Defensive awareness tool for your own phone and home network only.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">GunzRadar</string>
+    <string name="auth_subtitle">Defensive Network &amp; Signal Awareness</string>
+    <string name="auth_description">Inspect nearby Wi-Fi &amp; BLE signals, audit public Wi-Fi safety, and monitor devices on your home network with encrypted offline-first cloud sync.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_cancelled">Sign-in was cancelled. Tap below to try again.</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_signed_in_as">Signed in as %1$s</string>
+
+    <!-- Permissions Rationales -->
+    <string name="perm_wifi_title">Location &amp; Nearby Wi-Fi Access Needed</string>
+    <string name="perm_wifi_rationale">Android 10 and newer require Location (and Nearby Wi-Fi on Android 13+) to read nearby Wi-Fi SSIDs, channels, and signal strength. GunzRadar never tracks or uploads your GPS coordinates.</string>
+    <string name="perm_ble_title">Bluetooth &amp; Location Access Needed</string>
+    <string name="perm_ble_rationale">Android requires Location on Android 10 (and Nearby Devices on Android 12+) to discover nearby Bluetooth Low Energy beacons and estimate their signal distance. Scans stay private to your account.</string>
+    <string name="perm_lan_title">Wi-Fi &amp; Location Access Needed</string>
+    <string name="perm_lan_rationale">To identify your current Wi-Fi subnet and discover devices on your own home router, Android requires Location access alongside Wi-Fi state.</string>
+    <string name="perm_notif_title">Notification Permission</string>
+    <string name="perm_notif_rationale">Allow notifications to receive your optional daily reminder to check Wi-Fi safety.</string>
+    <string name="perm_denied_hint">Permission was denied. You can enable it anytime in App Settings.</string>
+
+    <!-- Wi-Fi Radar -->
+    <string name="wifi_header_title">Nearby Wi-Fi Radar</string>
+    <string name="wifi_header_subtitle">%1$d access points detected</string>
+    <string name="wifi_hidden_ssid">Hidden Network</string>
+    <string name="wifi_channel_label">Ch %1$d (%2$d MHz)</string>
+    <string name="wifi_dbm_value">%1$d dBm</string>
+    <string name="wifi_filter_all">All</string>
+    <string name="wifi_filter_secure">Secure</string>
+    <string name="wifi_filter_open">Open / Weak</string>
+    <string name="wifi_saved_snapshots">Saved Snapshots (%1$d)</string>
+    <string name="wifi_save_snapshot">Save Snapshot</string>
+    <string name="wifi_snapshot_saved">Snapshot saved to cloud &amp; offline cache</string>
+    <string name="wifi_empty_title">No Wi-Fi networks scanned yet</string>
+    <string name="wifi_empty_body">Ensure Wi-Fi is turned on and tap Scan Now to measure nearby access points.</string>
+    <string name="wifi_disabled_warning">Wi-Fi is currently disabled on your device.</string>
+
+    <!-- Bluetooth Radar -->
+    <string name="ble_header_title">Bluetooth LE Radar</string>
+    <string name="ble_header_subtitle">%1$d nearby BLE devices</string>
+    <string name="ble_unknown_device">Unknown BLE Device</string>
+    <string name="ble_distance_meters">~%1$.1f m</string>
+    <string name="ble_proximity_immediate">Immediate</string>
+    <string name="ble_proximity_near">Near</string>
+    <string name="ble_proximity_far">Far</string>
+    <string name="ble_empty_title">No BLE signals detected yet</string>
+    <string name="ble_empty_body">Tap Scan Now to listen for nearby Bluetooth Low Energy beacons and wearables.</string>
+    <string name="ble_disabled_warning">Bluetooth is turned off. Turn it on to scan nearby BLE devices.</string>
+
+    <!-- Public Wi-Fi Shield -->
+    <string name="shield_header_title">Public Wi-Fi Shield</string>
+    <string name="shield_run_audit">Run Safety Audit</string>
+    <string name="shield_auditing">Inspecting network…</string>
+    <string name="shield_score_label">Safety Score</string>
+    <string name="shield_score_out_of">/ 100</string>
+    <string name="shield_verdict_strong">Strong Protection</string>
+    <string name="shield_verdict_caution">Use Caution</string>
+    <string name="shield_verdict_risk">High Risk Network</string>
+    <string name="shield_check_encryption">Wi-Fi Encryption</string>
+    <string name="shield_check_captive">Captive Portal</string>
+    <string name="shield_check_dns">DNS &amp; Private DNS</string>
+    <string name="shield_check_https">HTTPS Certificate Sanity</string>
+    <string name="shield_save_report">Save Audit Report</string>
+    <string name="shield_report_saved">Shield report saved to history</string>
+    <string name="shield_recent_reports">Audit History (%1$d)</string>
+    <string name="shield_not_on_wifi">Not connected to a Wi-Fi network. Connect to Wi-Fi to inspect it.</string>
+    <string name="shield_enc_wpa3_desc">WPA3 modern encryption protects wireless frames with forward secrecy.</string>
+    <string name="shield_enc_wpa2_desc">WPA2 encryption is active. Safe on trusted networks with a strong password.</string>
+    <string name="shield_enc_legacy_desc">Legacy WPA/WEP encryption has known cryptographic weaknesses.</string>
+    <string name="shield_enc_open_desc">Open Wi-Fi has no wireless encryption. Nearby listeners can see unencrypted traffic.</string>
+    <string name="shield_enc_unknown_desc">Grant Location permission or connect to Wi-Fi to verify wireless encryption type.</string>
+    <string name="shield_captive_detected_desc">A captive portal login wall is intercepting web traffic before internet access.</string>
+    <string name="shield_captive_clean_desc">No captive portal interception detected on this connection.</string>
+    <string name="shield_captive_unvalidated_desc">Connection lacks full internet validation; check if a sign-in page is pending.</string>
+    <string name="shield_dns_private_desc">Encrypted Private DNS (DNS-over-TLS) is active: %1$s.</string>
+    <string name="shield_dns_trusted_desc">Using known public DNS resolver (%1$s). Consider enabling Private DNS for extra privacy.</string>
+    <string name="shield_dns_router_desc">Using local router/ISP DNS (%1$s). Standard for home Wi-Fi, less private on public hotspots.</string>
+    <string name="shield_dns_none_desc">No active DNS servers reported for this network.</string>
+    <string name="shield_https_ok_desc">TLS handshake succeeded (%1$s). Valid certificate issued by %2$s.</string>
+    <string name="shield_https_fail_desc">HTTPS certificate check failed or intercepted (%1$s). Avoid entering sensitive credentials.</string>
+
+    <!-- My Network -->
+    <string name="lan_header_title">My Home Network</string>
+    <string name="lan_subnet_info">Subnet: %1$s • Gateway: %2$s</string>
+    <string name="lan_devices_count">%1$d devices discovered</string>
+    <string name="lan_this_phone">This Phone</string>
+    <string name="lan_gateway_badge">Router / Gateway</string>
+    <string name="lan_trusted_badge">Trusted</string>
+    <string name="lan_label_action">Label</string>
+    <string name="lan_label_dialog_title">Label Network Device</string>
+    <string name="lan_label_field">Friendly Name (e.g., Living Room TV)</string>
+    <string name="lan_trusted_toggle">Mark as trusted home device</string>
+    <string name="lan_saved_devices">Saved Home Devices (%1$d)</string>
+    <string name="lan_empty_title">Ready to inspect your home Wi-Fi</string>
+    <string name="lan_empty_body">Connect to your home Wi-Fi and tap Scan Now to list active devices with IP and hostname.</string>
+
+    <!-- Settings & Notifications -->
+    <string name="settings_title">Settings &amp; Sync</string>
+    <string name="settings_language">Language / اللغة</string>
+    <string name="settings_lang_system">System Default</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="settings_theme_dark">Cyber Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_reminders_title">Daily Security Reminders</string>
+    <string name="settings_reminders_desc">Get a daily notification reminding you to audit your Wi-Fi connection.</string>
+    <string name="settings_reminder_hour">Reminder Time: %1$02d:00</string>
+    <string name="settings_test_notification">Send Test Notification</string>
+    <string name="settings_offline_cache">Cloud Sync &amp; Offline Cache Active</string>
+    <string name="settings_offline_cache_desc">Your snapshots, shield reports, and home device labels are cached locally and sync automatically when online.</string>
+
+    <!-- Notification Channel & Content -->
+    <string name="notif_channel_name">Daily Network Check</string>
+    <string name="notif_channel_desc">Daily defensive reminders to audit your Wi-Fi safety in GunzRadar.</string>
+    <string name="notif_daily_title">GunzRadar Daily Shield Check</string>
+    <string name="notif_daily_body">Connected to Wi-Fi today? Run a quick Public Wi-Fi Shield check to verify encryption, DNS, and HTTPS safety.</string>
+</resources>

@@ -1,0 +1,158 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.preferredLanguage in ['system', 'en', 'ar'] &&
+             data.dailyRemindersEnabled is bool &&
+             data.reminderHour is int && data.reminderHour >= 0 && data.reminderHour <= 23 &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 80)) &&
+             (!('lastShieldScore' in data) || (data.lastShieldScore is int && data.lastShieldScore >= 0 && data.lastShieldScore <= 100)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidWifiSnapshot(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.ssid is string && data.ssid.size() >= 1 && data.ssid.size() <= 64 &&
+             data.bssid is string && data.bssid.size() >= 1 && data.bssid.size() <= 32 &&
+             data.signalDbm is int && data.signalDbm >= -120 && data.signalDbm <= 0 &&
+             data.channel is int && data.channel >= 1 && data.channel <= 233 &&
+             data.frequencyMhz is int && data.frequencyMhz >= 2400 && data.frequencyMhz <= 7200 &&
+             data.encryption is string && data.encryption.size() >= 1 && data.encryption.size() <= 32 &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 200)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidShieldReport(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.networkName is string && data.networkName.size() >= 1 && data.networkName.size() <= 64 &&
+             data.safetyScore is int && data.safetyScore >= 0 && data.safetyScore <= 100 &&
+             data.encryptionType is string && data.encryptionType.size() >= 1 && data.encryptionType.size() <= 32 &&
+             data.captivePortalDetected is bool &&
+             data.dnsSummary is string && data.dnsSummary.size() >= 1 && data.dnsSummary.size() <= 120 &&
+             data.httpsHealthy is bool &&
+             data.summaryText is string && data.summaryText.size() >= 1 && data.summaryText.size() <= 400 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidKnownDevice(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.ipAddress is string && data.ipAddress.size() >= 7 && data.ipAddress.size() <= 45 &&
+             data.deviceName is string && data.deviceName.size() >= 1 && data.deviceName.size() <= 80 &&
+             data.customLabel is string && data.customLabel.size() >= 1 && data.customLabel.size() <= 60 &&
+             data.trusted is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'preferredLanguage', 'dailyRemindersEnabled', 'reminderHour', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'preferredLanguage', 'dailyRemindersEnabled', 'reminderHour', 'lastShieldScore', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredLanguage', 'dailyRemindersEnabled', 'reminderHour', 'lastShieldScore', 'updatedAt'])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /wifi_snapshots/{snapshotId} {
+        allow get: if isOwner(userId) && isValidId(snapshotId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(snapshotId) &&
+                         incoming().keys().hasAll(['userId', 'ssid', 'bssid', 'signalDbm', 'channel', 'frequencyMhz', 'encryption', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'ssid', 'bssid', 'signalDbm', 'channel', 'frequencyMhz', 'encryption', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidWifiSnapshot(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(snapshotId) &&
+                         isValidWifiSnapshot(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['ssid', 'bssid', 'signalDbm', 'channel', 'frequencyMhz', 'encryption', 'note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(snapshotId);
+      }
+
+      match /shield_reports/{reportId} {
+        allow get: if isOwner(userId) && isValidId(reportId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         incoming().keys().hasAll(['userId', 'networkName', 'safetyScore', 'encryptionType', 'captivePortalDetected', 'dnsSummary', 'httpsHealthy', 'summaryText', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'networkName', 'safetyScore', 'encryptionType', 'captivePortalDetected', 'dnsSummary', 'httpsHealthy', 'summaryText', 'createdAt', 'updatedAt']) &&
+                         isValidShieldReport(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(reportId) &&
+                         isValidShieldReport(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['networkName', 'safetyScore', 'encryptionType', 'captivePortalDetected', 'dnsSummary', 'httpsHealthy', 'summaryText', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(reportId);
+      }
+
+      match /known_devices/{deviceId} {
+        allow get: if isOwner(userId) && isValidId(deviceId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(deviceId) &&
+                         incoming().keys().hasAll(['userId', 'ipAddress', 'deviceName', 'customLabel', 'trusted', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'ipAddress', 'deviceName', 'customLabel', 'trusted', 'createdAt', 'updatedAt']) &&
+                         isValidKnownDevice(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(deviceId) &&
+                         isValidKnownDevice(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['ipAddress', 'deviceName', 'customLabel', 'trusted', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(deviceId);
+      }
+    }
+  }
+}

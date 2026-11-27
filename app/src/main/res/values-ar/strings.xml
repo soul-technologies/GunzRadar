@@ -1,0 +1,140 @@
+<resources>
+    <string name="app_name">GunzRadar</string>
+
+    <!-- Navigation & General -->
+    <string name="nav_wifi_radar">رادار الواي فاي</string>
+    <string name="nav_ble_radar">رادار البلوتوث</string>
+    <string name="nav_wifi_shield">درع الواي فاي</string>
+    <string name="nav_my_network">شبكتي</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_scan">فحص الآن</string>
+    <string name="action_scanning">جاري الفحص…</string>
+    <string name="action_stop_scan">إيقاف</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_open_settings">فتح إعدادات التطبيق</string>
+    <string name="action_grant_permission">متابعة ومنح الإذن</string>
+    <string name="action_enable_bluetooth">تفعيل البلوتوث</string>
+    <string name="defensive_scope_banner">أداة وعي دفاعية مخصصة لهاتفك وشبكتك المنزلية فقط.</string>
+
+    <!-- Auth Screen -->
+    <string name="auth_title">GunzRadar</string>
+    <string name="auth_subtitle">الوعي الشبكي والدفاعي للإشارات</string>
+    <string name="auth_description">افحص شبكات الواي فاي وأجهزة البلوتوث القريبة، وتحقق من أمان الواي فاي العام، وراقب الأجهزة على شبكتك المنزلية مع مزامنة سحابية تعمل دون اتصال.</string>
+    <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_signing_in">جاري تسجيل الدخول…</string>
+    <string name="auth_cancelled">تم إلغاء تسجيل الدخول. اضغط أدناه للمحاولة مرة أخرى.</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+    <string name="auth_signed_in_as">مسجل الدخول باسم %1$s</string>
+
+    <!-- Permissions Rationales -->
+    <string name="perm_wifi_title">مطلوب إذن الموقع وأجهزة الواي فاي القريبة</string>
+    <string name="perm_wifi_rationale">يتطلب نظام أندرويد 10 والأحدث إذن الموقع (وأجهزة الواي فاي القريبة في أندرويد 13+) لقراءة أسماء الشبكات والقنوات وقوة الإشارة. لا يقوم التطبيق بتتبع موقعك أو رفعه أبداً.</string>
+    <string name="perm_ble_title">مطلوب إذن البلوتوث والموقع</string>
+    <string name="perm_ble_rationale">يتطلب أندرويد إذن الموقع على أندرويد 10 (والأجهزة القريبة على أندرويد 12+) لاكتشاف أجهزة البلوتوث منخفض الطاقة وتقدير المسافة التقريبية. تبقى الفحوصات خاصة بحسابك.</string>
+    <string name="perm_lan_title">مطلوب إذن الواي فاي والموقع</string>
+    <string name="perm_lan_rationale">لتحديد نطاق شبكتك المحلية واكتشاف الأجهزة المتصلة براوتر منزلك، يتطلب أندرويد إذن الموقع مع حالة الواي فاي.</string>
+    <string name="perm_notif_title">إذن الإشعارات</string>
+    <string name="perm_notif_rationale">اسمح بالإشعارات لتلقي تذكير يومي اختياري لفحص أمان شبكة الواي فاي.</string>
+    <string name="perm_denied_hint">تم رفض الإذن. يمكنك تفعيله في أي وقت من إعدادات التطبيق.</string>
+
+    <!-- Wi-Fi Radar -->
+    <string name="wifi_header_title">رادار شبكات الواي فاي</string>
+    <string name="wifi_header_subtitle">تم اكتشاف %1$d نقطة وصول</string>
+    <string name="wifi_hidden_ssid">شبكة مخفية</string>
+    <string name="wifi_channel_label">القناة %1$d (%2$d ميجاهرتز)</string>
+    <string name="wifi_dbm_value">%1$d ديسيبل</string>
+    <string name="wifi_filter_all">الكل</string>
+    <string name="wifi_filter_secure">آمنة</string>
+    <string name="wifi_filter_open">مفتوحة / ضعيفة</string>
+    <string name="wifi_saved_snapshots">اللقطات المحفوظة (%1$d)</string>
+    <string name="wifi_save_snapshot">حفظ اللقطة</string>
+    <string name="wifi_snapshot_saved">تم حفظ اللقطة في السحابة والذاكرة المحلية</string>
+    <string name="wifi_empty_title">لم يتم فحص شبكات واي فاي بعد</string>
+    <string name="wifi_empty_body">تأكد من تشغيل الواي فاي واضغط فحص الآن لقياس نقاط الوصول القريبة.</string>
+    <string name="wifi_disabled_warning">الواي فاي معطل حالياً على جهازك.</string>
+
+    <!-- Bluetooth Radar -->
+    <string name="ble_header_title">رادار البلوتوث (BLE)</string>
+    <string name="ble_header_subtitle">%1$d جهاز بلوتوث قريب</string>
+    <string name="ble_unknown_device">جهاز بلوتوث غير معروف</string>
+    <string name="ble_distance_meters">~%1$.1f م</string>
+    <string name="ble_proximity_immediate">قريب جداً</string>
+    <string name="ble_proximity_near">قريب</string>
+    <string name="ble_proximity_far">بعيد</string>
+    <string name="ble_empty_title">لم يتم رصد إشارات بلوتوث بعد</string>
+    <string name="ble_empty_body">اضغط فحص الآن للبحث عن أجهزة البلوتوث منخفض الطاقة القريبة.</string>
+    <string name="ble_disabled_warning">البلوتوث مغلق. قم بتشغيله لفحص الأجهزة القريبة.</string>
+
+    <!-- Public Wi-Fi Shield -->
+    <string name="shield_header_title">درع الواي فاي العام</string>
+    <string name="shield_run_audit">بدء فحص الأمان</string>
+    <string name="shield_auditing">جاري فحص الشبكة…</string>
+    <string name="shield_score_label">درجة الأمان</string>
+    <string name="shield_score_out_of">/ 100</string>
+    <string name="shield_verdict_strong">حماية قوية</string>
+    <string name="shield_verdict_caution">استخدم بحذر</string>
+    <string name="shield_verdict_risk">شبكة عالية الخطورة</string>
+    <string name="shield_check_encryption">تشفير الواي فاي</string>
+    <string name="shield_check_captive">بوابة تسجيل الدخول</string>
+    <string name="shield_check_dns">خادم DNS والخصوصية</string>
+    <string name="shield_check_https">سلامة شهادة HTTPS</string>
+    <string name="shield_save_report">حفظ تقرير الفحص</string>
+    <string name="shield_report_saved">تم حفظ تقرير الدرع في السجل</string>
+    <string name="shield_recent_reports">سجل الفحوصات (%1$d)</string>
+    <string name="shield_not_on_wifi">غير متصل بشبكة واي فاي. اتصل بشبكة واي فاي لفحصها.</string>
+    <string name="shield_enc_wpa3_desc">تشفير WPA3 الحديث يحمي الحزم اللاسلكية بسرية أمامية عالية.</string>
+    <string name="shield_enc_wpa2_desc">تشفير WPA2 مفعل. آمن على الشبكات الموثوقة مع كلمة مرور قوية.</string>
+    <string name="shield_enc_legacy_desc">التشفير القديم WPA/WEP يحتوي على ثغرات معروفة.</string>
+    <string name="shield_enc_open_desc">شبكة مفتوحة بدون تشفير لاسلكي. يمكن للمتصلين القريبين رؤية البيانات غير المشفرة.</string>
+    <string name="shield_enc_unknown_desc">امنح إذن الموقع أو اتصل بالواي فاي للتحقق من نوع التشفير.</string>
+    <string name="shield_captive_detected_desc">تم رصد بوابة تسجيل دخول تعترض الاتصال قبل الوصول للإنترنت.</string>
+    <string name="shield_captive_clean_desc">لم يتم رصد أي بوابة اعتراض على هذا الاتصال.</string>
+    <string name="shield_captive_unvalidated_desc">الاتصال لم يكتمل التحقق منه؛ تأكد من عدم وجود صفحة تسجيل دخول.</string>
+    <string name="shield_dns_private_desc">نظام DNS المشفر (DoT) مفعل: %1$s.</string>
+    <string name="shield_dns_trusted_desc">يتم استخدام خادم DNS عام موثوق (%1$s). يفضل تفعيل Private DNS لمزيد من الخصوصية.</string>
+    <string name="shield_dns_router_desc">يتم استخدام خادم DNS للراوتر أو المزود (%1$s). طبيعي بالمنزل وأقل خصوصية بالشبكات العامة.</string>
+    <string name="shield_dns_none_desc">لم يتم الإبلاغ عن خوادم DNS نشطة لهذه الشبكة.</string>
+    <string name="shield_https_ok_desc">نجحت مصافحة TLS (%1$s). الشهادة صالحة وصادرة عن %2$s.</string>
+    <string name="shield_https_fail_desc">فشل التحقق من شهادة HTTPS أو تم اعتراضها (%1$s). تجنب إدخال بيانات حساسة.</string>
+
+    <!-- My Network -->
+    <string name="lan_header_title">شبكتي المنزلية</string>
+    <string name="lan_subnet_info">النطاق: %1$s • البوابة: %2$s</string>
+    <string name="lan_devices_count">تم اكتشاف %1$d جهاز</string>
+    <string name="lan_this_phone">هذا الهاتف</string>
+    <string name="lan_gateway_badge">الراوتر / البوابة</string>
+    <string name="lan_trusted_badge">موثوق</string>
+    <string name="lan_label_action">تسمية</string>
+    <string name="lan_label_dialog_title">تسمية جهاز الشبكة</string>
+    <string name="lan_label_field">اسم مميز (مثل: تلفاز الصالة)</string>
+    <string name="lan_trusted_toggle">تحديد كجهاز منزلي موثوق</string>
+    <string name="lan_saved_devices">الأجهزة المحفوظة (%1$d)</string>
+    <string name="lan_empty_title">جاهز لفحص شبكتك المنزلية</string>
+    <string name="lan_empty_body">اتصل بشبكة الواي فاي المنزلية واضغط فحص الآن لعرض الأجهزة المتصلة وعناوين IP.</string>
+
+    <!-- Settings & Notifications -->
+    <string name="settings_title">الإعدادات والمزامنة</string>
+    <string name="settings_language">اللغة / Language</string>
+    <string name="settings_lang_system">لغة النظام</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_dark">داكن نيون</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_reminders_title">تذكيرات الأمان اليومية</string>
+    <string name="settings_reminders_desc">احصل على إشعار يومي لتذكيرك بفحص أمان اتصال الواي فاي.</string>
+    <string name="settings_reminder_hour">وقت التذكير: %1$02d:00</string>
+    <string name="settings_test_notification">إرسال إشعار تجريبي</string>
+    <string name="settings_offline_cache">المزامنة السحابية والتخزين المحلي نشطان</string>
+    <string name="settings_offline_cache_desc">يتم حفظ اللقطات وتقارير الدرع وتسميات الأجهزة محلياً ومزامنتها تلقائياً عند توفر الاتصال.</string>
+
+    <!-- Notification Channel & Content -->
+    <string name="notif_channel_name">الفحص اليومي للشبكة</string>
+    <string name="notif_channel_desc">تذكيرات دفاعية يومية لفحص أمان الواي فاي في GunzRadar.</string>
+    <string name="notif_daily_title">تذكير درع GunzRadar اليومي</string>
+    <string name="notif_daily_body">هل اتصلت بشبكة واي فاي اليوم؟ شغّل فحص درع الواي فاي السريع للتحقق من التشفير وDNS وسلامة HTTPS.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "GunzRadar",
+  "description": "Defensive network-awareness tool for Wi-Fi Radar, BLE scanning, Public Wi-Fi Shield, LAN discovery, and Firebase cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user GunzRadar preferences, reminder configuration, and latest shield score.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional user display name."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["system", "en", "ar"],
+          "description": "Preferred UI language code."
+        },
+        "dailyRemindersEnabled": {
+          "type": "boolean",
+          "description": "Whether daily defensive network check reminders are enabled."
+        },
+        "reminderHour": {
+          "type": "integer",
+          "description": "Local hour of day (0-23) for daily reminder notifications."
+        },
+        "lastShieldScore": {
+          "type": "integer",
+          "description": "Most recent Public Wi-Fi Shield score (0-100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "preferredLanguage",
+        "dailyRemindersEnabled",
+        "reminderHour",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WifiSnapshot": {
+      "title": "WifiSnapshot",
+      "description": "Saved Wi-Fi network observation from the Wi-Fi Radar screen.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "ssid": {
+          "type": "string",
+          "description": "Network SSID name."
+        },
+        "bssid": {
+          "type": "string",
+          "description": "Access point BSSID."
+        },
+        "signalDbm": {
+          "type": "integer",
+          "description": "Measured RSSI signal strength in dBm."
+        },
+        "channel": {
+          "type": "integer",
+          "description": "Wi-Fi channel number."
+        },
+        "frequencyMhz": {
+          "type": "integer",
+          "description": "Center frequency in MHz."
+        },
+        "encryption": {
+          "type": "string",
+          "description": "Detected encryption standard (e.g. WPA3, WPA2, Open)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional user note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "ssid",
+        "bssid",
+        "signalDbm",
+        "channel",
+        "frequencyMhz",
+        "encryption",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShieldReport": {
+      "title": "ShieldReport",
+      "description": "Saved Public Wi-Fi Shield safety audit report (0-100).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "networkName": {
+          "type": "string",
+          "description": "Audited Wi-Fi network SSID or connection label."
+        },
+        "safetyScore": {
+          "type": "integer",
+          "description": "Computed safety score between 0 and 100."
+        },
+        "encryptionType": {
+          "type": "string",
+          "description": "Detected wireless encryption type."
+        },
+        "captivePortalDetected": {
+          "type": "boolean",
+          "description": "True if a captive portal sign-in wall was detected."
+        },
+        "dnsSummary": {
+          "type": "string",
+          "description": "Active DNS server classification summary."
+        },
+        "httpsHealthy": {
+          "type": "boolean",
+          "description": "True if TLS/HTTPS certificate validation succeeded cleanly."
+        },
+        "summaryText": {
+          "type": "string",
+          "description": "Plain-language audit summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "networkName",
+        "safetyScore",
+        "encryptionType",
+        "captivePortalDetected",
+        "dnsSummary",
+        "httpsHealthy",
+        "summaryText",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "KnownNetworkDevice": {
+      "title": "KnownNetworkDevice",
+      "description": "User-labeled device on their home Wi-Fi LAN.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "ipAddress": {
+          "type": "string",
+          "description": "Local IPv4/IPv6 address."
+        },
+        "deviceName": {
+          "type": "string",
+          "description": "Resolved hostname or mDNS service name."
+        },
+        "customLabel": {
+          "type": "string",
+          "description": "User-assigned friendly nickname."
+        },
+        "trusted": {
+          "type": "boolean",
+          "description": "Whether the user marked this LAN device as trusted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "ipAddress",
+        "deviceName",
+        "customLabel",
+        "trusted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user settings and reminder preferences."
+    },
+    "/users/{userId}/wifi_snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/WifiSnapshot" },
+      "description": "Owner-only saved Wi-Fi radar network observations."
+    },
+    "/users/{userId}/shield_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ShieldReport" },
+      "description": "Owner-only saved Public Wi-Fi Shield safety reports."
+    },
+    "/users/{userId}/known_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/KnownNetworkDevice" },
+      "description": "Owner-only labeled home LAN devices."
+    }
+  }
+}
