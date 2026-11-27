@@ -72,6 +72,7 @@ fun SecurityLabHubScreen(
   onBack: () -> Unit,
   onOpenTool: (LabToolId) -> Unit,
   onOpenLearningLab: () -> Unit,
+  onOpenExtraTools: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   BackHandler(onBack = onBack)
@@ -168,6 +169,20 @@ fun SecurityLabHubScreen(
               Text(text = stringResource(R.string.seclab_open_learning_lab))
             }
           }
+        }
+      }
+
+      item {
+        androidx.compose.material3.OutlinedButton(
+          onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onOpenExtraTools()
+          },
+          modifier = Modifier.fillMaxWidth().testTag("seclab_to_extra_tools_btn"),
+        ) {
+          Icon(Icons.Filled.Radar, contentDescription = null, modifier = Modifier.size(18.dp))
+          Spacer(modifier = Modifier.width(8.dp))
+          Text(text = stringResource(R.string.xt_hub_button))
         }
       }
 

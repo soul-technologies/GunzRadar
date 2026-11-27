@@ -101,6 +101,7 @@ import com.example.ui.screens.lab.PassiveReconLabScreen
 import com.example.ui.screens.lab.PingTraceConnsLabScreen
 import com.example.ui.screens.lab.PortScannerLabScreen
 import com.example.ui.screens.lab.RogueDhcpArpLabScreen
+import com.example.ui.screens.lab.ExtraToolsLabScreen
 import com.example.ui.screens.lab.SecurityLabHubScreen
 import com.example.ui.screens.lab.TlsCheckerLabScreen
 import com.example.ui.screens.lab.WifiAnalyzerLabScreen
@@ -128,6 +129,7 @@ import kotlinx.serialization.Serializable
 @Serializable data object AcademyRoute
 @Serializable data object LearningLabRoute
 @Serializable data object SecurityLabHubRoute
+@Serializable data object ExtraToolsRoute
 @Serializable data class LabToolRoute(val toolId: String, val prefillTarget: String = "")
 
 private data class NavTab(
@@ -365,6 +367,7 @@ private fun GunzRadarShell(
                     currentDestination?.hasRoute(AcademyRoute::class) == true)) ||
                 (tab.route == LearningLabRoute &&
                   (currentDestination?.hasRoute(SecurityLabHubRoute::class) == true ||
+                    currentDestination?.hasRoute(ExtraToolsRoute::class) == true ||
                     currentDestination?.hasRoute(LabToolRoute::class) == true))
             NavigationBarItem(
               selected = selected,
@@ -530,6 +533,7 @@ private fun GunzRadarShell(
             onOpenTool = { toolId ->
               navController.navigate(LabToolRoute(toolId = toolId.name, prefillTarget = ""))
             },
+            onOpenExtraTools = { navController.navigate(ExtraToolsRoute) },
             onOpenLearningLab = {
               navController.navigate(LearningLabRoute) {
                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -538,6 +542,9 @@ private fun GunzRadarShell(
               }
             },
           )
+        }
+        composable<ExtraToolsRoute> {
+          ExtraToolsLabScreen(onBack = { navController.popBackStack() }, onShowSnackbar = showSnackbar)
         }
         composable<LabToolRoute> { entry ->
           val args = entry.toRoute<LabToolRoute>()
