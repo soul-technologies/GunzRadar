@@ -22,6 +22,7 @@ data class LocalPreferencesState(
   val themeMode: AppThemeMode = AppThemeMode.DARK,
   val dailyRemindersEnabled: Boolean = false,
   val reminderHour: Int = 20,
+  val guestMode: Boolean = false,
 )
 
 @Singleton
@@ -35,6 +36,7 @@ constructor(
     val THEME_MODE = stringPreferencesKey("theme_mode")
     val DAILY_REMINDERS = booleanPreferencesKey("daily_reminders_enabled")
     val REMINDER_HOUR = intPreferencesKey("reminder_hour")
+    val GUEST_MODE = booleanPreferencesKey("guest_mode")
   }
 
   val preferences: Flow<LocalPreferencesState> =
@@ -44,6 +46,7 @@ constructor(
         themeMode = AppThemeMode.fromCode(prefs[Keys.THEME_MODE]),
         dailyRemindersEnabled = prefs[Keys.DAILY_REMINDERS] ?: false,
         reminderHour = (prefs[Keys.REMINDER_HOUR] ?: 20).coerceIn(0, 23),
+        guestMode = prefs[Keys.GUEST_MODE] ?: false,
       )
     }
 
@@ -60,5 +63,9 @@ constructor(
       it[Keys.DAILY_REMINDERS] = enabled
       it[Keys.REMINDER_HOUR] = hour.coerceIn(0, 23)
     }
+  }
+
+  suspend fun setGuestMode(enabled: Boolean) {
+    dataStore.edit { it[Keys.GUEST_MODE] = enabled }
   }
 }

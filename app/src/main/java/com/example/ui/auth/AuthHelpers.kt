@@ -1,6 +1,5 @@
 package com.example.ui.auth
 
-import android.app.Activity
 import android.content.Context
 import android.util.Log
 import androidx.credentials.ClearCredentialStateRequest
@@ -29,6 +28,7 @@ private const val AUTH_TAG = "Auth"
  */
 fun attemptAutoSignIn(
   context: Context,
+  activityContext: Context,
   credentialManager: CredentialManager,
   onAuthSuccess: () -> Unit,
   onUnauthenticated: () -> Unit,
@@ -57,7 +57,7 @@ fun attemptAutoSignIn(
 
   scope.launch {
     try {
-      val cred = credentialManager.getCredential(context, request).credential
+      val cred = credentialManager.getCredential(activityContext, request).credential
       if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
         val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
         Firebase.auth.signInWithCredential(GoogleAuthProvider.getCredential(token, null)).await()
@@ -77,6 +77,7 @@ fun attemptAutoSignIn(
  */
 fun onGoogleSignInClicked(
   context: Context,
+  activityContext: Context,
   credentialManager: CredentialManager,
   onAuthSuccess: () -> Unit,
   onAuthError: (String) -> Unit,
@@ -96,7 +97,6 @@ fun onGoogleSignInClicked(
 
   scope.launch {
     try {
-      val activityContext = context.findActivity() ?: context
       val cred = credentialManager.getCredential(activityContext, request).credential
       if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
         val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
@@ -137,9 +137,3 @@ fun signOutUser(
   }
 }
 
-private tailrec fun Context.findActivity(): Activity? =
-  when (this) {
-    is Activity -> this
-    is android.content.ContextWrapper -> baseContext.findActivity()
-    else -> null
-  }

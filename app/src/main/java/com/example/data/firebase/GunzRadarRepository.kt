@@ -88,6 +88,10 @@ constructor(
    * Observes the authenticated user's profile document in real time (and from local cache).
    */
   fun observeUserProfile(userId: String): Flow<UserProfile?> = flow {
+    if (auth.currentUser == null) {
+      emit(null)
+      return@flow
+    }
     val path = "users/$userId"
     emitAll(
       userDoc(userId)
@@ -151,6 +155,10 @@ constructor(
    * Observes saved Wi-Fi radar snapshots for [userId].
    */
   fun observeWifiSnapshots(userId: String): Flow<List<WifiSnapshotRecord>> = flow {
+    if (auth.currentUser == null) {
+      emit(emptyList())
+      return@flow
+    }
     val path = "users/$userId/wifi_snapshots"
     emitAll(
       userDoc(userId)
@@ -231,6 +239,10 @@ constructor(
    * Observes saved Public Wi-Fi Shield reports for [userId].
    */
   fun observeShieldReports(userId: String): Flow<List<ShieldReportRecord>> = flow {
+    if (auth.currentUser == null) {
+      emit(emptyList())
+      return@flow
+    }
     val path = "users/$userId/shield_reports"
     emitAll(
       userDoc(userId)
@@ -320,6 +332,10 @@ constructor(
    * Observes labeled home network devices for [userId].
    */
   fun observeKnownDevices(userId: String): Flow<List<KnownDeviceRecord>> = flow {
+    if (auth.currentUser == null) {
+      emit(emptyList())
+      return@flow
+    }
     val path = "users/$userId/known_devices"
     emitAll(
       userDoc(userId)

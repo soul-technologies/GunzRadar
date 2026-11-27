@@ -1,5 +1,6 @@
 package com.example.ui.auth
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +62,8 @@ fun AuthScreen(
   currentLanguage: AppLanguage,
   onSelectLanguage: (AppLanguage) -> Unit,
   onAuthSuccess: () -> Unit,
+  activityContext: Context,
+  onContinueAsGuest: () -> Unit,
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
@@ -71,6 +75,7 @@ fun AuthScreen(
   LaunchedEffect(Unit) {
     attemptAutoSignIn(
       context = context,
+      activityContext = activityContext,
       credentialManager = credentialManager,
       onAuthSuccess = onAuthSuccess,
       onUnauthenticated = {},
@@ -195,6 +200,7 @@ fun AuthScreen(
           isLoading = true
           onGoogleSignInClicked(
             context = context,
+            activityContext = activityContext,
             credentialManager = credentialManager,
             onAuthSuccess = {
               isLoading = false
@@ -242,6 +248,20 @@ fun AuthScreen(
             style = MaterialTheme.typography.labelLarge,
           )
         }
+      }
+
+      OutlinedButton(
+        onClick = onContinueAsGuest,
+        enabled = !isLoading,
+        modifier =
+          Modifier.fillMaxWidth()
+            .height(54.dp)
+            .testTag("guest_button"),
+      ) {
+        Text(
+          text = stringResource(R.string.auth_continue_guest),
+          style = MaterialTheme.typography.labelLarge,
+        )
       }
     }
   }

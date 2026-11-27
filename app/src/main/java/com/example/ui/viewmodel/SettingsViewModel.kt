@@ -63,6 +63,12 @@ constructor(
     }
   }
 
+  fun setGuestMode(enabled: Boolean) {
+    viewModelScope.launch {
+      localSettings.setGuestMode(enabled)
+    }
+  }
+
   fun setDailyReminder(
     context: Context,
     enabled: Boolean,

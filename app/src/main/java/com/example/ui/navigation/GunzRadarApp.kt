@@ -87,6 +87,8 @@ private data class NavTab(
   val testTag: String,
 )
 
+private const val GUEST_USER_ID = "guest"
+
 private val GunzNavTabs =
   listOf(
     NavTab(
@@ -149,20 +151,28 @@ fun GunzRadarRoot(
   ) {
     GunzRadarTheme(themeMode = prefs.themeMode) {
       val user = currentUser
-      if (user == null) {
+      val isGuest = user == null && prefs.guestMode
+      if (user == null && !isGuest) {
         AuthScreen(
           currentLanguage = prefs.language,
           onSelectLanguage = { lang -> settingsViewModel.setLanguage(lang, null) },
           onAuthSuccess = { currentUser = Firebase.auth.currentUser },
+          activityContext = baseContext,
+          onContinueAsGuest = { settingsViewModel.setGuestMode(true) },
         )
       } else {
-        LaunchedEffect(user.uid) {
-          settingsViewModel.syncUserOnLogin(user.uid)
+        if (user != null) {
+          LaunchedEffect(user.uid) {
+            settingsViewModel.syncUserOnLogin(user.uid)
+          }
         }
-        key(user.uid) {
+        key(user?.uid ?: "guest") {
           GunzRadarShell(
-            userId = user.uid,
-            userDisplayName = user.displayName ?: user.email ?: "User",
+            userId = user?.uid ?: GUEST_USER_ID,
+            userDisplayName =
+              user?.displayName ?: user?.email ?: stringResource(R.string.auth_guest_user),
+            isGuest = isGuest,
+            onExitGuest = { settingsViewModel.setGuestMode(false) },
             widthSizeClass = widthSizeClass,
             preferences = prefs,
             settingsViewModel = settingsViewModel,
@@ -178,6 +188,8 @@ fun GunzRadarRoot(
 private fun GunzRadarShell(
   userId: String,
   userDisplayName: String,
+  isGuest: Boolean,
+  onExitGuest: () -> Unit,
   widthSizeClass: WindowWidthSizeClass,
   preferences: LocalPreferencesState,
   settingsViewModel: SettingsViewModel,
@@ -307,14 +319,18 @@ private fun GunzRadarShell(
     SettingsBottomSheet(
       userDisplayName = userDisplayName,
       preferences = preferences,
-      onSelectLanguage = { lang -> settingsViewModel.setLanguage(lang, userId) },
+      onSelectLanguage = { lang -> settingsViewModel.setLanguage(lang, if (isGuest) null else userId) },
       onSelectTheme = { mode -> settingsViewModel.setThemeMode(mode) },
       onToggleDailyReminder = { enabled, hour ->
-        settingsViewModel.setDailyReminder(context, enabled, hour, userId)
+        settingsViewModel.setDailyReminder(context, enabled, hour, if (isGuest) null else userId)
       },
       onSignOut = {
         showSettings = false
-        signOutUser(credentialManager, scope)
+        if (isGuest) {
+          onExitGuest()
+        } else {
+          signOutUser(credentialManager, scope)
+        }
       },
       onDismiss = { showSettings = false },
     )

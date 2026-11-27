@@ -24,6 +24,8 @@
     <string name="auth_subtitle">Defensive Network &amp; Signal Awareness</string>
     <string name="auth_description">Inspect nearby Wi-Fi &amp; BLE signals, audit public Wi-Fi safety, and monitor devices on your home network with encrypted offline-first cloud sync.</string>
     <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_continue_guest">Continue without signing in</string>
+    <string name="auth_guest_user">Guest</string>
     <string name="auth_signing_in">Signing in…</string>
     <string name="auth_cancelled">Sign-in was cancelled. Tap below to try again.</string>
     <string name="auth_sign_out">Sign Out</string>

@@ -24,6 +24,8 @@
     <string name="auth_subtitle">الوعي الشبكي والدفاعي للإشارات</string>
     <string name="auth_description">افحص شبكات الواي فاي وأجهزة البلوتوث القريبة، وتحقق من أمان الواي فاي العام، وراقب الأجهزة على شبكتك المنزلية مع مزامنة سحابية تعمل دون اتصال.</string>
     <string name="auth_sign_in_google">تسجيل الدخول عبر Google</string>
+    <string name="auth_continue_guest">الدخول بدون تسجيل</string>
+    <string name="auth_guest_user">ضيف</string>
     <string name="auth_signing_in">جاري تسجيل الدخول…</string>
     <string name="auth_cancelled">تم إلغاء تسجيل الدخول. اضغط أدناه للمحاولة مرة أخرى.</string>
     <string name="auth_sign_out">تسجيل الخروج</string>
