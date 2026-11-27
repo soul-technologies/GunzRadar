@@ -456,4 +456,323 @@
     <string name="guard_reason_captive">Captive portal interception detected.</string>
     <string name="guard_reason_weak_enc">Weak wireless encryption (%1$s).</string>
     <string name="guard_reason_unknown_net">Network is not in your confirmed Trust List.</string>
+
+    <!-- Navigation & Hub Additions -->
+    <string name="nav_lab">Lab</string>
+    <string name="hub_card_seclab_title">Security Lab Toolkit (10 Tools)</string>
+    <string name="hub_card_seclab_desc">Port/banner scanner, default-cred check, TLS, HTTP headers, passive recon, crypto/JWT, deep APK, Wi-Fi, traceroute &amp; DHCP/ARP.</string>
+    <string name="hub_seclab_badge">Own Net &amp; Public Passive Only</string>
+
+    <!-- Security Lab Shared UI & Safety Guards -->
+    <string name="seclab_hub_title">Security Lab</string>
+    <string name="seclab_hub_subtitle">10 real defensive tools for your own devices, own Wi-Fi /24 subnet, or public passive data.</string>
+    <string name="seclab_open_learning_lab">Open Guided Learning Lab</string>
+    <string name="seclab_copy_results">Copy</string>
+    <string name="seclab_share_results">Share</string>
+    <string name="seclab_copied_snack">Results copied to clipboard</string>
+    <string name="seclab_what_is_this">What is this &amp; how to read the result</string>
+    <string name="seclab_own_confirm_title">Confirm Device Ownership</string>
+    <string name="seclab_own_confirm_body">Confirm you physically own or have explicit written authorization for %1$s. External or public targets are strictly blocked by GunzRadar.</string>
+    <string name="seclab_own_confirm_checkbox">I own this device / network</string>
+    <string name="seclab_own_confirm_btn">I Own It — Run Check</string>
+    <string name="seclab_err_invalid_host">Enter a valid local IPv4 address (or 127.0.0.1).</string>
+    <string name="seclab_err_not_wifi">Connect to your Wi-Fi first to scan LAN hosts (127.0.0.1 practice server still works offline).</string>
+    <string name="seclab_err_outside_rfc1918">Refused: target IP is outside RFC1918 private ranges (10.x, 172.16-31.x, 192.168.x) or 127.0.0.1.</string>
+    <string name="seclab_err_outside_subnet">Refused: target IP is outside your active Wi-Fi /24 subnet (%1$s.0/24).</string>
+    <string name="seclab_err_max3_creds">Blocked: maximum 3 default-credential checks already executed for this device.</string>
+    <string name="seclab_use_gateway">Use My Gateway</string>
+    <string name="seclab_use_loopback">Use Practice Server (127.0.0.1)</string>
+    <string name="seclab_run_check">Run Check</string>
+    <string name="seclab_running">Running…</string>
+
+    <!-- Local Practice Server (127.0.0.1) -->
+    <string name="lab_srv_title">Local Practice Server (127.0.0.1)</string>
+    <string name="lab_srv_desc">Loopback-only HTTP/TCP sandbox for safe hands-on labs. Never reachable from Wi-Fi.</string>
+    <string name="lab_srv_running">Running on %1$s</string>
+    <string name="lab_srv_stopped">Stopped</string>
+    <string name="lab_srv_start_btn">Start Practice Server</string>
+    <string name="lab_srv_stop_btn">Stop Practice Server</string>
+    <string name="lab_srv_confirm_start_title">Start Local Practice Server?</string>
+    <string name="lab_srv_confirm_start_body">Binds a local-only test server strictly on 127.0.0.1 inside this phone with intentional demo vulnerabilities for Learning Lab exercises.</string>
+    <string name="lab_srv_confirm_stop_title">Stop Local Practice Server?</string>
+    <string name="lab_srv_confirm_stop_body">Stops the 127.0.0.1 sandbox server immediately.</string>
+
+    <!-- Tool 1: Port & Service Scanner -->
+    <string name="tool1_title">Port &amp; Service Scanner</string>
+    <string name="tool1_short_desc">TCP connect scan (Top 100 / 1000 / Custom), banner grabbing &amp; possible offline CVE hints.</string>
+    <string name="tool1_explain">Tests TCP ports on your own /24 LAN device or 127.0.0.1 sandbox, reads service banners (HTTP/TLS/SSH), and checks a small offline CVE table. Any CVE listed is marked Possible — always verify firmware versions manually.</string>
+    <string name="tool1_target_label">Target Local IPv4 (Own /24 or 127.0.0.1)</string>
+    <string name="tool1_range_top100">Top 100</string>
+    <string name="tool1_range_top1000">Top 1000</string>
+    <string name="tool1_range_custom">Custom</string>
+    <string name="tool1_custom_label">Custom ports (e.g. 22,80,443,8000-8090)</string>
+    <string name="tool1_scan_btn">Scan Ports</string>
+    <string name="tool1_summary">Scanned %1$s ports on %2$s in %3$s ms • Open: %4$s</string>
+    <string name="tool1_no_open">No open TCP ports responded in the selected range.</string>
+    <string name="tool1_possible_cve_badge">Possible (verify version manually)</string>
+
+    <!-- Tool 2: Default Credential Checker -->
+    <string name="tool2_title">Default-Credential Checker</string>
+    <string name="tool2_short_desc">Tests HTTP Basic Auth against max 3 built-in vendor defaults with lockout guard.</string>
+    <string name="tool2_explain">Checks if an HTTP Basic Auth login on your own router/camera/sandbox accepts one of 3 common vendor defaults (admin/admin, admin/1234, admin/password). Strictly capped at 3 attempts per device to prevent account lockouts.</string>
+    <string name="tool2_lockout_warning">Safety Cap: Maximum 3 attempts per device. Many routers lock admin logins after 3–5 failed tries. No brute-force or external wordlists.</string>
+    <string name="tool2_url_label">Local HTTP URL (e.g. http://192.168.1.1 or 127.0.0.1/admin)</string>
+    <string name="tool2_remaining_budget">Remaining attempts for this target: %1$s / 3</string>
+    <string name="tool2_use_lab_admin">Use Practice /admin</string>
+    <string name="tool2_check_btn">Check Default Login (Max 3)</string>
+
+    <!-- Tool 3: TLS/SSL Checker -->
+    <string name="tool3_title">TLS / SSL Checker</string>
+    <string name="tool3_short_desc">Tests TLS protocols (1.3–1.0), cipher suite, cert chain, expiry &amp; hostname match.</string>
+    <string name="tool3_explain">Opens an HTTPS/TLS socket using Android 10\'s Conscrypt stack to inspect the negotiated cipher, supported TLS versions, certificate expiry, SAN hostnames, and whether hostname verification succeeds.</string>
+    <string name="tool3_host_label">Hostname or domain (e.g. example.com)</string>
+    <string name="tool3_port_label">Port</string>
+    <string name="tool3_protocols_header">Supported TLS Protocols (OS Stack)</string>
+    <string name="tool3_certs_header">Certificate Chain &amp; Expiry</string>
+
+    <!-- Tool 4: HTTP Security Headers -->
+    <string name="tool4_title">HTTP Security Headers</string>
+    <string name="tool4_short_desc">Grades HSTS, CSP, X-Frame-Options, nosniff, Referrer &amp; Permissions Policy.</string>
+    <string name="tool4_explain">Fetches HTTP response headers from a URL and scores 6 defensive browser headers out of 100. Missing headers leave browsers weaker against XSS, clickjacking, MIME sniffing, or downgrade attacks.</string>
+    <string name="tool4_url_label">Target URL (https://… or 127.0.0.1 sandbox)</string>
+    <string name="tool4_lab_missing_btn">Practice: Missing Headers</string>
+    <string name="tool4_lab_hardened_btn">Practice: Hardened</string>
+    <string name="tool4_header_present">Present</string>
+    <string name="tool4_header_missing">Missing</string>
+
+    <!-- Tool 5: Passive Recon -->
+    <string name="tool5_title">Passive Recon (OSINT)</string>
+    <string name="tool5_short_desc">RDAP registration, DNS-over-HTTPS (A/AAAA/MX/NS/TXT/CAA), crt.sh, DNSSEC &amp; SPF/DMARC.</string>
+    <string name="tool5_explain">Queries public passive sources only (RDAP, Google DoH, crt.sh Certificate Transparency) without touching target ports. Checks DNSSEC AD flag and SPF/DMARC email spoofing protections.</string>
+    <string name="tool5_domain_label">Public domain (e.g. example.com)</string>
+    <string name="tool5_dnssec_yes">DNSSEC Validated (AD=true)</string>
+    <string name="tool5_dnssec_no">DNSSEC Not Validated (AD=false)</string>
+    <string name="tool5_spf_label">SPF Policy</string>
+    <string name="tool5_dmarc_label">DMARC Policy</string>
+    <string name="tool5_not_found">Not found</string>
+
+    <!-- Tool 6: Hash / Encoding / Crypto -->
+    <string name="tool6_title">Hash, Encoding &amp; Crypto</string>
+    <string name="tool6_short_desc">MD5/SHA-1/256/512, hash identifier, Base64/URL/Hex, JWT decoder &amp; password entropy.</string>
+    <string name="tool6_explain">Runs real cryptographic digests, encoding transforms, JWT base64url header/payload decoding (flags alg=none &amp; expired exp without verifying signatures), and SecureRandom password generation strictly offline.</string>
+    <string name="tool6_sec_hashes">Cryptographic Hashes &amp; Identifier</string>
+    <string name="tool6_hash_text_label">Text to hash</string>
+    <string name="tool6_pick_file_hash">Hash a Picked File</string>
+    <string name="tool6_identify_label">Paste hash string to identify type</string>
+    <string name="tool6_sec_encoding">Base64 / URL / Hex Encoder-Decoder</string>
+    <string name="tool6_encode_input_label">Input text or encoded value</string>
+    <string name="tool6_sec_jwt">JWT Decoder (Decode Only — No Signature Check)</string>
+    <string name="tool6_jwt_label">Paste JWT token (header.payload.sig)</string>
+    <string name="tool6_jwt_decode_btn">Decode JWT</string>
+    <string name="tool6_jwt_alg_none_warn">WARNING: alg=none or empty signature detected! Unsecured token.</string>
+    <string name="tool6_jwt_expired_warn">EXPIRED: token exp timestamp is in the past.</string>
+    <string name="tool6_sec_password">Secure Password &amp; Entropy</string>
+    <string name="tool6_pw_generate">Generate 16-Char</string>
+    <string name="tool6_pw_input_label">Test password entropy</string>
+
+    <!-- Tool 7: Deep Static APK Analyzer -->
+    <string name="tool7_title">Static APK Analyzer</string>
+    <string name="tool7_short_desc">Manifest flags, exported components, certs, risky permissions, tracker SDKs &amp; URLs.</string>
+    <string name="tool7_explain">Inspects an installed app or picked .apk file offline: checks min/targetSdk, debuggable/allowBackup/cleartext flags, unprotected exported components, X.509 signers, and scans DEX strings for tracker SDKs &amp; URLs.</string>
+    <string name="tool7_pick_apk_btn">Pick .APK File</string>
+    <string name="tool7_inspect_self_btn">Inspect GunzRadar</string>
+    <string name="tool7_installed_apps_header">Or select an installed app:</string>
+    <string name="tool7_flag_debuggable">DEBUGGABLE=true (High Risk)</string>
+    <string name="tool7_flag_backup">allowBackup=true</string>
+    <string name="tool7_flag_cleartext">usesCleartextTraffic=true</string>
+    <string name="tool7_exported_header">Exported Components (%1$s)</string>
+    <string name="tool7_trackers_header">Detected Tracker SDKs (%1$s)</string>
+    <string name="tool7_urls_header">Extracted Embedded URLs (%1$s)</string>
+
+    <!-- Tool 8: Wi-Fi Analyzer -->
+    <string name="tool8_title">Wi-Fi Spectrum &amp; WPS Analyzer</string>
+    <string name="tool8_short_desc">Channels, 2.4/5/6 GHz bands, RSSI, WPS flags, weak encryption &amp; OS throttle awareness.</string>
+    <string name="tool8_explain">Reads nearby Wi-Fi APs via WifiManager to highlight 2.4/5/6 GHz channels, weak encryption (Open/WEP/WPA), and WPS exposure. Android 10 throttles foreground apps to 4 scans per 2 minutes.</string>
+    <string name="tool8_throttle_warning">Android 10 OS Scan Throttle active — showing cached system results (cooldown ~%1$s s).</string>
+    <string name="tool8_wps_flag">WPS Enabled</string>
+
+    <!-- Tool 9: Ping, Traceroute & Own-Device Connections -->
+    <string name="tool9_title">Ping, Traceroute &amp; Own Sockets</string>
+    <string name="tool9_short_desc">ICMP ping, non-root TTL traceroute &amp; this phone\'s visible connections/DNS observer.</string>
+    <string name="tool9_explain">Measures ICMP latency with /system/bin/ping, discovers route hops using incremental TTL values (no root), and inspects ONLY this phone\'s network interfaces &amp; visible sockets (never other LAN devices).</string>
+    <string name="tool9_own_only_badge">This phone only — no other LAN devices</string>
+    <string name="tool9_host_label">Host or IP (e.g. 1.1.1.1 or example.com)</string>
+    <string name="tool9_ping_trace_btn">Run Ping + Traceroute</string>
+    <string name="tool9_refresh_sockets_btn">Refresh Own Connections</string>
+    <string name="tool9_vpn_dns_count">Local VPN DNS Queries Today: %1$s (Blocked: %2$s)</string>
+
+    <!-- Tool 10: Rogue DHCP / ARP Check -->
+    <string name="tool10_title">Rogue DHCP / ARP Integrity Check</string>
+    <string name="tool10_short_desc">Compares DHCP server, LinkProperties gateway/DNS, /proc/net/arp MACs &amp; baseline.</string>
+    <string name="tool10_explain">Audits your active Wi-Fi DHCP lease, default route gateway, DNS servers, and /proc/net/arp neighbor MACs to spot duplicate MACs or gateway shifts without root.</string>
+    <string name="tool10_run_btn">Run DHCP &amp; ARP Check</string>
+
+    <!-- Learning Lab Tab & 13 Guided Exercises -->
+    <string name="lab_tab_title">Guided Security Learning Lab</string>
+    <string name="lab_tab_subtitle">Complete Lesson #0 (Ethics) first, then practice safely across 12 guided exercises.</string>
+    <string name="lab_xp_badge">XP: %1$s</string>
+    <string name="lab_progress_badge">Completed: %1$s</string>
+    <string name="lab_open_toolkit_btn">Browse All 10 Security Lab Tools</string>
+    <string name="lab_reset_btn">Reset Lab Progress</string>
+    <string name="lab_reset_confirm_title">Reset Learning Lab Progress?</string>
+    <string name="lab_reset_confirm_body">Clears earned XP, badges, and completed exercise markers locally.</string>
+    <string name="lab_locked_ethics_note">Complete Exercise #0 (Ethics &amp; Legal Boundaries) first to unlock hands-on exercises.</string>
+    <string name="lab_goal_label">Goal</string>
+    <string name="lab_lesson_label">Mini Lesson</string>
+    <string name="lab_steps_label">Hands-On Steps</string>
+    <string name="lab_launch_tool_btn">Open Tool Pre-Filled</string>
+    <string name="lab_quiz_header">Check My Result</string>
+    <string name="lab_quiz_submit">Verify &amp; Claim XP</string>
+    <string name="lab_quiz_correct">Correct! +%1$s XP awarded.</string>
+    <string name="lab_quiz_wrong">Not quite — review the lesson &amp; tool output, then try again.</string>
+    <string name="lab_completed_chip">Completed</string>
+
+    <!-- Exercise 0 -->
+    <string name="lab_ex0_title">0. Ethics &amp; Legal Boundaries (Mandatory First)</string>
+    <string name="lab_ex0_goal">Understand legal authorization rules and why GunzRadar restricts LAN tools to your own subnet and 127.0.0.1.</string>
+    <string name="lab_ex0_lesson">Defensive security auditing requires clear ownership or written permission. Running port scans or credential checks against external servers, neighbors\' Wi-Fi, or public IPs without authorization is illegal in most jurisdictions and harms networks.</string>
+    <string name="lab_ex0_steps">1. Read the ownership rules above.\n2. Answer the verification check below to unlock Exercises 1–12.</string>
+    <string name="lab_ex0_quiz_q">Which target is ALWAYS prohibited in GunzRadar\'s active LAN &amp; login tools?</string>
+    <string name="lab_ex0_quiz_a1">127.0.0.1 loopback practice server inside this app</string>
+    <string name="lab_ex0_quiz_a2">A neighbor\'s router or a public server you do not own</string>
+    <string name="lab_ex0_quiz_a3">Your own home router inside your active Wi-Fi /24</string>
+    <string name="lab_ex0_quiz_exp">Active probes belong strictly on systems you own or have explicit written authorization to audit.</string>
+
+    <!-- Exercise 1 -->
+    <string name="lab_ex1_title">1. Loopback Port Scan &amp; Banner Analysis</string>
+    <string name="lab_ex1_goal">Discover open ports on the safe 127.0.0.1 Practice Server and inspect possible banner CVE matches.</string>
+    <string name="lab_ex1_lesson">Service banners (such as Apache/2.4.49) help defenders inventory software versions. Banner matches are only "Possible" leads because distributions often backport patches without changing version strings.</string>
+    <string name="lab_ex1_steps">1. Tap Open Tool Pre-Filled (auto-starts 127.0.0.1 server).\n2. Confirm ownership and run Top 100 scan.\n3. Inspect the HTTP banner on port 18080 and the Possible CVE tag.</string>
+    <string name="lab_ex1_quiz_q">Why does GunzRadar label banner CVE hits as "Possible (verify manually)"?</string>
+    <string name="lab_ex1_quiz_a1">Version banners can be spoofed or patched via OS backports without live exploit proof</string>
+    <string name="lab_ex1_quiz_a2">TCP connect scans always execute exploits automatically</string>
+    <string name="lab_ex1_quiz_a3">Open ports cannot return Server headers</string>
+    <string name="lab_ex1_quiz_exp">Defenders verify exact vendor patch levels rather than assuming a banner equals a confirmed exploit.</string>
+
+    <!-- Exercise 2 -->
+    <string name="lab_ex2_title">2. Audit Your Own Router Gateway Ports</string>
+    <string name="lab_ex2_goal">Check which management ports your home Wi-Fi router exposes on your /24 subnet.</string>
+    <string name="lab_ex2_lesson">Home routers should minimize exposed admin services like Telnet (23), unencrypted HTTP (80), UPnP (1900), or TR-069 (7547) when unused.</string>
+    <string name="lab_ex2_steps">1. Connect to your own Wi-Fi and open Port Scanner.\n2. Verify the gateway IP is pre-filled, confirm ownership, and scan Top 100.\n3. Check whether risky legacy ports (23, 7547) appear.</string>
+    <string name="lab_ex2_quiz_q">Which open router port represents plaintext unencrypted remote shell risk?</string>
+    <string name="lab_ex2_quiz_a1">Port 443 (HTTPS)</string>
+    <string name="lab_ex2_quiz_a2">Port 53 (DNS)</string>
+    <string name="lab_ex2_quiz_a3">Port 23 (Telnet)</string>
+    <string name="lab_ex2_quiz_exp">Telnet transmits credentials in plaintext; disable Telnet and prefer HTTPS or SSH on LAN-only management.</string>
+
+    <!-- Exercise 3 -->
+    <string name="lab_ex3_title">3. Default-Credential Risk Check</string>
+    <string name="lab_ex3_goal">Audit the 127.0.0.1 /admin sandbox to see why default router passwords fail security audits.</string>
+    <string name="lab_ex3_lesson">Many IoT cameras and routers ship with factory credentials (admin/admin). Always change them on first boot and respect rate limits (max 3 safe checks) so devices never lock out.</string>
+    <string name="lab_ex3_steps">1. Open Default-Credential Checker pre-filled with 127.0.0.1/admin.\n2. Read the lockout warning and confirm ownership.\n3. Observe which built-in pair succeeds within 3 attempts.</string>
+    <string name="lab_ex3_quiz_q">Why does GunzRadar strictly limit credential checks to 3 attempts per device?</string>
+    <string name="lab_ex3_quiz_a1">HTTP Basic Auth only supports 3 characters</string>
+    <string name="lab_ex3_quiz_a2">To prevent router admin lockouts and prohibit brute-force attacks</string>
+    <string name="lab_ex3_quiz_a3">Android blocks more than 3 sockets per day</string>
+    <string name="lab_ex3_quiz_exp">Safe defensive checks verify known vendor defaults without brute-forcing or locking out your hardware.</string>
+
+    <!-- Exercise 4 -->
+    <string name="lab_ex4_title">4. TLS/SSL Protocol &amp; Certificate Audit</string>
+    <string name="lab_ex4_goal">Inspect TLS 1.3/1.2 support, cipher suite, and certificate chain validity on example.com.</string>
+    <string name="lab_ex4_lesson">Modern HTTPS requires TLS 1.2 or 1.3, valid unexpired X.509 certificates, and SAN hostname matching. Legacy TLS 1.0/1.1 should be disabled.</string>
+    <string name="lab_ex4_steps">1. Open TLS Checker pre-filled with example.com.\n2. Run Check and inspect the TLS protocol matrix and certificate expiry dates.</string>
+    <string name="lab_ex4_quiz_q">Which TLS versions are considered modern and safe today?</string>
+    <string name="lab_ex4_quiz_a1">TLS 1.2 and TLS 1.3</string>
+    <string name="lab_ex4_quiz_a2">TLS 1.0 and SSLv3</string>
+    <string name="lab_ex4_quiz_a3">HTTP/1.0 without TLS</string>
+    <string name="lab_ex4_quiz_exp">TLS 1.2 and TLS 1.3 provide strong authenticated encryption; TLS 1.0/1.1 are deprecated.</string>
+
+    <!-- Exercise 5 -->
+    <string name="lab_ex5_title">5. Harden HTTP Security Headers</string>
+    <string name="lab_ex5_goal">Compare the /missing-headers sandbox endpoint against /hardened in the Headers Checker.</string>
+    <string name="lab_ex5_lesson">Headers like CSP, HSTS, X-Frame-Options, and X-Content-Type-Options instruct browsers to block framing, MIME sniffing, and downgrade attacks.</string>
+    <string name="lab_ex5_steps">1. Launch Headers Checker on /missing-headers and note the low score.\n2. Tap Practice: Hardened to compare how all 6 defensive headers score 100.</string>
+    <string name="lab_ex5_quiz_q">Which header prevents a page from being embedded in a malicious hidden iframe (clickjacking)?</string>
+    <string name="lab_ex5_quiz_a1">Content-Length</string>
+    <string name="lab_ex5_quiz_a2">X-Frame-Options (or CSP frame-ancestors)</string>
+    <string name="lab_ex5_quiz_a3">User-Agent</string>
+    <string name="lab_ex5_quiz_exp">X-Frame-Options (DENY/SAMEORIGIN) or CSP frame-ancestors prevents clickjacking framing attacks.</string>
+
+    <!-- Exercise 6 -->
+    <string name="lab_ex6_title">6. Passive Domain Recon (DoH, RDAP &amp; crt.sh)</string>
+    <string name="lab_ex6_goal">Inspect public DNS, RDAP registration, DNSSEC, SPF/DMARC, and Certificate Transparency logs.</string>
+    <string name="lab_ex6_lesson">Passive recon gathers public infrastructure records without sending probe packets to the target\'s servers. SPF and DMARC protect domain owners against email spoofing.</string>
+    <string name="lab_ex6_steps">1. Open Passive Recon pre-filled with example.com.\n2. Run Check and examine DNSSEC AD status, SPF/DMARC TXT records, and crt.sh entries.</string>
+    <string name="lab_ex6_quiz_q">What do SPF and DMARC TXT DNS records primarily protect against?</string>
+    <string name="lab_ex6_quiz_a1">Wi-Fi WPA2 password cracking</string>
+    <string name="lab_ex6_quiz_a2">USB cable data theft</string>
+    <string name="lab_ex6_quiz_a3">Email domain spoofing and phishing impersonation</string>
+    <string name="lab_ex6_quiz_exp">SPF authorizes sending mail servers and DMARC enforces alignment and reporting to stop spoofed emails.</string>
+
+    <!-- Exercise 7 -->
+    <string name="lab_ex7_title">7. Cryptographic Hashing vs Encoding</string>
+    <string name="lab_ex7_goal">Compute SHA-256 and Base64 for "Hello GunzRadar" and learn the difference.</string>
+    <string name="lab_ex7_lesson">Encoding (Base64/Hex/URL) is reversible by anyone for safe transport. Hashing (SHA-256/SHA-512) is one-way to verify integrity. Never treat Base64 as encryption!</string>
+    <string name="lab_ex7_steps">1. Open Hash &amp; Crypto Utilities pre-filled with "Hello GunzRadar".\n2. Compare its fixed-length SHA-256 hex digest with Base64 Encode/Decode.</string>
+    <string name="lab_ex7_quiz_q">Why is Base64 NOT a security control?</string>
+    <string name="lab_ex7_quiz_a1">Base64 is a public reversible encoding with no secret key</string>
+    <string name="lab_ex7_quiz_a2">Base64 hashes data irreversibly</string>
+    <string name="lab_ex7_quiz_a3">Base64 requires TLS 1.3</string>
+    <string name="lab_ex7_quiz_exp">Anyone can decode Base64 immediately; use authenticated encryption (AES-GCM) or salted hashes for secrets.</string>
+
+    <!-- Exercise 8 -->
+    <string name="lab_ex8_title">8. JWT Token Inspection (alg=none &amp; Expiry)</string>
+    <string name="lab_ex8_goal">Decode a sample JWT locally and spot critical security misconfigurations.</string>
+    <string name="lab_ex8_lesson">JWT payloads are only Base64Url-encoded JSON, so anyone holding a token can read its claims. Servers must reject alg="none" tokens and expired "exp" timestamps.</string>
+    <string name="lab_ex8_steps">1. Open Crypto Utilities with the pre-filled sample JWT.\n2. Tap Decode JWT and observe the alg=none and EXPIRED warnings.</string>
+    <string name="lab_ex8_quiz_q">What is critically dangerous if a server accepts a JWT with header {"alg":"none"}?</string>
+    <string name="lab_ex8_quiz_a1">The token becomes too long for HTTP headers</string>
+    <string name="lab_ex8_quiz_a2">Anyone can forge payload claims without a cryptographic signature</string>
+    <string name="lab_ex8_quiz_a3">Base64 encoding stops working</string>
+    <string name="lab_ex8_quiz_exp">Accepting alg="none" bypasses signature verification completely, allowing attackers to alter roles/subjects.</string>
+
+    <!-- Exercise 9 -->
+    <string name="lab_ex9_title">9. Deep Static APK Audit</string>
+    <string name="lab_ex9_goal">Inspect GunzRadar\'s own manifest flags, signing SHA-256, exported components, and DEX strings.</string>
+    <string name="lab_ex9_lesson">Static APK analysis checks whether debuggable=false, cleartext HTTP is restricted, exported components require permissions, and which third-party SDKs/URLs are bundled.</string>
+    <string name="lab_ex9_steps">1. Open Static APK Analyzer and tap Inspect GunzRadar (or pick any .apk).\n2. Review signing certificate SHA-256, exported components, and extracted URLs.</string>
+    <string name="lab_ex9_quiz_q">Why must production Android APKs NEVER ship with android:debuggable="true"?</string>
+    <string name="lab_ex9_quiz_a1">It allows attackers with physical/ADB access to attach debuggers and extract app memory</string>
+    <string name="lab_ex9_quiz_a2">It disables Wi-Fi scanning</string>
+    <string name="lab_ex9_quiz_a3">It removes the app launcher icon</string>
+    <string name="lab_ex9_quiz_exp">Debuggable production builds let external debuggers inspect private app data and bypass runtime protections.</string>
+
+    <!-- Exercise 10 -->
+    <string name="lab_ex10_title">10. Wi-Fi Spectrum, WPS &amp; Encryption Audit</string>
+    <string name="lab_ex10_goal">Scan nearby Wi-Fi signals to identify 2.4/5 GHz congestion, weak security, and WPS flags.</string>
+    <string name="lab_ex10_lesson">Legacy WEP/WPA1 and enabled WPS PIN mode weaken wireless security. Prefer WPA2-AES or WPA3-SAE with WPS disabled in your router settings.</string>
+    <string name="lab_ex10_steps">1. Open Wi-Fi Spectrum &amp; WPS Analyzer and grant Location if prompted.\n2. Run a scan and look for any [WPS] or weak encryption badges.</string>
+    <string name="lab_ex10_quiz_q">What is the safest Wi-Fi security configuration for your home router?</string>
+    <string name="lab_ex10_quiz_a1">Open network with hidden SSID</string>
+    <string name="lab_ex10_quiz_a2">WEP with WPS PIN enabled</string>
+    <string name="lab_ex10_quiz_a3">WPA3-SAE or WPA2-AES with WPS disabled</string>
+    <string name="lab_ex10_quiz_exp">WPA3-SAE (or WPA2-AES fallback) with WPS disabled protects against offline and PIN brute-force attacks.</string>
+
+    <!-- Exercise 11 -->
+    <string name="lab_ex11_title">11. Non-Root Ping, Traceroute &amp; Own Connections</string>
+    <string name="lab_ex11_goal">Trace the network path to 1.1.1.1 using incremental TTLs and inspect this phone\'s active interface.</string>
+    <string name="lab_ex11_lesson">Traceroute increments IP Time-To-Live (TTL = 1, 2, 3…) so intermediate routers reply with ICMP Time Exceeded, revealing your network path without root privileges.</string>
+    <string name="lab_ex11_steps">1. Open Ping, Traceroute &amp; Own Sockets pre-filled with 1.1.1.1.\n2. Tap Run Ping + Traceroute and inspect hop latency &amp; Own Connections.</string>
+    <string name="lab_ex11_quiz_q">Why can some traceroute hops display "* * *"?</string>
+    <string name="lab_ex11_quiz_a1">The phone has no Wi-Fi chip</string>
+    <string name="lab_ex11_quiz_a2">That router or firewall drops or rate-limits ICMP Time-Exceeded replies</string>
+    <string name="lab_ex11_quiz_a3">DNSSEC is enabled</string>
+    <string name="lab_ex11_quiz_exp">Many ISP and core routers silently drop ICMP TTL-exceeded probes, producing "* * *" even when traffic passes through.</string>
+
+    <!-- Exercise 12 -->
+    <string name="lab_ex12_title">12. Rogue DHCP &amp; ARP Table Integrity</string>
+    <string name="lab_ex12_goal">Verify your active Wi-Fi DHCP server, gateway MAC, and /proc/net/arp neighbor uniqueness.</string>
+    <string name="lab_ex12_lesson">On a trusted home LAN, your DHCP server usually matches your router gateway and each IP maps to a unique MAC. Duplicate MACs or sudden gateway changes warn of ARP/DHCP spoofing.</string>
+    <string name="lab_ex12_steps">1. Connect to Wi-Fi and open Rogue DHCP / ARP Check.\n2. Run the audit and inspect DHCP Server IP, Gateway MAC, and ARP rows.</string>
+    <string name="lab_ex12_quiz_q">What is a classic sign of ARP spoofing in /proc/net/arp?</string>
+    <string name="lab_ex12_quiz_a1">Two different IP addresses (like your gateway and another host) suddenly share the exact same MAC</string>
+    <string name="lab_ex12_quiz_a2">DNS uses port 53</string>
+    <string name="lab_ex12_quiz_a3">Lease duration is 86400 seconds</string>
+    <string name="lab_ex12_quiz_exp">An attacker spoofing ARP replies maps both the router IP and victim traffic to their own MAC address.</string>
+
+    <string name="tool3_hostname_match_fmt">Hostname Match: %1$s</string>
+    <string name="tool4_score_fmt">Security Score: %1$s</string>
+    <string name="tool5_doh_records_header">DNS-over-HTTPS Records</string>
+    <string name="tool7_filter_apps_label">Filter apps / package</string>
+    <string name="tool9_traceroute_header">Traceroute (Non-root TTL)</string>
 </resources>

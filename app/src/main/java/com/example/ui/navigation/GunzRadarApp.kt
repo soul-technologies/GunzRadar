@@ -15,12 +15,14 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Lan
+import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.Lan
+import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Wifi
@@ -68,9 +70,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.example.R
 import com.example.data.preferences.GUEST_USER_ID
 import com.example.data.preferences.LocalPreferencesState
+import com.example.domain.model.LabToolId
 import com.example.domain.model.TheftSirenStatus
 import com.example.notifications.ReminderNotificationHelper
 import com.example.ui.auth.AuthScreen
@@ -88,6 +92,18 @@ import com.example.ui.screens.ReportsArchiveScreen
 import com.example.ui.screens.SettingsBottomSheet
 import com.example.ui.screens.WifiRadarScreen
 import com.example.ui.screens.WifiShieldScreen
+import com.example.ui.screens.lab.CryptoUtilsLabScreen
+import com.example.ui.screens.lab.DeepApkAnalyzerLabScreen
+import com.example.ui.screens.lab.DefaultCredLabScreen
+import com.example.ui.screens.lab.HttpHeadersLabScreen
+import com.example.ui.screens.lab.LearningLabScreen
+import com.example.ui.screens.lab.PassiveReconLabScreen
+import com.example.ui.screens.lab.PingTraceConnsLabScreen
+import com.example.ui.screens.lab.PortScannerLabScreen
+import com.example.ui.screens.lab.RogueDhcpArpLabScreen
+import com.example.ui.screens.lab.SecurityLabHubScreen
+import com.example.ui.screens.lab.TlsCheckerLabScreen
+import com.example.ui.screens.lab.WifiAnalyzerLabScreen
 import com.example.ui.theme.GunzRadarTheme
 import com.example.ui.viewmodel.DeviceGuardViewModel
 import com.example.ui.viewmodel.SettingsViewModel
@@ -110,6 +126,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object NetworkToolsRoute
 @Serializable data object ReportsArchiveRoute
 @Serializable data object AcademyRoute
+@Serializable data object LearningLabRoute
+@Serializable data object SecurityLabHubRoute
+@Serializable data class LabToolRoute(val toolId: String, val prefillTarget: String = "")
 
 private data class NavTab(
   val route: Any,
@@ -155,6 +174,13 @@ private val GunzNavTabs =
       selectedIcon = Icons.Filled.Security,
       unselectedIcon = Icons.Outlined.Security,
       testTag = "nav_defense_hub",
+    ),
+    NavTab(
+      route = LearningLabRoute,
+      labelRes = R.string.nav_lab,
+      selectedIcon = Icons.Filled.Science,
+      unselectedIcon = Icons.Outlined.Science,
+      testTag = "nav_lab",
     ),
   )
 
@@ -336,9 +362,13 @@ private fun GunzRadarShell(
                     currentDestination?.hasRoute(DeviceGuardRoute::class) == true ||
                     currentDestination?.hasRoute(NetworkToolsRoute::class) == true ||
                     currentDestination?.hasRoute(ReportsArchiveRoute::class) == true ||
-                    currentDestination?.hasRoute(AcademyRoute::class) == true))
+                    currentDestination?.hasRoute(AcademyRoute::class) == true)) ||
+                (tab.route == LearningLabRoute &&
+                  (currentDestination?.hasRoute(SecurityLabHubRoute::class) == true ||
+                    currentDestination?.hasRoute(LabToolRoute::class) == true))
             NavigationBarItem(
               selected = selected,
+              alwaysShowLabel = false,
               onClick = {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 navController.navigate(tab.route) {
@@ -452,6 +482,7 @@ private fun GunzRadarShell(
             onOpenNetworkTools = { navController.navigate(NetworkToolsRoute) },
             onOpenReportsArchive = { navController.navigate(ReportsArchiveRoute) },
             onOpenAcademy = { navController.navigate(AcademyRoute) },
+            onOpenSecurityLab = { navController.navigate(SecurityLabHubRoute) },
           )
         }
         composable<DnsShieldRoute> {
@@ -483,6 +514,58 @@ private fun GunzRadarShell(
         }
         composable<AcademyRoute> {
           AcademyScreen(onBack = { navController.popBackStack() })
+        }
+        composable<LearningLabRoute> {
+          LearningLabScreen(
+            onOpenSecurityLabHub = { navController.navigate(SecurityLabHubRoute) },
+            onLaunchExerciseTool = { toolId, prefill ->
+              navController.navigate(LabToolRoute(toolId = toolId.name, prefillTarget = prefill))
+            },
+            onShowSnackbar = showSnackbar,
+          )
+        }
+        composable<SecurityLabHubRoute> {
+          SecurityLabHubScreen(
+            onBack = { navController.popBackStack() },
+            onOpenTool = { toolId ->
+              navController.navigate(LabToolRoute(toolId = toolId.name, prefillTarget = ""))
+            },
+            onOpenLearningLab = {
+              navController.navigate(LearningLabRoute) {
+                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+              }
+            },
+          )
+        }
+        composable<LabToolRoute> { entry ->
+          val args = entry.toRoute<LabToolRoute>()
+          val tool = runCatching { LabToolId.valueOf(args.toolId) }.getOrNull() ?: LabToolId.PORT_SCANNER
+          val prefill = args.prefillTarget.takeIf { it.isNotBlank() }
+          val onBackClick = { navController.popBackStack(); Unit }
+          when (tool) {
+            LabToolId.PORT_SCANNER ->
+              PortScannerLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.DEFAULT_CRED_CHECKER ->
+              DefaultCredLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.TLS_CHECKER ->
+              TlsCheckerLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.HTTP_HEADERS ->
+              HttpHeadersLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.PASSIVE_RECON ->
+              PassiveReconLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.CRYPTO_UTILS ->
+              CryptoUtilsLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.APK_ANALYZER ->
+              DeepApkAnalyzerLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.WIFI_ANALYZER ->
+              WifiAnalyzerLabScreen(onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.PING_TRACE_CONNS ->
+              PingTraceConnsLabScreen(prefillTarget = prefill, onBack = onBackClick, onShowSnackbar = showSnackbar)
+            LabToolId.ROGUE_DHCP_ARP ->
+              RogueDhcpArpLabScreen(onBack = onBackClick, onShowSnackbar = showSnackbar)
+          }
         }
       }
     }

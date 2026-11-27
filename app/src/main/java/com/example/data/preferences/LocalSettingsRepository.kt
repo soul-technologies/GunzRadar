@@ -36,6 +36,9 @@ data class LocalPreferencesState(
   val theftPinSalt: String = "",
   val completedIotSteps: Set<String> = emptySet(),
   val completedTrainerSteps: Set<String> = emptySet(),
+  val labCompletedExercises: Set<String> = emptySet(),
+  val labCorrectQuizzes: Set<String> = emptySet(),
+  val labXp: Int = 0,
 )
 
 @Singleton
@@ -57,6 +60,9 @@ constructor(
     val THEFT_PIN_SALT = stringPreferencesKey("theft_pin_salt")
     val IOT_STEPS = stringSetPreferencesKey("completed_iot_steps")
     val TRAINER_STEPS = stringSetPreferencesKey("completed_trainer_steps")
+    val LAB_COMPLETED_EXERCISES = stringSetPreferencesKey("lab_completed_exercises")
+    val LAB_CORRECT_QUIZZES = stringSetPreferencesKey("lab_correct_quizzes")
+    val LAB_XP = intPreferencesKey("lab_xp_points")
   }
 
   val preferences: Flow<LocalPreferencesState> =
@@ -77,6 +83,9 @@ constructor(
         theftPinSalt = pinSalt,
         completedIotSteps = prefs[Keys.IOT_STEPS] ?: emptySet(),
         completedTrainerSteps = prefs[Keys.TRAINER_STEPS] ?: emptySet(),
+        labCompletedExercises = prefs[Keys.LAB_COMPLETED_EXERCISES] ?: emptySet(),
+        labCorrectQuizzes = prefs[Keys.LAB_CORRECT_QUIZZES] ?: emptySet(),
+        labXp = prefs[Keys.LAB_XP] ?: 0,
       )
     }
 
@@ -132,6 +141,34 @@ constructor(
       val current = prefs[Keys.TRAINER_STEPS]?.toMutableSet() ?: mutableSetOf()
       if (!current.add(stepId)) current.remove(stepId)
       prefs[Keys.TRAINER_STEPS] = current
+    }
+  }
+
+  suspend fun recordLabExerciseCompletion(
+    exerciseId: String,
+    xpReward: Int,
+    quizPassed: Boolean,
+  ) {
+    dataStore.edit { prefs ->
+      val completed = prefs[Keys.LAB_COMPLETED_EXERCISES]?.toMutableSet() ?: mutableSetOf()
+      val quizzes = prefs[Keys.LAB_CORRECT_QUIZZES]?.toMutableSet() ?: mutableSetOf()
+      val isNewCompletion = completed.add(exerciseId)
+      if (quizPassed) {
+        quizzes.add(exerciseId)
+      }
+      prefs[Keys.LAB_COMPLETED_EXERCISES] = completed
+      prefs[Keys.LAB_CORRECT_QUIZZES] = quizzes
+      if (isNewCompletion) {
+        prefs[Keys.LAB_XP] = (prefs[Keys.LAB_XP] ?: 0) + xpReward
+      }
+    }
+  }
+
+  suspend fun resetLabProgress() {
+    dataStore.edit { prefs ->
+      prefs[Keys.LAB_COMPLETED_EXERCISES] = emptySet()
+      prefs[Keys.LAB_CORRECT_QUIZZES] = emptySet()
+      prefs[Keys.LAB_XP] = 0
     }
   }
 }

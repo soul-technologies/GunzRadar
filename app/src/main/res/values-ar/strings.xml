@@ -456,4 +456,323 @@
     <string name="guard_reason_captive">تم رصد بوابة تسجيل دخول تعترض الاتصال.</string>
     <string name="guard_reason_weak_enc">تشفير لاسلكي ضعيف (%1$s).</string>
     <string name="guard_reason_unknown_net">الشبكة ليست ضمن قائمة الشبكات الموثوقة.</string>
+
+    <!-- Navigation & Hub Additions -->
+    <string name="nav_lab">المختبر</string>
+    <string name="hub_card_seclab_title">أدوات المختبر الأمني (10 أدوات)</string>
+    <string name="hub_card_seclab_desc">فاحص المنافذ والشعارات، فاحص كلمات المرور الافتراضية، TLS، ترويسات HTTP، الاستطلاع السلبي، التشفير وJWT، تحليل APK، الواي فاي، Traceroute وDHCP/ARP.</string>
+    <string name="hub_seclab_badge">شبكتك الخاصة والمصادر العامة فقط</string>
+
+    <!-- Security Lab Shared UI & Safety Guards -->
+    <string name="seclab_hub_title">المختبر الأمني</string>
+    <string name="seclab_hub_subtitle">10 أدوات دفاعية حقيقية لأجهزتك الخاصة، شبكتك المحلية /24، والمعلومات العامة السلبية فقط.</string>
+    <string name="seclab_open_learning_lab">فتح المختبر التعليمي التفاعلي</string>
+    <string name="seclab_copy_results">نسخ</string>
+    <string name="seclab_share_results">مشاركة</string>
+    <string name="seclab_copied_snack">تم نسخ النتائج إلى الحافظة</string>
+    <string name="seclab_what_is_this">ما هذه الأداة وكيف تقرأ النتيجة</string>
+    <string name="seclab_own_confirm_title">تأكيد ملكية الجهاز</string>
+    <string name="seclab_own_confirm_body">أكّد أنك تملك أو لديك إذن خطي صريح لفحص %1$s. الأهداف الخارجية أو العامة محظورة تماماً.</string>
+    <string name="seclab_own_confirm_checkbox">أؤكد أنني أملك هذا الجهاز / الشبكة</string>
+    <string name="seclab_own_confirm_btn">أملك الجهاز — بدء الفحص</string>
+    <string name="seclab_err_invalid_host">أدخل عنوان IPv4 محلي صحيح (أو 127.0.0.1).</string>
+    <string name="seclab_err_not_wifi">اتصل بشبكة الواي فاي أولاً لفحص الأجهزة المحلية (خادم التدريب 127.0.0.1 يعمل دون واي فاي).</string>
+    <string name="seclab_err_outside_rfc1918">مرفوض: العنوان خارج نطاقات RFC1918 الخاصة (10.x أو 172.16-31.x أو 192.168.x) أو 127.0.0.1.</string>
+    <string name="seclab_err_outside_subnet">مرفوض: العنوان خارج نطاق شبكتك الحالية /24 (%1$s.0/24).</string>
+    <string name="seclab_err_max3_creds">محظور: تم استنفاد الحد الأقصى (3 محاولات) لهذا الجهاز.</string>
+    <string name="seclab_use_gateway">استخدام البوابة (الراوتر)</string>
+    <string name="seclab_use_loopback">خادم التدريب (127.0.0.1)</string>
+    <string name="seclab_run_check">تشغيل الفحص</string>
+    <string name="seclab_running">جارٍ الفحص…</string>
+
+    <!-- Local Practice Server (127.0.0.1) -->
+    <string name="lab_srv_title">خادم التدريب المحلي (127.0.0.1)</string>
+    <string name="lab_srv_desc">بيئة تدريب آمنة محلية بالكامل على 127.0.0.1 داخل التطبيق ولا يمكن الوصول إليها من الواي فاي.</string>
+    <string name="lab_srv_running">يعمل على %1$s</string>
+    <string name="lab_srv_stopped">متوقف</string>
+    <string name="lab_srv_start_btn">تشغيل خادم التدريب</string>
+    <string name="lab_srv_stop_btn">إيقاف خادم التدريب</string>
+    <string name="lab_srv_confirm_start_title">تشغيل خادم التدريب المحلي؟</string>
+    <string name="lab_srv_confirm_start_body">يشغّل خادم اختبار داخلي على 127.0.0.1 فقط داخل هاتفك يحتوي على حالات تدريبية آمنة لتمارين المختبر.</string>
+    <string name="lab_srv_confirm_stop_title">إيقاف خادم التدريب المحلي؟</string>
+    <string name="lab_srv_confirm_stop_body">سيتم إيقاف خادم التدريب 127.0.0.1 فوراً.</string>
+
+    <!-- Tool 1: Port & Service Scanner -->
+    <string name="tool1_title">فاحص المنافذ والخدمات</string>
+    <string name="tool1_short_desc">فحص TCP (أهم 100 / 1000 / مخصص)، قراءة الشعارات، وتلميحات CVE محتملة دون اتصال.</string>
+    <string name="tool1_explain">يفحص منافذ TCP على جهازك في الشبكة /24 أو خادم 127.0.0.1 ويقرأ شعار الخدمة (HTTP/TLS/SSH) ويطابق جدول CVE محلي. أي مطابقة تُوسم «محتمل» ويجب التحقق يدوياً من الإصدار.</string>
+    <string name="tool1_target_label">عنوان IPv4 محلي (ضمن /24 أو 127.0.0.1)</string>
+    <string name="tool1_range_top100">أهم 100</string>
+    <string name="tool1_range_top1000">أهم 1000</string>
+    <string name="tool1_range_custom">مخصص</string>
+    <string name="tool1_custom_label">منافذ مخصصة (مثل 22,80,443,8000-8090)</string>
+    <string name="tool1_scan_btn">فحص المنافذ</string>
+    <string name="tool1_summary">تم فحص %1$s منفذ على %2$s خلال %3$s ms • المفتوحة: %4$s</string>
+    <string name="tool1_no_open">لم يستجب أي منفذ TCP مفتوح ضمن النطاق المحدد.</string>
+    <string name="tool1_possible_cve_badge">محتمل (تحقق من الإصدار يدوياً)</string>
+
+    <!-- Tool 2: Default Credential Checker -->
+    <string name="tool2_title">فاحص بيانات الدخول الافتراضية</string>
+    <string name="tool2_short_desc">يفحص HTTP Basic Auth بحد أقصى 3 محاولات افتراضية مع تحذير القفل.</string>
+    <string name="tool2_explain">يتحقق مما إذا كانت صفحة HTTP Basic Auth في راوترك أو كاميرتك أو خادم التدريب تقبل 3 كلمات مرور افتراضية شائعة. مقيّد بصرامة بحد أقصى 3 محاولات لكل جهاز لمنع قفل الحساب.</string>
+    <string name="tool2_lockout_warning">حد أمان صارم: 3 محاولات كحد أقصى لكل جهاز. كثير من الراوترات تقفل الدخول بعد 3–5 محاولات خاطئة. لا تخمين عشوائي ولا قوائم خارجية.</string>
+    <string name="tool2_url_label">رابط HTTP محلي (مثل http://192.168.1.1 أو 127.0.0.1/admin)</string>
+    <string name="tool2_remaining_budget">المحاولات المتبقية لهذا الهدف: %1$s / 3</string>
+    <string name="tool2_use_lab_admin">تجربة /admin التدريبي</string>
+    <string name="tool2_check_btn">فحص الدخول الافتراضي (حد 3)</string>
+
+    <!-- Tool 3: TLS/SSL Checker -->
+    <string name="tool3_title">فاحص TLS / SSL</string>
+    <string name="tool3_short_desc">يفحص إصدارات TLS (1.3–1.0) والتشفير وسلسلة الشهادات والانتهاء ومطابقة الاسم.</string>
+    <string name="tool3_explain">يفتح اتصال TLS عبر مكدس Conscrypt في Android 10 لفحص التشفير المستخدم وإصدارات TLS المدعومة وتاريخ انتهاء الشهادة وأسماء SAN وصحة اسم المضيف.</string>
+    <string name="tool3_host_label">اسم النطاق (مثل example.com)</string>
+    <string name="tool3_port_label">المنفذ</string>
+    <string name="tool3_protocols_header">بروتوكولات TLS المدعومة (حسب النظام)</string>
+    <string name="tool3_certs_header">سلسلة الشهادات والصلاحية</string>
+
+    <!-- Tool 4: HTTP Security Headers -->
+    <string name="tool4_title">فاحص ترويسات أمان HTTP</string>
+    <string name="tool4_short_desc">يقيّم HSTS وCSP وX-Frame-Options وnosniff وReferrer وPermissions Policy.</string>
+    <string name="tool4_explain">يجلب ترويسات استجابة HTTP من الرابط ويمنح درجة من 100 لـ 6 ترويسات دفاعية أساسية مع نصائح الإصلاح عند غياب أي ترويسة.</string>
+    <string name="tool4_url_label">الرابط المطلوب (https://… أو 127.0.0.1 للتدريب)</string>
+    <string name="tool4_lab_missing_btn">تدريب: ترويسات ناقصة</string>
+    <string name="tool4_lab_hardened_btn">تدريب: محصّن</string>
+    <string name="tool4_header_present">موجودة</string>
+    <string name="tool4_header_missing">مفقودة</string>
+
+    <!-- Tool 5: Passive Recon -->
+    <string name="tool5_title">الاستطلاع السلبي (OSINT)</string>
+    <string name="tool5_short_desc">تسجيل RDAP وسجلات DoH وشفافية الشهادات crt.sh وفحص DNSSEC وSPF/DMARC.</string>
+    <string name="tool5_explain">يستعلم من مصادر عامة سلبية فقط (RDAP وGoogle DoH وcrt.sh) دون إرسال فحص لمنافذ الهدف. يتحقق من علامة DNSSEC AD وسجلات حماية البريد SPF وDMARC.</string>
+    <string name="tool5_domain_label">النطاق العام (مثل example.com)</string>
+    <string name="tool5_dnssec_yes">DNSSEC مفعّل ومتحقق (AD=true)</string>
+    <string name="tool5_dnssec_no">DNSSEC غير متحقق (AD=false)</string>
+    <string name="tool5_spf_label">سياسة SPF</string>
+    <string name="tool5_dmarc_label">سياسة DMARC</string>
+    <string name="tool5_not_found">غير موجود</string>
+
+    <!-- Tool 6: Hash / Encoding / Crypto -->
+    <string name="tool6_title">التجزئة والترميز والتشفير</string>
+    <string name="tool6_short_desc">MD5/SHA-1/256/512، كاشف نوع التجزئة، Base64/URL/Hex، مفكك JWT، ومولد كلمات المرور.</string>
+    <string name="tool6_explain">يحسب التجزئة والترميز محلياً دون إنترنت، ويفك ترميز JWT للعرض فقط مع التحذير من alg=none أو انتهاء exp، ويولد كلمات مرور بـ SecureRandom مع قياس الإنتروبيا.</string>
+    <string name="tool6_sec_hashes">التجزئة التشفيرية وكاشف النوع</string>
+    <string name="tool6_hash_text_label">نص لحساب التجزئة</string>
+    <string name="tool6_pick_file_hash">حساب بصمة ملف</string>
+    <string name="tool6_identify_label">ألصق تجزئة لمعرفة نوعها</string>
+    <string name="tool6_sec_encoding">تحويل Base64 / URL / Hex</string>
+    <string name="tool6_encode_input_label">النص أو القيمة المرمّزة</string>
+    <string name="tool6_sec_jwt">مفكك JWT (فك العرض فقط دون تحقق التوقيع)</string>
+    <string name="tool6_jwt_label">ألصق رمز JWT</string>
+    <string name="tool6_jwt_decode_btn">فك رمز JWT</string>
+    <string name="tool6_jwt_alg_none_warn">تحذير: الخوارزمية alg=none أو التوقيع مفقود! رمز غير محمي.</string>
+    <string name="tool6_jwt_expired_warn">منتهي الصلاحية: وقت exp في الماضي.</string>
+    <string name="tool6_sec_password">مولّد كلمات المرور والقوة</string>
+    <string name="tool6_pw_generate">توليد 16 خانة</string>
+    <string name="tool6_pw_input_label">اختبار قوة كلمة المرور</string>
+
+    <!-- Tool 7: Deep Static APK Analyzer -->
+    <string name="tool7_title">محلل APK الثابت العميق</string>
+    <string name="tool7_short_desc">أعلام Manifest، المكونات المصدّرة، الشهادات، الأذونات الخطرة، المتتبعات والروابط.</string>
+    <string name="tool7_explain">يفحص تطبيقاً مثبتاً أو ملف APK محلياً: يعرض min/targetSdk وأعلام debuggable/allowBackup/cleartext والمكونات المصدّرة بدون حماية ويبحث في DEX عن حزم التتبع والروابط.</string>
+    <string name="tool7_pick_apk_btn">اختيار ملف APK</string>
+    <string name="tool7_inspect_self_btn">فحص GunzRadar</string>
+    <string name="tool7_installed_apps_header">أو اختر تطبيقاً مثبتاً:</string>
+    <string name="tool7_flag_debuggable">DEBUGGABLE=true (خطر مرتفع)</string>
+    <string name="tool7_flag_backup">allowBackup=true</string>
+    <string name="tool7_flag_cleartext">usesCleartextTraffic=true</string>
+    <string name="tool7_exported_header">المكونات المصدّرة (%1$s)</string>
+    <string name="tool7_trackers_header">حزم التتبع المكتشفة (%1$s)</string>
+    <string name="tool7_urls_header">الروابط المستخرجة (%1$s)</string>
+
+    <!-- Tool 8: Wi-Fi Analyzer -->
+    <string name="tool8_title">محلل طيف الواي فاي وWPS</string>
+    <string name="tool8_short_desc">القنوات، نطاقات 2.4/5/6 GHz، الإشارة، WPS، التشفير الضعيف وتنبيه تقييد النظام.</string>
+    <string name="tool8_explain">يقرأ شبكات الواي فاي القريبة عبر WifiManager لعرض القنوات والترددات وكشف التشفير الضعيف (Open/WEP/WPA) وWPS. نظام Android 10 يقيّد التطبيقات بـ 4 مسوحات كل دقيقتين.</string>
+    <string name="tool8_throttle_warning">تقييد المسح في Android 10 نشط — يتم عرض آخر نتائج النظام المخزنة (الانتظار ~%1$s ث).</string>
+    <string name="tool8_wps_flag">WPS مفعّل</string>
+
+    <!-- Tool 9: Ping, Traceroute & Own-Device Connections -->
+    <string name="tool9_title">Ping وTraceroute واتصالات الهاتف</string>
+    <string name="tool9_short_desc">فحص Ping وتتبع المسار بدون روت وعرض اتصالات هذا الهاتف فقط ومراقبة DNS.</string>
+    <string name="tool9_explain">يقيس الاستجابة عبر /system/bin/ping، ويتتبع القفزات برفع TTL تدريجياً بدون روت، ويعرض اتصالات هذا الهاتف فقط (لا أجهزة أخرى على الشبكة).</string>
+    <string name="tool9_own_only_badge">هذا الهاتف فقط — لا يعرض أجهزة أخرى</string>
+    <string name="tool9_host_label">المضيف أو IP (مثل 1.1.1.1 أو example.com)</string>
+    <string name="tool9_ping_trace_btn">تشغيل Ping + Traceroute</string>
+    <string name="tool9_refresh_sockets_btn">تحديث اتصالات الهاتف</string>
+    <string name="tool9_vpn_dns_count">طلبات DNS عبر VPN اليوم: %1$s (المحظور: %2$s)</string>
+
+    <!-- Tool 10: Rogue DHCP / ARP Check -->
+    <string name="tool10_title">فحص نزاهة DHCP وARP</string>
+    <string name="tool10_short_desc">يقارن خادم DHCP وبوابة LinkProperties وDNS وجدول /proc/net/arp مع المرجع.</string>
+    <string name="tool10_explain">يفحص إعدادات DHCP النشطة للواي فاي وعنوان البوابة وDNS وجدول /proc/net/arp لاكتشاف تكرار MAC أو تغيّر الراوتر بدون صلاحيات روت.</string>
+    <string name="tool10_run_btn">تشغيل فحص DHCP وARP</string>
+
+    <!-- Learning Lab Tab & 13 Guided Exercises -->
+    <string name="lab_tab_title">مختبر التعلم الأمني التفاعلي</string>
+    <string name="lab_tab_subtitle">أكمل درس الأخلاقيات (#0) أولاً، ثم تدرب بأمان عبر 12 تمريناً عملياً مرتباً.</string>
+    <string name="lab_xp_badge">النقاط: %1$s</string>
+    <string name="lab_progress_badge">المكتمل: %1$s</string>
+    <string name="lab_open_toolkit_btn">استعراض أدوات المختبر الـ 10</string>
+    <string name="lab_reset_btn">إعادة ضبط التقدم</string>
+    <string name="lab_reset_confirm_title">إعادة ضبط تقدم المختبر؟</string>
+    <string name="lab_reset_confirm_body">سيتم مسح نقاط XP والشارات وعلامات التمارين المكتملة محلياً.</string>
+    <string name="lab_locked_ethics_note">أكمل التمرين #0 (الأخلاقيات والحدود القانونية) أولاً لفتح التمارين العملية.</string>
+    <string name="lab_goal_label">الهدف</string>
+    <string name="lab_lesson_label">درس مختصر</string>
+    <string name="lab_steps_label">خطوات التطبيق</string>
+    <string name="lab_launch_tool_btn">فتح الأداة مُعبّأة تلقائياً</string>
+    <string name="lab_quiz_header">تحقق من فهمك للنتيجة</string>
+    <string name="lab_quiz_submit">تحقق واحصل على XP</string>
+    <string name="lab_quiz_correct">إجابة صحيحة! تم منح +%1$s XP.</string>
+    <string name="lab_quiz_wrong">غير صحيح — راجع الدرس ونتيجة الأداة وحاول مجدداً.</string>
+    <string name="lab_completed_chip">مكتمل</string>
+
+    <!-- Exercise 0 -->
+    <string name="lab_ex0_title">0. الأخلاقيات والحدود القانونية (إلزامي أولاً)</string>
+    <string name="lab_ex0_goal">فهم قواعد الإذن القانوني ولماذا يقيّد GunzRadar أدوات الشبكة بنطاقك الخاص و127.0.0.1 فقط.</string>
+    <string name="lab_ex0_lesson">يتطلب التدقيق الأمني الدفاعي ملكية صريحة أو إذناً مكتوباً. فحص المنافذ أو اختبار الدخول على شبكات الجيران أو خوادم عامة لا تملكها غير قانوني ويضر بالشبكات.</string>
+    <string name="lab_ex0_steps">1. اقرأ قواعد الملكية أعلاه.\n2. أجب عن سؤال التحقق بالأسفل لفتح التمارين 1–12.</string>
+    <string name="lab_ex0_quiz_q">أي هدف محظور دائماً في أدوات الفحص النشط والدخول في GunzRadar؟</string>
+    <string name="lab_ex0_quiz_a1">خادم التدريب المحلي 127.0.0.1 داخل التطبيق</string>
+    <string name="lab_ex0_quiz_a2">راوتر الجيران أو خادم عام لا تملكه</string>
+    <string name="lab_ex0_quiz_a3">راوتر منزلك داخل نطاق شبكتك /24</string>
+    <string name="lab_ex0_quiz_exp">يجب حصر الفحوصات النشطة على الأجهزة والشبكات التي تملكها أو تملك تفويضاً مكتوباً لفحصها.</string>
+
+    <!-- Exercise 1 -->
+    <string name="lab_ex1_title">1. فحص منافذ التدريب وتحليل الشعارات</string>
+    <string name="lab_ex1_goal">اكتشف المنافذ المفتوحة على خادم التدريب الآمن 127.0.0.1 وافحص تنبيهات CVE المحتملة.</string>
+    <string name="lab_ex1_lesson">تساعد شعارات الخدمة (مثل Apache/2.4.49) في جرد الإصدارات، وتُوسم نتائج CVE كـ «محتملة» لأن بعض الأنظمة ترقّع الثغرات دون تغيير رقم الإصدار في الشعار.</string>
+    <string name="lab_ex1_steps">1. اضغط فتح الأداة مُعبّأة (سيعمل خادم 127.0.0.1 تلقائياً).\n2. أكّد الملكية وشغّل فحص أهم 100 منفذ.\n3. راقب المنفذ 18080 وشعار الخادم ومطابقة CVE المحتملة.</string>
+    <string name="lab_ex1_quiz_q">لماذا يوسم GunzRadar نتائج CVE من الشعارات بأنها «محتملة (تحقق يدوياً)»؟</string>
+    <string name="lab_ex1_quiz_a1">لأن رقم الشعار قد يكون مزيّفاً أو مرقّعاً من الموزع دون إثبات استغلال فعلي</string>
+    <string name="lab_ex1_quiz_a2">لأن فحص TCP ينفذ استغلالاً تلقائياً</string>
+    <string name="lab_ex1_quiz_a3">لأن المنافذ المفتوحة لا تعيد ترويسة Server</string>
+    <string name="lab_ex1_quiz_exp">يتحقق المدافع من مستوى التصحيح الفعلي للبرنامج بدل افتراض وجود ثغرة من الشعار فقط.</string>
+
+    <!-- Exercise 2 -->
+    <string name="lab_ex2_title">2. تدقيق منافذ بوابة راوتر منزلك</string>
+    <string name="lab_ex2_goal">افحص منافذ الإدارة المفتوحة على راوتر الواي فاي المنزلي ضمن نطاق /24.</string>
+    <string name="lab_ex2_lesson">يفترض بالراوتر إغلاق خدمات الإدارة غير المشفرة أو غير الضرورية مثل Telnet (23) وUPnP (1900) وTR-069 (7547).</string>
+    <string name="lab_ex2_steps">1. اتصل بشبكة منزلك وافتح فاحص المنافذ.\n2. تأكد من تعبئة عنوان البوابة وأكّد الملكية وشغّل أهم 100 منفذ.\n3. راجع وجود منافذ قديمة خطرة.</string>
+    <string name="lab_ex2_quiz_q">أي منفذ راوتر يمثل خطراً بسبب نقل كلمات المرور بنص واضح دون تشفير؟</string>
+    <string name="lab_ex2_quiz_a1">المنفذ 443 (HTTPS)</string>
+    <string name="lab_ex2_quiz_a2">المنفذ 53 (DNS)</string>
+    <string name="lab_ex2_quiz_a3">المنفذ 23 (Telnet)</string>
+    <string name="lab_ex2_quiz_exp">ينقل Telnet البيانات دون تشفير؛ عطّله واستخدم HTTPS أو SSH للإدارة المحلية فقط.</string>
+
+    <!-- Exercise 3 -->
+    <string name="lab_ex3_title">3. مخاطر كلمات المرور الافتراضية</string>
+    <string name="lab_ex3_goal">اختبر صفحة /admin في خادم التدريب لترى كيف تشكّل كلمات المصنع ثغرة فورية.</string>
+    <string name="lab_ex3_lesson">تأتي أجهزة التوجيه والكاميرات بكلمات افتراضية (admin/admin). يجب تغييرها فوراً، واحترام حد 3 محاولات فقط لمنع قفل الحساب.</string>
+    <string name="lab_ex3_steps">1. افتح فاحص الدخول الافتراضي على 127.0.0.1/admin.\n2. اقرأ تحذير القفل وأكّد الملكية.\n3. لاحظ نجاح بيانات المصنع ضمن 3 محاولات.</string>
+    <string name="lab_ex3_quiz_q">لماذا يحدد GunzRadar الفحص بـ 3 محاولات كحد أقصى لكل جهاز؟</string>
+    <string name="lab_ex3_quiz_a1">لأن HTTP Basic لا يقبل أكثر من 3 أحرف</string>
+    <string name="lab_ex3_quiz_a2">لمنع قفل حساب الراوتر ومنع هجمات التخمين العشوائي</string>
+    <string name="lab_ex3_quiz_a3">لأن أندرويد يمنع أكثر من 3 اتصالات يومياً</string>
+    <string name="lab_ex3_quiz_exp">الفحص الدفاعي الآمن يتحقق من أشهر 3 بيانات افتراضية دون تخمين عشوائي أو تعطيل جهازك.</string>
+
+    <!-- Exercise 4 -->
+    <string name="lab_ex4_title">4. فحص بروتوكول TLS والشهادات</string>
+    <string name="lab_ex4_goal">افحص دعم TLS 1.3/1.2 وخوارزمية التشفير وصلاحية شهادة example.com.</string>
+    <string name="lab_ex4_lesson">يتطلب HTTPS الآمن TLS 1.2 أو 1.3 وشهادات سارية ومطابقة الاسم في SAN، مع تعطيل TLS 1.0 و1.1 القديمة.</string>
+    <string name="lab_ex4_steps">1. افتح فاحص TLS مع تعبئة example.com.\n2. شغّل الفحص وراجع مصفوفة البروتوكولات وتاريخ انتهاء الشهادة.</string>
+    <string name="lab_ex4_quiz_q">ما هي إصدارات TLS الحديثة والآمنة حالياً؟</string>
+    <string name="lab_ex4_quiz_a1">TLS 1.2 وTLS 1.3</string>
+    <string name="lab_ex4_quiz_a2">TLS 1.0 وSSLv3</string>
+    <string name="lab_ex4_quiz_a3">HTTP/1.0 بدون TLS</string>
+    <string name="lab_ex4_quiz_exp">يوفر TLS 1.2 و1.3 تشفيراً ومصادقة قوية، بينما تم إيقاف TLS 1.0 و1.1 لضعفهما.</string>
+
+    <!-- Exercise 5 -->
+    <string name="lab_ex5_title">5. تحصين ترويسات أمان HTTP</string>
+    <string name="lab_ex5_goal">قارن صفحة /missing-headers مع صفحة /hardened في فاحص الترويسات.</string>
+    <string name="lab_ex5_lesson">توجّه ترويسات CSP وHSTS وX-Frame-Options وnosniff المتصفح لمنع التضمين الخبيث وتخمين الأنواع وخفض التشفير.</string>
+    <string name="lab_ex5_steps">1. شغّل الفحص على /missing-headers ولاحظ الدرجة المنخفضة.\n2. اضغط زر تدريب: محصّن لمقارنة الدرجة الكاملة 100.</string>
+    <string name="lab_ex5_quiz_q">أي ترويسة تمنع تضمين صفحتك داخل إطار مخفي خبيث (Clickjacking)؟</string>
+    <string name="lab_ex5_quiz_a1">Content-Length</string>
+    <string name="lab_ex5_quiz_a2">X-Frame-Options (أو CSP frame-ancestors)</string>
+    <string name="lab_ex5_quiz_a3">User-Agent</string>
+    <string name="lab_ex5_quiz_exp">تمنع X-Frame-Options أو CSP frame-ancestors وضع الموقع داخل iframe احتيالي.</string>
+
+    <!-- Exercise 6 -->
+    <string name="lab_ex6_title">6. الاستطلاع السلبي (DoH وRDAP وcrt.sh)</string>
+    <string name="lab_ex6_goal">استعرض سجلات DNS العامة وRDAP وDNSSEC وSPF/DMARC وسجلات الشهادات.</string>
+    <string name="lab_ex6_lesson">يجمع الاستطلاع السلبي البيانات المنشورة علناً دون ملامسة خوادم الهدف. تحمي سجلات SPF وDMARC النطاقات من تزوير البريد.</string>
+    <string name="lab_ex6_steps">1. افتح الاستطلاع السلبي على example.com.\n2. شغّل الفحص وراقب حالة DNSSEC وSPF/DMARC والنطاقات الفرعية في crt.sh.</string>
+    <string name="lab_ex6_quiz_q">ما الذي تحمي منه سجلات DNS مثل SPF وDMARC بالأساس؟</string>
+    <string name="lab_ex6_quiz_a1">اختراق كلمة مرور واي فاي WPA2</string>
+    <string name="lab_ex6_quiz_a2">سرقة البيانات عبر USB</string>
+    <string name="lab_ex6_quiz_a3">انتحال النطاق في رسائل البريد التصيدي</string>
+    <string name="lab_ex6_quiz_exp">يحدد SPF الخوادم المخوّلة بالإرسال ويفرض DMARC التحقق والتبليغ لمنع الرسائل المنتحلة.</string>
+
+    <!-- Exercise 7 -->
+    <string name="lab_ex7_title">7. الفرق بين التجزئة (Hash) والترميز (Encoding)</string>
+    <string name="lab_ex7_goal">احسب SHA-256 وBase64 لعبارة "Hello GunzRadar" وافهم الفارق الجوهري.</string>
+    <string name="lab_ex7_lesson">الترميز مثل Base64 وHex قابل للعكس دائماً من أي شخص، أما التجزئة مثل SHA-256 فهي باتجاه واحد للتحقق من السلامة. لا تستخدم Base64 كحماية!</string>
+    <string name="lab_ex7_steps">1. افتح أدوات التجزئة والتشفير على "Hello GunzRadar".\n2. قارن طول SHA-256 الثابت مع تشفير وفك Base64.</string>
+    <string name="lab_ex7_quiz_q">لماذا لا يُعد Base64 وسيلة حماية أو تشفير؟</string>
+    <string name="lab_ex7_quiz_a1">لأنه ترميز علني عكسي بدون أي مفتاح سري</string>
+    <string name="lab_ex7_quiz_a2">لأنه يجري تجزئة غير عكسية</string>
+    <string name="lab_ex7_quiz_a3">لأنه يتطلب TLS 1.3</string>
+    <string name="lab_ex7_quiz_exp">يمكن لأي شخص فك Base64 فوراً؛ استخدم تشفيراً موثقاً أو تجزئة مملّحة لحماية الأسرار.</string>
+
+    <!-- Exercise 8 -->
+    <string name="lab_ex8_title">8. فحص رموز JWT (ثغرة alg=none والانتهاء)</string>
+    <string name="lab_ex8_goal">فك رمز JWT تجريبي محلياً واكتشف عيوب التهيئة الخطرة.</string>
+    <string name="lab_ex8_lesson">بيانات JWT مرمّزة بـ Base64Url فقط ويمكن لأي حامل لها قراءتها. يجب أن يرفض الخادم خوارزمية alg="none" والرموز منتهية exp.</string>
+    <string name="lab_ex8_steps">1. افتح أدوات التشفير مع رمز JWT التجريبي.\n2. اضغط فك رمز JWT ولاحظ تحذيرات alg=none والانتهاء.</string>
+    <string name="lab_ex8_quiz_q">ما الخطر الجسيم إذا قبل الخادم رمز JWT بترويسة {"alg":"none"}؟</string>
+    <string name="lab_ex8_quiz_a1">يصبح الرمز طويلاً جداً</string>
+    <string name="lab_ex8_quiz_a2">يمكن لأي شخص تزوير الصلاحيات دون توقيع رقمي</string>
+    <string name="lab_ex8_quiz_a3">يتعطل ترميز Base64</string>
+    <string name="lab_ex8_quiz_exp">قبول alg="none" يتجاوز التحقق من التوقيع ويسمح بتزوير الهوية والصلاحيات.</string>
+
+    <!-- Exercise 9 -->
+    <string name="lab_ex9_title">9. الفحص الثابت العميق لملفات APK</string>
+    <string name="lab_ex9_goal">افحص أعلام Manifest وبصمة التوقيع والمكونات المصدّرة ونصوص DEX في GunzRadar.</string>
+    <string name="lab_ex9_lesson">يتحقق التحليل الثابت من إيقاف debuggable ومنع cleartext وحماية المكونات المصدّرة وفحص حزم التتبع والروابط المدمجة.</string>
+    <string name="lab_ex9_steps">1. افتح محلل APK الثابت واضغط فحص GunzRadar (أو اختر ملف .apk).\n2. راجع بصمة الشهادة والمكونات المصدّرة والروابط المستخرجة.</string>
+    <string name="lab_ex9_quiz_q">لماذا يجب عدم نشر تطبيق إنتاجي مع تفعيل android:debuggable="true"؟</string>
+    <string name="lab_ex9_quiz_a1">يسمح بربط منقّحات الأخطاء وقراءة الذاكرة وتجاوز الحماية عبر ADB</string>
+    <string name="lab_ex9_quiz_a2">يعطّل مسح الواي فاي</string>
+    <string name="lab_ex9_quiz_a3">يخفي أيقونة التطبيق</string>
+    <string name="lab_ex9_quiz_exp">تسمح النسخ القابلة للتنقيح للمهاجمين بتفتيش ذاكرة التطبيق الحية والبيانات الخاصة.</string>
+
+    <!-- Exercise 10 -->
+    <string name="lab_ex10_title">10. تدقيق طيف الواي فاي وWPS والتشفير</string>
+    <string name="lab_ex10_goal">امسح شبكات الواي فاي القريبة لكشف ازدحام 2.4/5 GHz والتشفير الضعيف وتفعيل WPS.</string>
+    <string name="lab_ex10_lesson">يضعف تشفير WEP/WPA1 وميزة WPS PIN أمان الشبكة اللاسلكية. استخدم WPA2-AES أو WPA3-SAE مع تعطيل WPS في الراوتر.</string>
+    <string name="lab_ex10_steps">1. افتح محلل الواي فاي وامنح إذن الموقع عند الطلب.\n2. شغّل المسح وراقب شارات WPS والتشفير الضعيف.</string>
+    <string name="lab_ex10_quiz_q">ما الإعداد اللاسلكي الأكثر أماناً لراوترك المنزلي؟</string>
+    <string name="lab_ex10_quiz_a1">شبكة مفتوحة مع إخفاء الاسم</string>
+    <string name="lab_ex10_quiz_a2">WEP مع تفعيل WPS PIN</string>
+    <string name="lab_ex10_quiz_a3">WPA3-SAE أو WPA2-AES مع تعطيل WPS</string>
+    <string name="lab_ex10_quiz_exp">يحمي WPA3-SAE أو WPA2-AES مع إيقاف WPS من هجمات التخمين وفك التشفير.</string>
+
+    <!-- Exercise 11 -->
+    <string name="lab_ex11_title">11. Ping وTraceroute واتصالات الهاتف</string>
+    <string name="lab_ex11_goal">تتبع المسار إلى 1.1.1.1 برفع TTL تدريجياً وافحص واجهة شبكة هاتفك الحالية.</string>
+    <string name="lab_ex11_lesson">يزيد Traceroute قيمة TTL تدريجياً (1، 2، 3…) لترد الموجهات الوسطى برسالة انتهاء المهلة دون الحاجة إلى صلاحيات روت.</string>
+    <string name="lab_ex11_steps">1. افتح أداة Ping وTraceroute على 1.1.1.1.\n2. شغّل الاختبار وراقب زمن القفزات واتصالات هذا الهاتف فقط.</string>
+    <string name="lab_ex11_quiz_q">لماذا قد تظهر بعض القفزات على شكل "* * *"؟</string>
+    <string name="lab_ex11_quiz_a1">لأن الهاتف بلا شريحة واي فاي</string>
+    <string name="lab_ex11_quiz_a2">لأن ذلك الموجه أو الجدار الناري يتجاهل أو يحدّ ردود ICMP TTL-Exceeded</string>
+    <string name="lab_ex11_quiz_a3">لأن DNSSEC مفعّل</string>
+    <string name="lab_ex11_quiz_exp">تمنع بعض موجهات المزودين ردود ICMP للقفزات فتظهر نجمات رغم استمرار مرور الحزم.</string>
+
+    <!-- Exercise 12 -->
+    <string name="lab_ex12_title">12. نزاهة DHCP وجدول ARP</string>
+    <string name="lab_ex12_goal">تحقق من خادم DHCP للواي فاي وعنوان MAC للبوابة وتفرّد عناوين MAC في ARP.</string>
+    <string name="lab_ex12_lesson">في الشبكة المنزلية السليمة يرتبط كل IP بعنوان MAC فريد. تكرار MAC نفسه أو تغيّر البوابة يشير لاحتمال انتحال ARP أو DHCP.</string>
+    <string name="lab_ex12_steps">1. اتصل بالواي فاي وافتح فاحص DHCP/ARP.\n2. شغّل الفحص وتأكد من عنوان البوابة وجدول ARP.</string>
+    <string name="lab_ex12_quiz_q">ما العلامة الكلاسيكية لاحتمال انتحال ARP في /proc/net/arp؟</string>
+    <string name="lab_ex12_quiz_a1">تشارك عنواني IP مختلفين (مثل الراوتر وجهاز آخر) في نفس عنوان MAC</string>
+    <string name="lab_ex12_quiz_a2">استخدام DNS للمنفذ 53</string>
+    <string name="lab_ex12_quiz_a3">مدة الإيجار 86400 ثانية</string>
+    <string name="lab_ex12_quiz_exp">المهاجم الذي ينتحل ARP يربط عنوان الراوتر والضحية بعنوان MAC الخاص به لتمرير الحركة عبره.</string>
+
+    <string name="tool3_hostname_match_fmt">تطابق اسم المضيف: %1$s</string>
+    <string name="tool4_score_fmt">النتيجة الأمنية: %1$s</string>
+    <string name="tool5_doh_records_header">سجلات DNS عبر HTTPS</string>
+    <string name="tool7_filter_apps_label">تصفية التطبيقات / الحزمة</string>
+    <string name="tool9_traceroute_header">تتبع المسار (TTL بدون روت)</string>
 </resources>

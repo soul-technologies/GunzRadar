@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -61,6 +62,7 @@ fun DefenseHubScreen(
   onOpenNetworkTools: () -> Unit,
   onOpenReportsArchive: () -> Unit,
   onOpenAcademy: () -> Unit,
+  onOpenSecurityLab: () -> Unit = {},
   modifier: Modifier = Modifier,
 ) {
   val viewModel: DefenseHubViewModel = hiltViewModel()
@@ -161,6 +163,21 @@ fun DefenseHubScreen(
             }
           }
         }
+      }
+
+      item {
+        HubModuleCard(
+          title = stringResource(R.string.hub_card_seclab_title),
+          description = stringResource(R.string.hub_card_seclab_desc),
+          badge = stringResource(R.string.hub_seclab_badge),
+          icon = Icons.Filled.Science,
+          accent = MaterialTheme.colorScheme.primary,
+          testTag = "hub_card_seclab",
+          onClick = {
+            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onOpenSecurityLab()
+          },
+        )
       }
 
       item {
