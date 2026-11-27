@@ -24,11 +24,11 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Generate debug keystore
-        run: |
-          keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey \
-            -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US"
+      - name: Restore fixed debug keystore from secret
+        run: echo "${{ secrets.DEBUG_KEYSTORE }}" | base64 -d > debug.keystore
+
+      - name: Write google-services.json from secret
+        run: printf '%s' '${{ secrets.GOOGLE_SERVICES_JSON }}' > app/google-services.json
 
       - name: Build debug APK
         run: gradle :app:assembleDebug --no-daemon
