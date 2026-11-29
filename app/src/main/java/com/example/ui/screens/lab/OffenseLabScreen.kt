@@ -58,7 +58,7 @@ fun OffenseLabScreen(onBack: () -> Unit, onShowSnackbar: (String) -> Unit) {
           modifier = Modifier.fillMaxWidth().testTag("of_homo_input"))
         state.homoglyph?.let { r ->
           Text("${r.verdict} · ${r.score}/100 · ${r.closestBrand} ${r.similarityPercent}%",
-            color = if (r.riskLevel == RiskLevel.HIGH) colors.risk else colors.caution,
+            color = if (r.score >= 70) colors.risk else colors.caution,
             style = MaterialTheme.typography.titleSmall)
           Text(BidiUtils.ltrIsolate(r.host), style = MaterialTheme.typography.bodySmall)
           Text(BidiUtils.ltrIsolate(r.asciiSkeleton), style = MaterialTheme.typography.bodySmall)
@@ -127,7 +127,7 @@ fun OffenseLabScreen(onBack: () -> Unit, onShowSnackbar: (String) -> Unit) {
           Text(if (!b.hasBaseline) "NO_BASELINE" else "${b.verdict} · ${b.drift.size} · ${b.baselineAgeHours}h",
             style = MaterialTheme.typography.titleSmall,
             color = when (b.riskLevel) {
-              color = if (r.score >= 70) colors.risk else colors.caution,
+              RiskLevel.HIGH -> colors.risk; RiskLevel.MEDIUM -> colors.caution; else -> colors.safe
             })
           b.drift.forEach { d ->
             Text("${d.field}: ${BidiUtils.ltrIsolate(d.before)} → ${BidiUtils.ltrIsolate(d.after)}",
