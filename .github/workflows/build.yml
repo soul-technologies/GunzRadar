@@ -4,21 +4,67 @@ on:
     branches: ['**']
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: android-actions/setup-android@v3
-      - name: Build debug APK
+
+      - name: Verify patches landed
+        run: |
+          set -e
+          grep -q 'composable<OffenseLabRoute>' app/src/main/java/com/example/ui/navigation/GunzRadarApp.kt || { echo "::error::nav patch missing"; exit 1; }
+          grep -q 'seclab_to_nfc_btn' app/src/main/java/com/example/ui/screens/lab/SecurityLabHubScreen.kt || { echo "::error::hub patch missing"; exit 1; }
+          grep -q 'NdefHceService' app/src/main/AndroidManifest.xml || { echo "::error::manifest patch missing"; exit 1; }
+          echo "patches OK"
+
+      - name: Stub google-services.json
+        run: |
+          APPID=$(grep -oP 'applicationId\s*=\s*"\K[^"]+' app/build.gradle.kts || true)
+          if [ -z "$APPID" ]; then
+            APPID=$(grep -oP 'namespace\s*=\s*"\K[^"]+' app/build.gradle.kts || echo com.example)
+          fi
+          echo "using package: $APPID"
+          cat > app/google-services.json <<EOF
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "gunzradar-ci",
+              "storage_bucket": "gunzradar-ci.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+                  "android_client_info": { "package_name": "$APPID" }
+                },
+                "oauth_client": [],
+                "api_key": [ { "current_key": "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMYDUM" } ],
+                "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+
+      - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace -x lint
+
       - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: GunzRadar-debug
           path: app/build/outputs/apk/debug/app-debug.apk
