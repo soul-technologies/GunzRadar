@@ -21,6 +21,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Nfc
+import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.EnhancedEncryption
 import androidx.compose.material.icons.filled.Http
@@ -73,6 +76,9 @@ fun SecurityLabHubScreen(
   onOpenTool: (LabToolId) -> Unit,
   onOpenLearningLab: () -> Unit,
   onOpenExtraTools: () -> Unit,
+  onOpenOffenseLab: () -> Unit,
+  onOpenIrForge: () -> Unit,
+  onOpenNfcLab: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   BackHandler(onBack = onBack)
@@ -183,6 +189,20 @@ fun SecurityLabHubScreen(
           Icon(Icons.Filled.Radar, contentDescription = null, modifier = Modifier.size(18.dp))
           Spacer(modifier = Modifier.width(8.dp))
           Text(text = stringResource(R.string.xt_hub_button))
+        }
+      }
+
+      item {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          androidx.compose.material3.OutlinedButton(onClick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onOpenOffenseLab() }, modifier = Modifier.weight(1f).testTag("seclab_to_offense_lab_btn")) {
+            Icon(Icons.Filled.Bolt, contentDescription = null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.of_title))
+          }
+          androidx.compose.material3.OutlinedButton(onClick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onOpenIrForge() }, modifier = Modifier.weight(1f).testTag("seclab_to_ir_btn")) {
+            Icon(Icons.Filled.SettingsRemote, contentDescription = null, modifier = Modifier.size(18.dp))
+          }
+          androidx.compose.material3.OutlinedButton(onClick = { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove); onOpenNfcLab() }, modifier = Modifier.weight(1f).testTag("seclab_to_nfc_btn")) {
+            Icon(Icons.Filled.Nfc, contentDescription = null, modifier = Modifier.size(18.dp))
+          }
         }
       }
 
