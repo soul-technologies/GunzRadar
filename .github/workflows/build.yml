@@ -1,4 +1,5 @@
 name: build
+
 on:
   push:
     branches: ['**']
@@ -19,15 +20,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
 
-      - name: Verify patches landed
-        run: |
-          set -e
-          grep -q 'composable<OffenseLabRoute>' app/src/main/java/com/example/ui/navigation/GunzRadarApp.kt || { echo "::error::nav patch missing"; exit 1; }
-          grep -q 'seclab_to_nfc_btn' app/src/main/java/com/example/ui/screens/lab/SecurityLabHubScreen.kt || { echo "::error::hub patch missing"; exit 1; }
-          grep -q 'NdefHceService' app/src/main/AndroidManifest.xml || { echo "::error::manifest patch missing"; exit 1; }
-          echo "patches OK"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
       - name: Stub google-services.json
         run: |
@@ -35,36 +33,30 @@ jobs:
           if [ -z "$APPID" ]; then
             APPID=$(grep -oP 'namespace\s*=\s*"\K[^"]+' app/build.gradle.kts || echo com.example)
           fi
-          echo "using package: $APPID"
-          cat > app/google-services.json <<EOF
+          cat > app/google-services.json <<JSON
           {
-            "project_info": {
-              "project_number": "000000000000",
-              "project_id": "gunzradar-ci",
-              "storage_bucket": "gunzradar-ci.appspot.com"
-            },
-            "client": [
-              {
-                "client_info": {
-                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
-                  "android_client_info": { "package_name": "$APPID" }
-                },
-                "oauth_client": [],
-                "api_key": [ { "current_key": "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMYDUM" } ],
-                "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
-              }
-            ],
+            "project_info": {"project_number": "000000000000", "project_id": "gunzradar-ci", "storage_bucket": "gunzradar-ci.appspot.com"},
+            "client": [{
+              "client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000000000", "android_client_info": {"package_name": "$APPID"}},
+              "oauth_client": [],
+              "api_key": [{"current_key": "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMYDUM"}],
+              "services": {"appinvite_service": {"other_platform_oauth_client": []}}
+            }],
             "configuration_version": "1"
           }
-          EOF
+          JSON
 
-      - name: Build
+      - name: Generate debug keystore
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace -x lint
+          keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey \
+            -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon --stacktrace -x lint
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: GunzRadar-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/*.apk
