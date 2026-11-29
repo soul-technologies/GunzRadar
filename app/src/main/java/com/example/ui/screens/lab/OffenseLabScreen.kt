@@ -127,7 +127,7 @@ fun OffenseLabScreen(onBack: () -> Unit, onShowSnackbar: (String) -> Unit) {
           Text(if (!b.hasBaseline) "NO_BASELINE" else "${b.verdict} · ${b.drift.size} · ${b.baselineAgeHours}h",
             style = MaterialTheme.typography.titleSmall,
             color = when (b.riskLevel) {
-              RiskLevel.HIGH -> colors.risk; RiskLevel.MEDIUM -> colors.caution; else -> colors.safe
+              color = if (r.score >= 70) colors.risk else colors.caution,
             })
           b.drift.forEach { d ->
             Text("${d.field}: ${BidiUtils.ltrIsolate(d.before)} → ${BidiUtils.ltrIsolate(d.after)}",
