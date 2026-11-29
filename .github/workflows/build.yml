@@ -38,7 +38,7 @@ jobs:
             "project_info": {"project_number": "000000000000", "project_id": "gunzradar-ci", "storage_bucket": "gunzradar-ci.appspot.com"},
             "client": [{
               "client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000000000", "android_client_info": {"package_name": "$APPID"}},
-              "oauth_client": [],
+              "oauth_client": [{"client_id": "000000000000-ci.apps.googleusercontent.com", "client_type": 3}],
               "api_key": [{"current_key": "AIzaSyDUMMYDUMMYDUMMYDUMMYDUMMYDUMMYDUM"}],
               "services": {"appinvite_service": {"other_platform_oauth_client": []}}
             }],
