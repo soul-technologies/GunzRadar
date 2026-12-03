@@ -105,6 +105,9 @@ import com.example.ui.screens.lab.ExtraToolsLabScreen
 import com.example.ui.screens.lab.IrForgeScreen
 import com.example.ui.screens.lab.NfcLabScreen
 import com.example.ui.screens.lab.OffenseLabScreen
+import com.example.ui.screens.lab.IrForgeScreen
+import com.example.ui.screens.lab.NfcLabScreen
+import com.example.ui.screens.lab.OffenseLabScreen
 import com.example.ui.screens.lab.SecurityLabHubScreen
 import com.example.ui.screens.lab.TlsCheckerLabScreen
 import com.example.ui.screens.lab.WifiAnalyzerLabScreen
@@ -133,6 +136,9 @@ import kotlinx.serialization.Serializable
 @Serializable data object LearningLabRoute
 @Serializable data object SecurityLabHubRoute
 @Serializable data object ExtraToolsRoute
+@Serializable data object OffenseLabRoute
+@Serializable data object IrForgeRoute
+@Serializable data object NfcLabRoute
 @Serializable data object OffenseLabRoute
 @Serializable data object IrForgeRoute
 @Serializable data object NfcLabRoute
@@ -377,6 +383,9 @@ private fun GunzRadarShell(
                     currentDestination?.hasRoute(OffenseLabRoute::class) == true ||
                     currentDestination?.hasRoute(IrForgeRoute::class) == true ||
                     currentDestination?.hasRoute(NfcLabRoute::class) == true ||
+                    currentDestination?.hasRoute(OffenseLabRoute::class) == true ||
+                    currentDestination?.hasRoute(IrForgeRoute::class) == true ||
+                    currentDestination?.hasRoute(NfcLabRoute::class) == true ||
                     currentDestination?.hasRoute(LabToolRoute::class) == true))
             NavigationBarItem(
               selected = selected,
@@ -546,6 +555,9 @@ private fun GunzRadarShell(
             onOpenOffenseLab = { navController.navigate(OffenseLabRoute) },
             onOpenIrForge = { navController.navigate(IrForgeRoute) },
             onOpenNfcLab = { navController.navigate(NfcLabRoute) },
+            onOpenOffenseLab = { navController.navigate(OffenseLabRoute) },
+            onOpenIrForge = { navController.navigate(IrForgeRoute) },
+            onOpenNfcLab = { navController.navigate(NfcLabRoute) },
             onOpenLearningLab = {
               navController.navigate(LearningLabRoute) {
                 popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -554,6 +566,15 @@ private fun GunzRadarShell(
               }
             },
           )
+        }
+        composable<OffenseLabRoute> {
+          OffenseLabScreen(onBack = { navController.popBackStack() }, onShowSnackbar = showSnackbar)
+        }
+        composable<IrForgeRoute> {
+          IrForgeScreen(onBack = { navController.popBackStack() }, onShowSnackbar = showSnackbar)
+        }
+        composable<NfcLabRoute> {
+          NfcLabScreen(onBack = { navController.popBackStack() }, onShowSnackbar = showSnackbar)
         }
         composable<OffenseLabRoute> {
           OffenseLabScreen(onBack = { navController.popBackStack() }, onShowSnackbar = showSnackbar)
